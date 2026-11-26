@@ -69,12 +69,4 @@ label tiba_di_kota_untuk_bertarung:
     scene black with dissolve
     "Layar beralih ke peta dari atas, digambar tangan di atas karung. Kabut tipis bergerak pelan di atasnya. Tiga titik menyala bergantian."
 
-    menu:
-        "Jalan-jalan Kota (Telik Sandi)":
-            $ chapter_5_choice = "telik_sandi"
-        "Jalur Truk, Pinggir Kota (Penyergapan)":
-            $ chapter_5_choice = "penyergapan"
-        "Lereng Gunung Slamet, Baseh (Lindungi Keluarga)":
-            $ chapter_5_choice = "lindungi_keluarga"
-
-    return
+    jump babak2_hub
