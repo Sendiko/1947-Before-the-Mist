@@ -196,9 +196,9 @@ screen hujan_meriam_minigame(state):
             hbox:
                 xfill True
                 if state.phase == "salvo":
-                    text "SIULAN PELURU! Pindahkan unit biru dari petak merah!" size 22 color "#ff7777"
+                    text "SIULAN PELURU! Pindahkan unit biru dari petak merah!" size 22 color "#e0563c"
                 else:
-                    text "Jeda antar salvo — rapikan posisi (ambil keong jika muncul)" size 22 color "#88ff88"
+                    text "Jeda antar salvo — rapikan posisi (ambil keong jika muncul)" size 22 color "#a9bf8e"
                 text "Terkena: [state.hits] / 2" xalign 1.0 size 22
 
             bar:
@@ -221,59 +221,59 @@ screen hujan_meriam_minigame(state):
                         textbutton "KEONG!\n(Ketuk)":
                             xsize 175
                             ysize 88
-                            background "#aa8822"
-                            hover_background "#ccaa33"
+                            background "#9a7a32"
+                            hover_background "#b89444"
                             text_xalign 0.5
                             text_size 20
-                            text_color "#ffffff"
+                            text_color "#ede6d6"
                             action Function(hujan_meriam_click, state, idx)
                     elif _has_unit and _is_red:
                         $ _unit_label = state.units[idx]
                         textbutton "[_unit_label]\n(BAHAYA!)":
                             xsize 175
                             ysize 88
-                            background ("#ddaa22" if _is_sel else "#aa2233")
-                            hover_background "#cc3344"
+                            background ("#c9963a" if _is_sel else "#a8362a")
+                            hover_background "#c2412d"
                             text_xalign 0.5
                             text_size 19
-                            text_color "#ffffff"
+                            text_color "#ede6d6"
                             action Function(hujan_meriam_click, state, idx)
                     elif _has_unit:
                         $ _unit_label = state.units[idx]
                         textbutton "[_unit_label]":
                             xsize 175
                             ysize 88
-                            background ("#ddaa22" if _is_sel else "#225588")
-                            hover_background "#3377aa"
+                            background ("#c9963a" if _is_sel else "#3f5568")
+                            hover_background "#56708a"
                             text_xalign 0.5
                             text_size 20
-                            text_color "#ffffff"
+                            text_color "#ede6d6"
                             action Function(hujan_meriam_click, state, idx)
                     elif _is_red:
                         textbutton "MERAH\n(Tembakan)":
                             xsize 175
                             ysize 88
-                            background "#661111"
-                            hover_background "#882222"
+                            background "#6e2419"
+                            hover_background "#86301f"
                             text_xalign 0.5
                             text_size 18
-                            text_color "#ffaaaa"
+                            text_color "#eaa08e"
                             action Function(hujan_meriam_click, state, idx)
                     else:
                         textbutton "Aman":
                             xsize 175
                             ysize 88
-                            background "#262626"
-                            hover_background "#3a3a3a"
+                            background "#2b2825"
+                            hover_background "#3b3733"
                             text_xalign 0.5
                             text_size 18
-                            text_color "#aaaaaa"
+                            text_color "#a39a8d"
                             action Function(hujan_meriam_click, state, idx)
 
             text "Klik unit biru untuk memilih, lalu klik petak aman untuk memindahkan.":
                 xalign 0.5
                 size 18
-                color "#cccccc"
+                color "#bdb3a6"
 
 
 screen bagi_jatah_minigame(state):
@@ -297,7 +297,7 @@ screen bagi_jatah_minigame(state):
             text "Token Jatah Tersisa: [state.tokens_left] / [state.total_tokens]":
                 xalign 0.5
                 size 24
-                color "#ffee88"
+                color "#e9c27a"
 
             vbox:
                 spacing 10
@@ -310,9 +310,9 @@ screen bagi_jatah_minigame(state):
                         if _done:
                             textbutton "Terpenuhi (Batalkan)":
                                 xalign 1.0
-                                background "#2d6a3e"
-                                hover_background "#3a854f"
-                                text_color "#ffffff"
+                                background "#55663f"
+                                hover_background "#6b7f50"
+                                text_color "#ede6d6"
                                 action Function(bagi_jatah_toggle, state, need)
                         else:
                             textbutton "Beri Jatah":
