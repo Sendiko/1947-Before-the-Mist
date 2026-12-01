@@ -1,0 +1,11 @@
+# Kartografi Bara — Ember Cartography
+
+**The night drawn as a survey.** Terrain is never painted; it is *measured*. Land rises as concentric contour lines, hundreds of hairline rings that tighten where the ground steepens and loosen where it rests. The eye reads altitude through the density of lines alone. The image should feel like a classified field map recovered from a drawer and held up to the light: precise, dense, cold, and meticulously crafted by someone who has drawn ten thousand such lines and placed every one with intent.
+
+**Darkness is the ground, light is the event.** The field is deep blue-black, the colour of ink at three in the morning. Contour lines are a pale, desaturated blue-grey, barely brighter than the ground. Against this restraint a single warm source is permitted: an ember glow pooling low at the horizon, with scattered points of orange heat clustered where something is burning. Warmth is scarce, and its scarcity gives it gravity. The palette is calibrated with painstaking care, so that no hue is accidental.
+
+**Fog as interference.** Drifting veils of cool mist pass across the contours, softening them in places and erasing them in others, as if the map itself were partially obscured. These veils are layered, translucent and slow, and are the only organic gesture inside an otherwise systematic image. The tension between rigorous measurement and atmospheric uncertainty is the heart of the work.
+
+**The grid as witness.** A faint graticule of meridians and parallels, with degree markers, register ticks and small station labels, frames the field like the apparatus of an imaginary discipline. These marks sit at the edges in thin monospaced type, small and exact, and are never allowed to intrude upon the terrain. They prove the subject has been studied with clinical reverence.
+
+**Typography is architectural.** Display numerals are tall, condensed and upright, almost like structural columns, set in warm bone white. Supporting words are set in a delicate italic serif, deliberately soft beside the rigid numerals. Everything is held inside generous margins with no overlap, no crowding and no ornament without purpose. The work must look like master-level execution: the outcome of countless refinements until every line, glyph and glow sits exactly where it belongs.
