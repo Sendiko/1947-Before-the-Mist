@@ -32,6 +32,14 @@ default keong_by_activity = {
 init python:
     BABAK2_MATCHING_LOOT = ("ransum", "obat", "selimut", "garam")
 
+    # Penanda di peta hub (Referensi C): (aktivitas, nama tempat, jenis tugas, ikon, x, y, sisi label).
+    # Posisi x/y harus sama dengan SPOTS di design/_tools/render_c_minigame.py.
+    BABAK2_HUB_SPOTS = (
+        ("telik_sandi", "Jalan-jalan Kota", "TELIK SANDI · MATA", "mata", 1157, 576, "right"),
+        ("penyergapan", "Jalur Truk, Pinggir Kota", "PENYERGAPAN · TARING", "taring", 1695, 863, "left"),
+        ("lindungi_keluarga", "Lereng Slamet, Baseh", "LINDUNGI KELUARGA · RUMAH", "rumah", 1243, 294, "right"),
+    )
+
     def babak2_next_tier(activity):
         """Return next difficulty tier (1..3) for an activity based on its play count."""
         return min(3, activity_play_count.get(activity, 0) + 1)
@@ -96,78 +104,62 @@ init python:
 screen babak2_map_hub():
     modal True
 
-    frame:
-        xalign 0.5
-        yalign 0.5
-        xsize 920
-        padding (40, 32)
+    ## Peta operasi Babak 2 (Referensi C — Peta Kota Terbakar).
+    ## Latar sudah berisi peta, panel kertas kiri, dan jalur dari markas.
+    add "gui/hub/peta_hub.png"
 
-        vbox:
-            spacing 20
-            xfill True
+    $ _slots_left = max(0, 6 - babak2_slots_completed)
 
-            hbox:
-                xfill True
-                text "PETA KOTA PURWOKERTO — BABAK 2":
-                    size 28
-                    bold True
-                    color "#f0e6d2"
-                text "Malam [babak2_day]/3  |  Aksi [babak2_action]/2":
-                    xalign 1.0
-                    yalign 0.5
-                    size 24
-                    bold True
-                    color "#ffee99"
+    # Panel judul di kiri
+    vbox:
+        xpos 70
+        ypos 130
+        xmaximum 400
+        spacing 6
 
-            $ _slots_left = max(0, 6 - babak2_slots_completed)
-            text "Peta karung terbentang di atas meja. Kabut tipis bergerak di atas tiga titik arang. (Sisa slot: [_slots_left])":
-                size 19
-                color "#cccccc"
+        text "Babak 2" font gui.menu_title_font size 64 color gui.menu_ink_color
+        text "Peta Kota Purwokerto" font "fonts/InstrumentSerif-Italic.ttf" size 34 color gui.menu_ink_color
+        null height 36
+        text "MALAM [babak2_day]/3  ·  AKSI [babak2_action]/2" size 18 kerning 3 color gui.menu_hover_color
+        text "SISA SLOT: [_slots_left]" size 18 kerning 3 color gui.menu_ink_color
+        null height 40
+        text "Kabut tipis bergerak di atas tiga titik arang. Pilih ke mana Marno pergi malam ini.":
+            font gui.menu_text_font
+            size 32
+            color gui.menu_ink_color
 
-            # 1. Telik Sandi
-            $ _ts_count = activity_play_count["telik_sandi"]
-            $ _ts_done = babak2_is_completed("telik_sandi")
-            $ _ts_tier = babak2_next_tier("telik_sandi")
-            if _ts_done:
-                textbutton "Jalan-jalan Kota (Telik Sandi)  —  Selesai (3/3)":
-                    xfill True
-                    sensitive False
-                    text_color "#777777"
-                    action NullAction()
-            else:
-                textbutton "Jalan-jalan Kota (Telik Sandi)  —  Dimainkan: [_ts_count]/3 (Hari [_ts_tier])":
-                    xfill True
-                    action Return("telik_sandi")
+    # Tiga penanda tugas: Mata (Telik Sandi), Taring (Penyergapan), Rumah (Lindungi Keluarga)
+    for _key, _name, _kind, _icon, _mx, _my, _side in BABAK2_HUB_SPOTS:
+        $ _count = activity_play_count[_key]
+        $ _done = babak2_is_completed(_key)
+        $ _tier = babak2_next_tier(_key)
 
-            # 2. Penyergapan
-            $ _gw_count = activity_play_count["penyergapan"]
-            $ _gw_done = babak2_is_completed("penyergapan")
-            $ _gw_tier = babak2_next_tier("penyergapan")
-            if _gw_done:
-                textbutton "Jalur Truk, Pinggir Kota (Penyergapan)  —  Selesai (3/3)":
-                    xfill True
-                    sensitive False
-                    text_color "#777777"
-                    action NullAction()
-            else:
-                textbutton "Jalur Truk, Pinggir Kota (Penyergapan)  —  Dimainkan: [_gw_count]/3 (Hari [_gw_tier])":
-                    xfill True
-                    action Return("penyergapan")
+        imagebutton:
+            xpos _mx
+            ypos _my
+            anchor (0.5, 0.5)
+            idle "gui/hub/{}_idle.png".format(_icon)
+            hover "gui/hub/{}_hover.png".format(_icon)
+            insensitive "gui/hub/{}_done.png".format(_icon)
+            sensitive (not _done)
+            action Return(_key)
 
-            # 3. Lindungi Keluarga
-            $ _lk_count = activity_play_count["lindungi_keluarga"]
-            $ _lk_done = babak2_is_completed("lindungi_keluarga")
-            $ _lk_tier = babak2_next_tier("lindungi_keluarga")
-            if _lk_done:
-                textbutton "Lereng Gunung Slamet, Baseh (Lindungi Keluarga)  —  Selesai (3/3)":
-                    xfill True
-                    sensitive False
-                    text_color "#777777"
-                    action NullAction()
-            else:
-                textbutton "Lereng Gunung Slamet, Baseh (Lindungi Keluarga)  —  Dimainkan: [_lk_count]/3 (Hari [_lk_tier])":
-                    xfill True
-                    action Return("lindungi_keluarga")
+        frame:
+            background Frame("gui/hub/label.png", 18, 18)
+            padding (22, 14, 26, 14)
+            xpos (_mx + 80 if _side == "right" else _mx - 80)
+            xanchor (0.0 if _side == "right" else 1.0)
+            ypos _my
+            yanchor 0.5
+
+            vbox:
+                spacing 2
+                text _kind size 14 kerning 2 color gui.menu_hover_color
+                text _name font gui.menu_text_font size 32 color gui.menu_ink_color
+                if _done:
+                    text "Selesai (3/3)" size 16 color gui.menu_idle_color
+                else:
+                    text "Dimainkan {}/3  ·  Hari {}".format(_count, _tier) size 16 color gui.menu_ink_color
 
 
 label babak2_hub:
