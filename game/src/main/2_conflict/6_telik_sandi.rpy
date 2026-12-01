@@ -118,18 +118,18 @@ screen antar_logistik_minigame(state):
                 text "PENJAGA MEMBELAKANGI — Tahan SPASI untuk melangkah":
                     xalign 0.5
                     size 26
-                    color "#88ff88"
+                    color "#a9bf8e"
             elif state.guard_state == "turning":
                 text "PENJAGA MULAI MENOLEH! — Lepas SPASI!":
                     xalign 0.5
                     size 26
-                    color "#ffee77"
+                    color "#e2b04f"
             else:
                 text "PENJAGA MENOLEH! — DIAM!":
                     xalign 0.5
                     size 28
                     bold True
-                    color "#ff6666"
+                    color "#e0563c"
 
             bar:
                 value state.progress
@@ -143,9 +143,9 @@ screen antar_logistik_minigame(state):
                 text "Peringatan: [state.warnings] / 2" xalign 1.0 size 22
 
             if state.is_moving:
-                text "Status: Melangkah..." xalign 0.5 size 20 color "#c8ffc8"
+                text "Status: Melangkah..." xalign 0.5 size 20 color "#c6d4b0"
             else:
-                text "Status: Diam (tahan SPASI untuk maju)" xalign 0.5 size 20 color "#cccccc"
+                text "Status: Diam (tahan SPASI untuk maju)" xalign 0.5 size 20 color "#bdb3a6"
 
 
 # ==============================================================================

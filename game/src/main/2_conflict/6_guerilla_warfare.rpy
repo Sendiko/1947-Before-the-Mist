@@ -151,7 +151,7 @@ screen sergap_penjaga_minigame(state):
 
             hbox:
                 xfill True
-                text "Terbungkam: [state.silenced]" size 22 color "#88ff88"
+                text "Terbungkam: [state.silenced]" size 22 color "#a9bf8e"
                 text "Peringatan: [state.warnings] / 2" xalign 1.0 size 22
 
             if state.phase == "approach":
@@ -159,7 +159,7 @@ screen sergap_penjaga_minigame(state):
                 frame:
                     xfill True
                     ysize 88
-                    background "#1a1a1a"
+                    background "#1b1917"
                     fixed:
                         xfill True
                         yfill True
@@ -168,30 +168,30 @@ screen sergap_penjaga_minigame(state):
                                 xalign state.guard_xalign
                                 yalign 0.5
                                 size 24
-                                color "#dddddd"
+                                color "#d9d0c2"
                         else:
                             text "<< PENJAGA <<":
                                 xalign state.guard_xalign
                                 yalign 0.5
                                 size 24
-                                color "#dddddd"
+                                color "#d9d0c2"
 
                 if state.zone == "red":
                     text "CINCIN MERAH — Terlalu dini! Tunggu...":
                         xalign 0.5
                         size 26
-                        color "#ff6666"
+                        color "#e0563c"
                 elif state.zone == "yellow":
                     text "CINCIN KUNING — Hati-hati (tekan SPASI = pergumulan)":
                         xalign 0.5
                         size 26
-                        color "#ffee77"
+                        color "#e2b04f"
                 else:
                     text "CINCIN HIJAU — TEKAN SPASI SEKARANG!":
                         xalign 0.5
                         size 28
                         bold True
-                        color "#88ff88"
+                        color "#a9bf8e"
 
                 bar:
                     value state.ring_remaining
@@ -202,14 +202,14 @@ screen sergap_penjaga_minigame(state):
                 text "Tekan SPASI saat cincin berwarna HIJAU (biarkan lewat jika ragu)":
                     xalign 0.5
                     size 19
-                    color "#cccccc"
+                    color "#bdb3a6"
 
             else:
                 text "PERGUMULAN! TEKAN SPASI BERKALI-KALI!":
                     xalign 0.5
                     size 28
                     bold True
-                    color "#ffee77"
+                    color "#e2b04f"
 
                 text "Progres Pergumulan:":
                     size 20
