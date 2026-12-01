@@ -67,13 +67,13 @@ screen keong_train_panel(shell_count):
             text "Kereta Api Cangkang Keong Adik":
                 xalign 0.5
                 size 22
-                color "#f5e6c8"
+                color "#ede6d6"
             $ _cars = max(1, min(6, int(shell_count)))
             $ _train_str = "LOKO" + (" — (o)" * _cars)
             text "[_train_str]":
                 xalign 0.5
                 size 26
-                color "#ffee99"
+                color "#e9c27a"
 
 
 screen refleksi_stat_panel(sj, ik, kw, show_hint=False):
@@ -84,19 +84,19 @@ screen refleksi_stat_panel(sj, ik, kw, show_hint=False):
         padding (24, 20)
         vbox:
             spacing 14
-            text "Refleksi Diri" xalign 0.5 size 24 bold True color "#f0e6d2"
+            text "Refleksi Diri" xalign 0.5 size 24 bold True color "#ede6d6"
 
-            text "Semangat Juang" size 18 color "#ffcccc"
+            text "Semangat Juang" size 18 color "#eaa08e"
             bar value sj range 100 xfill True ysize 14
 
-            text "Ikatan Keluarga" size 18 color "#cceeff"
+            text "Ikatan Keluarga" size 18 color "#a9bccb"
             bar value ik range 100 xfill True ysize 14
 
-            text "Kewaspadaan" size 18 color "#ccffcc"
+            text "Kewaspadaan" size 18 color "#c6d4b0"
             bar value kw range 100 xfill True ysize 14
 
             if show_hint:
-                text "Masih ada waktu" xalign 0.5 size 17 italic True color "#dddddd"
+                text "Masih ada waktu" xalign 0.5 size 17 italic True color "#d9d0c2"
 
 
 # ==============================================================================
