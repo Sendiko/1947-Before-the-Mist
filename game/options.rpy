@@ -17,8 +17,9 @@ define config.name = _("1947 Before the Mist")
 
 ## Determines if the title given above is shown on the main menu screen. Set
 ## this to False to hide the title.
+## (False: judul sudah ditampilkan lewat gui/logo.png di screen main_menu.)
 
-define gui.show_name = True
+define gui.show_name = False
 
 
 ## The version of the game.

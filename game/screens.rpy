@@ -361,6 +361,12 @@ screen main_menu():
     frame:
         style "main_menu_frame"
 
+    ## Logo judul (Referensi C). Ukuran asli 1400x600, ditampilkan ±380px.
+    add "gui/logo.png":
+        xpos 70
+        ypos 140
+        zoom 0.2714
+
     ## The use statement includes another screen inside this one. The actual
     ## contents of the main menu are in the navigation screen.
     use navigation
@@ -384,7 +390,8 @@ style main_menu_title is main_menu_text
 style main_menu_version is main_menu_text
 
 style main_menu_frame:
-    xsize 420
+    ## Overlay Referensi C digambar selebar layar (panel kertas di kiri).
+    xsize 1920
     yfill True
 
     background "gui/overlay/main_menu.png"
@@ -528,8 +535,9 @@ style game_menu_label:
     ysize 180
 
 style game_menu_label_text:
-    size 75
-    color gui.accent_color
+    size 72
+    font gui.menu_title_font
+    color gui.menu_ink_color
     yalign 0.5
 
 style return_button:
@@ -574,6 +582,9 @@ style about_text is gui_text
 
 style about_label_text:
     size gui.label_text_size
+
+style about_text:
+    color gui.menu_ink_color
 
 
 ## Load and Save screens #######################################################
@@ -957,6 +968,7 @@ style history_name_text:
     textalign gui.history_name_xalign
 
 style history_text:
+    color gui.menu_ink_color
     xpos gui.history_text_xpos
     ypos gui.history_text_ypos
     xanchor gui.history_text_xalign
@@ -1131,6 +1143,9 @@ style help_label_text:
     size gui.text_size
     xalign 1.0
     textalign 1.0
+
+style help_text:
+    color gui.menu_ink_color
 
 
 
