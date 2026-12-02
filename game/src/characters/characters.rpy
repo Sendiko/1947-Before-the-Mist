@@ -1,22 +1,62 @@
+default _active_left_sprite = None
 default _active_right_sprite = None
 
+transform sprite_bicara:
+    xanchor 0.5
+    yanchor 1.0
+    easein 0.15 zoom 0.88 matrixcolor TintMatrix("#ffffff") * BrightnessMatrix(0.0)
+    block:
+        ease 0.13 yoffset -8
+        ease 0.13 yoffset 0
+        repeat
+
+transform sprite_aktif_diam:
+    xanchor 0.5
+    yanchor 1.0
+    ease 0.15 zoom 0.88 yoffset 0 matrixcolor TintMatrix("#ffffff") * BrightnessMatrix(0.0)
+
+transform sprite_diam:
+    xanchor 0.5
+    yanchor 1.0
+    ease 0.18 zoom 0.84 yoffset 0 matrixcolor TintMatrix("#6a6a72") * BrightnessMatrix(-0.12)
+
 init -1 python:
+    def _dim_all_sprites_callback(event, interact=True, **kwargs):
+        if event != "begin" or not interact:
+            return
+        if _active_left_sprite and renpy.showing(_active_left_sprite):
+            renpy.show(_active_left_sprite, at_list=[kiri, sprite_diam], zorder=0)
+        if _active_right_sprite and renpy.showing(_active_right_sprite):
+            renpy.show(_active_right_sprite, at_list=[kanan, sprite_diam], zorder=0)
+
     def _make_sprite_callback(tag, side="right"):
         def _cb(event, interact=True, **kwargs):
-            global _active_right_sprite
-            if event != "begin" or not interact:
+            global _active_left_sprite, _active_right_sprite
+            if not interact:
                 return
-            if side == "left":
-                if not renpy.showing(tag):
-                    renpy.show(tag, at_list=[kiri])
-            else:
-                if _active_right_sprite and _active_right_sprite != tag and renpy.showing(_active_right_sprite):
-                    renpy.hide(_active_right_sprite)
-                if not renpy.showing(tag):
-                    renpy.show(tag, at_list=[kanan])
-                _active_right_sprite = tag
+            pos = kiri if side == "left" else kanan
+
+            if event == "begin":
+                if side == "left":
+                    if _active_left_sprite and _active_left_sprite != tag and renpy.showing(_active_left_sprite):
+                        renpy.hide(_active_left_sprite)
+                    renpy.show(tag, at_list=[kiri, sprite_bicara], zorder=1)
+                    _active_left_sprite = tag
+                    if _active_right_sprite and renpy.showing(_active_right_sprite):
+                        renpy.show(_active_right_sprite, at_list=[kanan, sprite_diam], zorder=0)
+                else:
+                    if _active_right_sprite and _active_right_sprite != tag and renpy.showing(_active_right_sprite):
+                        renpy.hide(_active_right_sprite)
+                    renpy.show(tag, at_list=[kanan, sprite_bicara], zorder=1)
+                    _active_right_sprite = tag
+                    if _active_left_sprite and renpy.showing(_active_left_sprite):
+                        renpy.show(_active_left_sprite, at_list=[kiri, sprite_diam], zorder=0)
+            elif event == "slow_done":
+                if renpy.showing(tag):
+                    renpy.show(tag, at_list=[pos, sprite_aktif_diam], zorder=1)
         return _cb
 
+define narrator = Character(None, callback=_dim_all_sprites_callback)
 define sumarno = Character("Sumarno", color="#c8ffc8", image="sumarno", callback=_make_sprite_callback("sumarno", "left"))
 define ibu = Character("Ibu", color="#ffd6d6", image="ibu", callback=_make_sprite_callback("ibu"))
 define adik = Character("Adik", color="#d6e8ff", image="adik", callback=_make_sprite_callback("adik"))
@@ -25,7 +65,7 @@ define pasukan_laskar = Character("Pasukan Laskar", color="#d6ffd6", image="lask
 define komandan_laskar = Character("Komandan Laskar", color="#ffe8b3", image="komandan", callback=_make_sprite_callback("komandan"))
 define tentara_belanda = Character("Tentara Belanda", color="#d9d9d9", image="soldat", callback=_make_sprite_callback("soldat"))
 define kolonel_mayer = Character("Kolonel Mayer", color="#d9d9d9", image="mayer", callback=_make_sprite_callback("mayer"))
-define warga_pengungsi = Character("Warga Pengungsi", color="#f0d9b5")
+define warga_pengungsi = Character("Warga Pengungsi", color="#f0d9b5", callback=_dim_all_sprites_callback)
 define ibu_jamu = Character("Ibu Jamu", color="#f5d6a6", image="ibu_jamu", callback=_make_sprite_callback("ibu_jamu"))
 define tukang_becak = Character("Tukang Becak", color="#d6f0e8", image="tukang_becak", callback=_make_sprite_callback("tukang_becak"))
 define sersan_willem = Character("Sersan Willem", color="#d9d9d9", image="sersan_willem", callback=_make_sprite_callback("sersan_willem"))
@@ -45,7 +85,7 @@ define kopral_maarten = Character("Kopral Maarten", color="#d9d9d9", image="sold
 define soldat = Character("Soldat", color="#d9d9d9", image="soldat", callback=_make_sprite_callback("soldat"))
 define pak_lurah = Character("Pak Lurah", color="#f0d9b5", image="pak_lurah", callback=_make_sprite_callback("pak_lurah"))
 define soeprapto = Character("Soeprapto", color="#b8e6ff", image="soeprapto", callback=_make_sprite_callback("soeprapto"))
-define suara_radio = Character("Suara Radio", color="#cccccc")
+define suara_radio = Character("Suara Radio", color="#cccccc", callback=_dim_all_sprites_callback)
 define nenek = Character("Nenek", color="#f0d9b5", image="nenek", callback=_make_sprite_callback("nenek"))
 define ibu_muda = Character("Ibu Muda", color="#f0d9b5", image="ibu_muda", callback=_make_sprite_callback("ibu_muda"))
 define penjaga_stasiun = Character("Penjaga Stasiun", color="#f0d9b5", image="penjaga_stasiun", callback=_make_sprite_callback("penjaga_stasiun"))
