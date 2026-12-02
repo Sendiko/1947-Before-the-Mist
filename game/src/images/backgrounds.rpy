@@ -1,0 +1,97 @@
+## Background lokasi (dibuat dengan Figma AI, lalu dirapikan dengan design/_tools/process_bg.py)
+## File: game/images/backgrounds/<lokasi>/. Sumber mentah ada di design/backgrounds/<lokasi>/raw/.
+##
+## File ini HANYA mendefinisikan image; adegan masih memakai `scene black` sampai diganti.
+## Contoh pemakaian (Bab 5 & setiap awal/akhir misi Babak 2):
+##
+##   scene bg markas_luar with fade      # eksterior penggilingan padi di ujung parit, kabut
+##   scene bg markas_malam with dissolve # di dalam markas, lampu minyak berselubung kain hitam
+##   scene bg markas_subuh with dissolve # laporan ke Komandan menjelang subuh
+
+# --- Markas: bekas penggilingan padi ------------------------------------------------
+image bg markas_malam = "images/backgrounds/markas/markas_interior_malam.png"
+image bg markas_subuh = "images/backgrounds/markas/markas_interior_subuh.png"
+image bg markas_luar = "images/backgrounds/markas/markas_eksterior_malam.png"
+
+# --- Rumah Sumarno, Purwokerto -------------------------------------------------------
+# Bab 1–2.
+image bg rumah_dapur = "images/backgrounds/rumah_sumarno/rumah_dapur_pagi.png"                # pawon, pagi (Marno membantu Ibu)
+image bg rumah_teras = "images/backgrounds/rumah_sumarno/rumah_teras_siang.png"               # teras & halaman, siang (Paman datang)
+image bg rumah_teras_senja = "images/backgrounds/rumah_sumarno/rumah_teras_senja.png"         # menutup rumah menjelang malam
+image bg rumah_ruang_tengah = "images/backgrounds/rumah_sumarno/rumah_ruang_tengah_senja.png" # tikar pandan, teh & mendoan
+image bg rumah_ruang_tengah_malam = "images/backgrounds/rumah_sumarno/rumah_ruang_tengah_malam.png"  # lampu teplok menyala (tahajud)
+image bg rumah_ruang_tengah_api = "images/backgrounds/rumah_sumarno/rumah_ruang_tengah_api.png"      # cahaya oranye di balik gorden
+image bg jalan_desa_api = "images/backgrounds/rumah_sumarno/jalan_desa_malam_api.png"         # evakuasi, kota terbakar di kejauhan
+
+# Contoh Bab 2:
+#   scene bg rumah_ruang_tengah_malam with fade
+#   "Setelah selesai salat, warna oranye tampak di antara gorden jendela."
+#   scene bg rumah_ruang_tengah_api with Dissolve(2.0)
+
+# --- Malam bumi hangus (Bab 3) -------------------------------------------------------
+image bg gudang_tua = "images/backgrounds/bumi_hangus/bh_gudang_malam.png"                 # laskar berkumpul di balik reruntuhan gudang
+image bg stasiun_tiket = "images/backgrounds/bumi_hangus/bh_stasiun_tiket_malam.png"       # Stasiun Barat, ruang tiket kosong
+image bg stasiun_tiket_api = "images/backgrounds/bumi_hangus/bh_stasiun_tiket_terbakar.png" # api mulai dari gudang samping
+image bg stasiun_terbakar = "images/backgrounds/bumi_hangus/bh_stasiun_terbakar.png"       # Stasiun Timur terbakar, dari peron
+image bg gedung_pemerintahan = "images/backgrounds/bumi_hangus/bh_gedung_malam.png"        # di bawah sinar bulan, dekat alun-alun
+image bg gedung_pemerintahan_api = "images/backgrounds/bumi_hangus/bh_gedung_terbakar.png" # ledakan & kobaran api
+image bg jalan_setapak_obor = "images/backgrounds/bumi_hangus/bh_jalan_setapak_obor.png"   # rute Paman: menuju lereng, langit merah
+image bg lereng_lautan_api = "images/backgrounds/bumi_hangus/bh_lereng_lautan_api.png"     # posko Baseh, kota jadi lautan api
+
+# Contoh rute laskar:
+#   scene bg gedung_pemerintahan with fade
+#   "Di alun-alun, Gedung Pemerintahan berdiri di bawah sinar bulan."
+#   show efek_kilatan at kilat
+#   scene bg gedung_pemerintahan_api with vpunch
+#   show efek_langit_api at api_berkedip
+
+# --- Lokasi misi Babak 2 ---------------------------------------------------------------
+# Telik Sandi
+image bg gang_pasar = "images/backgrounds/misi_babak2/ts_gang_pasar.png"                 # H1 antar logistik (Soldat Hendrik)
+image bg rumah_pak_tahu = "images/backgrounds/misi_babak2/ts_rumah_pak_tahu.png"         # H1 ruang bawah tanah
+image bg pos_jaga_pasar = "images/backgrounds/misi_babak2/ts_pos_jaga_pasar.png"         # H1 menguping Willem & Pieter
+image bg jalan_sungai = "images/backgrounds/misi_babak2/ts_jalan_sungai.png"             # H2 antar logistik (Kopral Gerrit)
+image bg surau_tua = "images/backgrounds/misi_babak2/ts_surau.png"                       # H2 Mantri Karto & laskar terluka
+image bg kolong_rumah_dinas = "images/backgrounds/misi_babak2/ts_kolong_rumah_dinas.png" # H2 menguping de Vries & Jan
+image bg jalan_raya_hutan = "images/backgrounds/misi_babak2/ts_jalan_raya_hutan.png"     # H3 antar logistik (Sersan Willem)
+image bg pos_hutan = "images/backgrounds/misi_babak2/ts_pos_hutan.png"                   # H3 pejuang di hutan
+image bg gedung_lantai2 = "images/backgrounds/misi_babak2/ts_gedung_lantai2.png"         # H3 markas Mayer (juga Bab 7)
+# Penyergapan
+image bg rel_mati = "images/backgrounds/misi_babak2/gw_rel_mati.png"                     # H1 rel bekas Pabrik Gula
+image bg emplasemen = "images/backgrounds/misi_babak2/gw_emplasemen.png"                 # H2 emplasemen jalan lingkar timur
+image bg depo_lokomotif = "images/backgrounds/misi_babak2/gw_depo.png"                   # H3 depo lokomotif
+image bg dalam_gerbong = "images/backgrounds/misi_babak2/gw_gerbong_dalam.png"           # semua hari: jarah gerbong
+
+# --- Posko evakuasi Desa Baseh, lereng Gunung Slamet ---------------------------------
+# Bab 3–4, Lindungi Keluarga (Babak 2), Bab 7.
+image bg baseh_dapur = "images/backgrounds/posko_baseh/baseh_dapur_pagi.png"               # dapur umum, pagi berkabut
+image bg baseh_dapur_senja = "images/backgrounds/posko_baseh/baseh_dapur_senja_kabut.png"  # belakang dapur, senja kabut pekat (Bab 4)
+image bg baseh_balai = "images/backgrounds/posko_baseh/baseh_balai_pagi.png"               # balai bambu tempat warga berkumpul
+image bg baseh_balai_debu = "images/backgrounds/posko_baseh/baseh_balai_debu.png"          # balai setelah posko ditembaki
+image bg baseh_tenda = "images/backgrounds/posko_baseh/baseh_tenda_pagi.png"               # tenda-tenda pengungsi, pagi
+image bg baseh_tenda_senja = "images/backgrounds/posko_baseh/baseh_tenda_senja.png"
+image bg baseh_tenda_subuh = "images/backgrounds/posko_baseh/baseh_tenda_subuh.png"
+image bg baseh_lereng = "images/backgrounds/posko_baseh/baseh_lereng_fajar.png"            # lereng berpetak, fajar (Hujan Meriam)
+image bg baseh_lereng_salvo = "images/backgrounds/posko_baseh/baseh_lereng_salvo.png"      # kilatan meriam di kota yang jauh
+
+# Contoh salvo Hujan Meriam:
+#   scene bg baseh_lereng
+#   "Siulan panjang membelah fajar."
+#   scene bg baseh_lereng_salvo with Dissolve(0.15)
+#   show efek_kilatan at kilat
+#   with vpunch
+#   show efek_debu at debu_turun
+
+# --- Pewarnaan sprite agar menyatu dengan cahaya adegan ------------------------------
+# Sprite karakter digambar dengan cahaya netral/siang. Di adegan malam, tambahkan:
+#   show sumarno at character_right, cahaya_lampu     # di bawah lampu minyak markas
+#   show sumarno at character_left, cahaya_malam      # di luar, cahaya bulan
+#   show sumarno at character_left, cahaya_subuh      # menjelang subuh
+transform cahaya_malam:
+    matrixcolor TintMatrix("#7f90b8") * BrightnessMatrix(-0.08)
+
+transform cahaya_lampu:
+    matrixcolor TintMatrix("#e0b07a") * BrightnessMatrix(-0.12)
+
+transform cahaya_subuh:
+    matrixcolor TintMatrix("#a9b6cc") * BrightnessMatrix(-0.04)
