@@ -1,7 +1,7 @@
 default chapter_2_route = "unknown"
 
 label warga_melawan_penjajah_belanda:
-    scene black with fade
+    scene bg baseh_dapur with fade
     "Matahari terbit di balik kabut tebal. Asap hitam dari kota masih terlihat di kejauhan, tipis dan menggantung seperti kain lusuh."
     "Di dapur umum, para ibu membagikan bubur encer. Tidak ada yang berbicara banyak."
 
@@ -18,7 +18,7 @@ label warga_melawan_penjajah_belanda:
 
     paman "Semua kumpul! Ada kabar dari bawah!"
 
-    scene black with dissolve
+    scene bg alun_alun_konvoi with dissolve
     "Iring-iringan truk dan jip Belanda memasuki alun-alun Purwokerto. Tidak ada sambutan, tidak ada perlawanan. Yang ada hanya puing hitam, bau hangus, dan asap yang masih mengepul dari Gedung Pemerintahan."
     "Kolonel Jantje Mayer turun dari jipnya. Sepatu botnya menginjak abu. Ia menatap sekeliling tanpa ekspresi."
     tentara_belanda "Kolonel, stasiun, jembatan, dan gedung pemerintahan semuanya hancur. Tidak ada yang bisa dipakai."
@@ -29,7 +29,7 @@ label warga_melawan_penjajah_belanda:
     "Mayer menoleh ke arah Gunung Slamet yang tertutup kabut."
     kolonel_mayer "Artileri kita sudah tiba. Biarkan gunung itu tahu kita ada di sini."
 
-    scene black with dissolve
+    scene bg baseh_balai with dissolve
     "Para pengungsi berkerumun di depan balai bambu. Paman naik ke atas bangku kayu, napasnya masih belum teratur. Sumarno berdiri di barisan depan, Adik menggenggam ujung bajunya."
     paman "Dengar semua! Belanda sudah masuk Purwokerto siang ini."
     "Bisik-bisik menyebar di antara kerumunan. Seorang ibu menutup mulutnya dengan jarik."
@@ -37,15 +37,18 @@ label warga_melawan_penjajah_belanda:
     paman "Kota sudah jadi abu, Bu. Mereka tidak menemukan apa-apa yang bisa dipakai. Tapi mereka sedang menggeledah rumah-rumah, satu per satu. Dan mereka membawa meriam."
     "Sebuah siulan panjang membelah udara."
     paman "TIARAP! SEMUA MASUK KOLONG BALAI!"
+    scene bg baseh_balai_debu with vpunch
     "DUAR! Tanah di lereng bawah posko meledak. Atap anyaman bambu bergetar, debu berjatuhan. Jeritan pecah di mana-mana. Sumarno menerjang Adik dan menutup tubuh kecil itu dengan badannya."
     "Dua dentuman lagi menyusul, makin dekat, lalu semuanya hening. Hanya ada suara bayi menangis dan batuk-batuk di antara debu."
     adik "Kak... itu bukan lampion lagi ya?"
     sumarno "(Pelan) Bukan, Dik."
     "Ibu merangkak mendekat, memeluk keduanya sekaligus. Tangannya gemetar hebat, tapi ia tidak menangis."
 
+    scene bg baseh_tenda_senja with dissolve
     "Sore menjelang senja. Kabut tipis mulai turun dari puncak gunung."
     "Para pengungsi memperbaiki tenda yang roboh. Sumarno memanggul sebatang bambu patah, tapi pandangannya kosong ke arah kota."
     paman "Ikut Paman sebentar, No."
+    scene bg baseh_dapur_senja with dissolve
     "Mereka berjalan ke belakang dapur umum, tempat kabut lebih pekat dan suara orang jauh teredam."
     paman "Semalam Paman bicara dengan Pak Lurah dan seorang utusan TNI. Pasukan kita mundur ke utara, dan mereka sedang membangun pertahanan di perbukitan. Tapi mereka buta soal kota. Tidak ada yang tahu ke mana Belanda bergerak, di mana mereka menaruh pos, kapan patroli lewat."
     sumarno "Maksud Paman...?"
@@ -59,6 +62,7 @@ label warga_melawan_penjajah_belanda:
         paman "Jangan kira Paman tidak tahu ke mana kamu pergi semalam. Bau bensin itu tidak bisa bohong. Kamu sudah menyalakan api itu. Sekarang bantu Paman memastikan api itu tidak sia-sia."
 
     paman "Paman akan antar kamu lewat jalur tikus sampai tepi kota. Setelah itu kamu sendiri. Tapi bicaralah dulu pada ibumu."
+    scene bg baseh_tenda_senja with dissolve
     "Ibu sedang menyuapi Adik bubur sisa pagi tadi. Ibu mendongak dan langsung tahu dari raut wajahnya."
     ibu "Ibu sudah lihat dari caramu menatap kota itu sejak pagi."
     sumarno "Bu, Marno..."

@@ -1018,7 +1018,7 @@ label with_uncle:
 
 label evacuation_route:
     # --- Scene 01A-1 EXT. Jalan Setapak Menuju Lereng Gunung Slamet - Malam ---
-    scene black with fade
+    scene bg jalan_setapak_obor with fade
     "Jalan setapak itu dipenuhi warga yang berduyun-duyun naik ke lereng. Obor-obor kecil bergoyang di tangan mereka, bayi menangis, dan roda gerobak berderit di atas tanah berbatu. Tidak ada yang berbicara keras. Semua orang hanya melangkah, terus melangkah."
     "Sumarno berjalan paling belakang, memanggul dua buntelan besar di punggungnya. Ibu menggandeng Adik di depannya, sementara Paman memimpin rombongan kecil mereka."
 
@@ -1154,12 +1154,13 @@ label evacuation_route:
     "Adik mengangguk puas dan menggenggam cangkang keong itu erat-erat. Rombongan kecil itu kembali melangkah menembus gelap."
 
     # --- Scene 01A-2 EXT. Posko Evakuasi, Lereng Gunung Slamet - Menjelang Subuh ---
-    scene black with fade
+    scene bg baseh_tenda_subuh with fade
     "Posko evakuasi berupa deretan tenda terpal dan balai bambu darurat. Beberapa ibu sedang mengaduk bubur di dapur umum, sementara para pengungsi duduk berkelompok dengan tatapan kosong. Kabut tipis mulai turun dari puncak gunung."
     "Ibu menidurkan Adik di atas tikar, berselimutkan jarik. Paman mengambil tiga gelas teh hangat dari dapur umum dan membagikannya."
     ibu "Minum dulu, No. Kamu dari tadi memanggul beban tidak berhenti."
     sumarno "Iya, Bu. Sebentar. Marno mau lihat ke bawah dulu."
     "Sumarno berjalan ke tepi tebing kecil di belakang posko, tempat beberapa warga sudah berdiri menghadap ke arah kota. Paman menyusul dan berdiri di sampingnya."
+    scene bg lereng_lautan_api with dissolve
     "Di bawah sana, Purwokerto terbentang seperti lautan api. Kobaran jingga menjilat langit, dan asap hitam menggulung naik ke arah bulan. Suara ledakan terdengar bersahutan, jauh dan teredam."
     "Seorang warga di dekat mereka terisak pelan. Yang lain hanya menutup mulut dengan tangan."
     sumarno "(Berbisik) Stasiun... alun-alun... Pak Guru dulu mengajar di sebelah sana..."
@@ -1177,7 +1178,7 @@ label evacuation_route:
 
 label with_laskar:
     $ chapter_2_route = "with_laskar"
-    scene black with fade
+    scene bg jalan_desa_api with fade
     sumarno "Maafkan aku, Bu. Aku janji akan menyusul Ibu ke posko sebelum matahari terbit."
     ibu "Janji, ya, No? Ibu tunggu di posko. Jaga diri baik-baik."
     sumarno "Paman, aku titip Ibu dan Adik, ya. Tolong jaga mereka sampai aku kembali."
@@ -1187,7 +1188,7 @@ label with_laskar:
     sumarno "Paman, Ibu, Sumarno izin pamit!"
 
     # --- Scene 01B-1 EXT. Titik Kumpul Laskar, Belakang Pasar - Malam ---
-    scene black with fade
+    scene bg gudang_tua with fade
     "Di balik reruntuhan gudang tua belakang pasar, belasan pemuda laskar berkumpul mengitari peta kasar yang digambar di atas selembar karung. Lampu minyak kecil menjadi satu-satunya penerangan. Beberapa jerigen bensin berjajar di sudut, ditutupi kain basah."
     "Sumarno dan temannya melangkah masuk, napas keduanya masih terengah setelah berlari dari desa."
     pasukan_laskar "Komandan! Ini Sumarno, yang tadi saya ceritakan. Dia mau ikut."
@@ -1203,7 +1204,7 @@ label with_laskar:
     "Sumarno menerima satu jerigen kecil dan sebuah bungkusan kain dari tangan temannya. Tangannya sedikit gemetar, tapi pandangannya mantap."
 
     # --- Scene 01B-2 EXT. Stasiun Barat, Stasiun Timur, dan Alun-alun Kota - Malam ---
-    scene black with fade
+    scene bg stasiun_tiket with fade
     "Stasiun Barat terlihat sunyi. Rel-rel kosong membentang, dan lonceng stasiun tergantung diam tanpa suara. Dua laskar berjaga di ujung peron, sementara Sumarno dan temannya menyusup masuk lewat pintu samping."
     pasukan_laskar "Pastikan kosong dulu, No. Cek ruang tiket, aku cek gudang."
 
@@ -1246,14 +1247,17 @@ label with_laskar:
         $ renpy.notify("Semangat Juang++ (Jejak Bensin sempurna)")
         pasukan_laskar "(Berbisik) Rapi sekali, No. Seperti sudah biasa."
         sumarno "(Batin) Biasa? Ini kali pertama."
+        scene bg stasiun_tiket_api with dissolve
         "Sumarno menarik napas dalam-dalam dan menuang bensin sepanjang lantai kayu. Temannya menyalakan korek. Api menjalar cepat, menjilat dinding, lalu naik ke atap seng."
     elif b2_hasil == "cukup":
         $ semangat_juang += 0.5
         $ renpy.notify("Semangat Juang+ (Jejak Bensin)")
         pasukan_laskar "(Berbisik) Cukup, No. Semoga api itu mau menurut."
+        scene bg stasiun_tiket_api with dissolve
         "Sumarno menarik napas dalam-dalam dan menuang bensin sepanjang lantai kayu. Temannya menyalakan korek. Api menjalar cepat, menjilat dinding, lalu naik ke atap seng."
     else:
         pasukan_laskar "(Berbisik, tajam) Bensinnya habis, No! Nyalakan dari sini, lalu lari!"
+        scene bg stasiun_tiket_api with dissolve
         "Sumarno menyalakan sisa jejak dari jarak dekat dan melompat keluar lewat pintu samping. Api hanya merambat setengah jalan."
         pasukan_laskar "Tidak habis terbakar. Biar yang lain menyelesaikan. Ayo!"
 
@@ -1266,14 +1270,18 @@ label with_laskar:
         "Penjaga itu tidak berkata apa-apa. Ia hanya menatap Sumarno lama sebelum menghilang ke dalam gelap."
 
     "Mereka berlari keluar tanpa menoleh ke belakang."
+    scene bg stasiun_terbakar with fade
     "Di Stasiun Timur, gerakan mereka semakin cepat dan semakin sunyi. Tidak ada kata yang terucap, hanya aba-aba tangan dan suara langkah di atas kerikil rel. Dalam waktu singkat, kobaran kedua menyala di kejauhan."
+    scene bg gedung_pemerintahan with fade
     "Terakhir, mereka tiba di alun-alun. Gedung Pemerintahan berdiri megah di bawah sinar bulan. Di bawah pohon beringin, sisa-sisa bambu runcing buatan anak-anak masih tertancap rapi di tanah."
     sumarno "(Menatap bangunan itu) Anak-anak itu mengumpulkan bambu di sini kemarin..."
     pasukan_laskar "Makanya kita lakukan ini, No. Biar bambu-bambu itu nanti punya kota untuk dibela."
-    "Sumarno mengangguk. Ia melangkah maju, menyiram bensin di tangga depan, lalu mundur ke belakang bersama pasukan lainnya. Sebuah ledakan sederhana mengguncang gedung. Api membubung tinggi ke langit malam, menerangi seluruh alun-alun."
+    "Sumarno mengangguk. Ia melangkah maju, menyiram bensin di tangga depan, lalu mundur ke belakang bersama pasukan lainnya."
+    scene bg gedung_pemerintahan_api with vpunch
+    "Sebuah ledakan sederhana mengguncang gedung. Api membubung tinggi ke langit malam, menerangi seluruh alun-alun."
 
     # --- Scene 01B-3 EXT. Jalan Keluar Kota - Menjelang Subuh ---
-    scene black with fade
+    scene bg jalan_desa_api with fade
     "Di belakang mereka, kota mulai bergemuruh. Atap-atap runtuh, dan kepulan asap tebal mengaburkan bintang-bintang. Wajah Sumarno dan temannya hitam oleh jelaga, napas mereka berat."
     "Langit di timur mulai memucat tipis."
     pasukan_laskar "No! Sudah hampir subuh! Kamu masih ingat janjimu ke ibumu?"
@@ -1299,7 +1307,7 @@ label with_laskar:
         sumarno "(Batin, terengah) Terlambat... Paman pasti marah."
 
     # --- Scene 01B-4 EXT. Posko Evakuasi, Lereng Gunung Slamet - Subuh ---
-    scene black with fade
+    scene bg baseh_tenda_subuh with fade
     if b3_hasil == "terlambat":
         "Sumarno tiba di posko dengan baju kotor dan napas tersengal. Langit sudah terang oranye keemasan. Dari kejauhan, ia melihat Ibu sedang duduk di depan tenda sambil memeluk Adik yang tertidur."
         sumarno "Bu!"
@@ -1326,6 +1334,7 @@ label with_laskar:
     "Adik terbangun dan mengucek matanya. Begitu melihat Sumarno, ia langsung menghambur memeluk kaki kakaknya."
     adik "Kakak! Kakak bau asap!"
     "Belum sempat Sumarno menjawab, terdengar ledakan besar dari arah kota. Tanah di bawah kaki mereka bergetar pelan. Semua orang di posko serentak menoleh."
+    scene bg lereng_lautan_api with dissolve
     "Sumarno berjalan ke tepi tebing tempat warga lain sudah berdiri. Dari atas sana, Purwokerto terlihat seperti lautan api, kobaran jingga yang membara dari ujung ke ujung kota."
     "Sumarno terdiam. Tangannya yang masih berbau bensin mengepal pelan di sisi tubuhnya. Api itu adalah api yang ia nyalakan dengan tangannya sendiri."
     sumarno "(Berbisik) Purwokerto..."
