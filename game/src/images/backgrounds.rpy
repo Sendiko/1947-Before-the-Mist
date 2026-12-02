@@ -45,6 +45,16 @@ image bg lereng_lautan_api = "images/backgrounds/bumi_hangus/bh_lereng_lautan_ap
 #   scene bg gedung_pemerintahan_api with vpunch
 #   show efek_langit_api at api_berkedip
 
+# --- Bab 4–7 --------------------------------------------------------------------------
+image bg alun_alun_konvoi = "images/backgrounds/bab4_7/b4_alun_alun_konvoi.png"  # Bab 4: konvoi Belanda di alun-alun hangus
+image bg parit_bambu = "images/backgrounds/bab4_7/b5_parit_bambu.png"            # Bab 5: parit kering, kabut pekat
+image bg rumah_kosong = "images/backgrounds/bab4_7/b5_rumah_kosong.png"          # Bab 5: rumah-rumah kosong, rumah Pak Guru
+image bg tebing_senja = "images/backgrounds/bab4_7/b7_tebing_senja.png"          # Bab 7: refleksi di tebing belakang posko
+image bg tebing_subuh = "images/backgrounds/bab4_7/b7_tebing_subuh.png"          # Bab 7: penutup, kabut menipis
+image bg markas_imam = "images/backgrounds/bab4_7/b7_markas_imam.png"            # Bab 7: Januari 1948, pasukan pelajar IMAM
+image bg kantor_mayer = "images/backgrounds/bab4_7/b7_kantor_mayer.png"          # Bab 7: 19 Desember 1948, subuh
+# Versi siluet lama tetap ada sebagai `bg tebing_senja_siluet` / `bg tebing_subuh_siluet` (props.rpy).
+
 # --- Lokasi misi Babak 2 ---------------------------------------------------------------
 # Telik Sandi
 image bg gang_pasar = "images/backgrounds/misi_babak2/ts_gang_pasar.png"                 # H1 antar logistik (Soldat Hendrik)

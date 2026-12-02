@@ -34,8 +34,8 @@ image prop lencana_imam = "images/props/lencana_imam.png"
 
 # --- 65–68. Background siluet (1920x1080) ----------------------------------------
 image bg lautan_api = "images/backgrounds/siluet/lautan_api.png"
-image bg tebing_senja = "images/backgrounds/siluet/tebing_senja.png"
-image bg tebing_subuh = "images/backgrounds/siluet/tebing_subuh.png"
+image bg tebing_senja_siluet = "images/backgrounds/siluet/tebing_senja.png"
+image bg tebing_subuh_siluet = "images/backgrounds/siluet/tebing_subuh.png"
 image bg jalan_berkabut = "images/backgrounds/siluet/jalan_berkabut.png"
 image bg kabut_menelan_jalan = "images/backgrounds/siluet/kabut_menelan_jalan.png"
 
