@@ -19,6 +19,9 @@ Skrip Python (Pillow + NumPy) yang dipakai untuk membuat aset di `design/` denga
 | `process_rumah.py` | Background rumah Sumarno: merapikan 4 gambar AI (dapur, teras, ruang tengah, jalan desa) dan membuat teras senja + ruang tengah malam (disinari ulang dari lampu teplok) + ruang tengah dengan cahaya api di jendela → `design/backgrounds/rumah_sumarno/`. Mengimpor `process_baseh.py` (argumen sama: raw, out, folder efek) |
 | `process_bumi_hangus.py` | Background malam bumi hangus (Bab 3): merapikan 6 gambar AI (gudang, ruang tiket, stasiun terbakar, Gedung Pemerintahan malam/terbakar, jalan setapak berobor), membuat ruang tiket mulai terbakar, dan lereng Baseh memandang kota lautan api (dari `baseh_lereng_fajar.png`) → `design/backgrounds/bumi_hangus/`. Argumen: raw, out, folder efek, path lereng |
 | `process_misi.py` | Background lokasi misi Babak 2: merapikan 13 gambar AI (9 Telik Sandi `ts_*`, 4 Penyergapan `gw_*`) → `design/backgrounds/misi_babak2/`. Mengimpor `process_baseh.py` |
+| `process_bab4_7.py` | Background Bab 4–7: merapikan 6 gambar AI (alun-alun & konvoi, parit bambu, rumah kosong Pak Guru, tebing, markas IMAM, kantor Mayer) + varian tebing subuh berkabut → `design/backgrounds/bab4_7/`. Mengimpor `process_baseh.py` |
+| `prepare_sprites.py` | Menyiapkan sprite dari `design/characters/base/` menjadi PNG setinggi 1080 px (posisi kepala & skala per karakter sudah diatur) → `game/images/characters/keluarga/`. Nama image & posisi ada di `game/src/images/sprites.rpy` |
+| `defringe.py`, `clean_hair.py` | Membersihkan sisa latar putih di tepi sprite dan di sela helai rambut (hanya kantong putih yang bersentuhan dengan area transparan, jadi putih mata tetap utuh) |
 | `remove_bg.py` | Menghapus latar putih polos dari sprite (dipakai untuk `sumarno_1947.png`) |
 
 ## Cara pakai
