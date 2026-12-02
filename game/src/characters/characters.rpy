@@ -28,6 +28,9 @@ define soldat = Character("Soldat", color="#d9d9d9")
 define pak_lurah = Character("Pak Lurah", color="#f0d9b5")
 define soeprapto = Character("Soeprapto", color="#b8e6ff")
 define suara_radio = Character("Suara Radio", color="#cccccc")
+define nenek = Character("Nenek", color="#f0d9b5")
+define ibu_muda = Character("Ibu Muda", color="#f0d9b5")
+define penjaga_stasiun = Character("Penjaga Stasiun", color="#f0d9b5")
 
 transform character_left:
     xalign 0.0

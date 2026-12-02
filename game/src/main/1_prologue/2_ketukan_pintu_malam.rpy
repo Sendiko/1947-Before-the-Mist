@@ -32,6 +32,10 @@ label night_knock:
 
     menu:
         "Memastikan Ibu dan Adik selamat sampai posko.":
+            $ ikatan_keluarga += 1
+            $ renpy.notify("Ikatan Keluarga++")
             jump with_uncle
         "Bergabung dengan pasukan laskar untuk mempertahankan kota.":
+            $ semangat_juang += 1
+            $ renpy.notify("Semangat Juang++")
             jump with_laskar
