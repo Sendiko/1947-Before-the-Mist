@@ -36,6 +36,15 @@ image nenek = "images/characters/pendukung/nenek.png"                    # Bab 3
 image ibu_muda = "images/characters/pendukung/ibu_muda.png"              # Bab 3, menggendong bayi
 image penjaga_stasiun = "images/characters/pendukung/penjaga_stasiun.png"  # Bab 3, Stasiun Barat
 
+## Gelombang D — tentara Belanda
+image sersan_willem = "images/characters/belanda/sersan_willem.png"      # pos pasar, jalan raya (stealth H3)
+image kopral_pieter = "images/characters/belanda/kopral_pieter.png"      # pos pasar
+image soldat_hendrik = "images/characters/belanda/soldat_hendrik.png"    # gang pasar (stealth H1)
+image kopral_gerrit = "images/characters/belanda/kopral_gerrit.png"      # jalan tepi sungai (stealth H2)
+image letnan_de_vries = "images/characters/belanda/letnan_de_vries.png"  # ajudan Mayer
+image soldat_jan = "images/characters/belanda/soldat_jan.png"            # operator radio
+image soldat = "images/characters/belanda/soldat.png"                    # tentara generik: Dirk, Bram, Maarten, dll.
+
 transform kiri:
     xanchor 0.5 xpos 0.24 yalign 1.0
 

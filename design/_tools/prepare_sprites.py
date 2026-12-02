@@ -33,6 +33,14 @@ SPEC = {
     "nenek": (250, 1130),
     "ibu_muda": (175, 1330),
     "penjaga_stasiun": (110, 1400),
+    # Gelombang D — tentara Belanda
+    "sersan_willem": (95, 1190),
+    "kopral_pieter": (105, 1150),
+    "soldat_hendrik": (110, 1320),
+    "kopral_gerrit": (100, 1280),
+    "letnan_de_vries": (85, 1380),
+    "soldat_jan": (105, 1330),
+    "soldat": (95, 1300),
 }
 os.makedirs(OUT, exist_ok=True)
 ONLY = sys.argv[3:] or list(SPEC)
