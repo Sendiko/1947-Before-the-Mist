@@ -1000,12 +1000,58 @@ screen bab3_b3_lari_subuh(state):
                 textbutton "Kanan →" action Function(b3_b3_lane, state, 1)
 
 
+screen stat_hud():
+    zorder 10
+    $ _hud_sj, _hud_ik, _hud_kw = bab7_compute_stats()
+    $ _hud_sj_i = int(round(_hud_sj))
+    $ _hud_ik_i = int(round(_hud_ik))
+    $ _hud_kw_i = int(round(_hud_kw))
+
+    frame:
+        xpos 24
+        ypos 24
+        xsize 260
+        padding (16, 12)
+        background "#161412cc"
+
+        vbox:
+            spacing 8
+            xfill True
+
+            text "STATISTIK" size 15 bold True color "#ede6d6" kerning 1.5
+
+            vbox:
+                spacing 3
+                hbox:
+                    xfill True
+                    text "Semangat Juang" size 15 color "#eaa08e"
+                    text "[_hud_sj_i]" xalign 1.0 size 15 bold True color "#eaa08e"
+                bar value _hud_sj range 100 xfill True ysize 8
+
+            vbox:
+                spacing 3
+                hbox:
+                    xfill True
+                    text "Ikatan Keluarga" size 15 color "#a9bccb"
+                    text "[_hud_ik_i]" xalign 1.0 size 15 bold True color "#a9bccb"
+                bar value _hud_ik range 100 xfill True ysize 8
+
+            vbox:
+                spacing 3
+                hbox:
+                    xfill True
+                    text "Kewaspadaan" size 15 color "#c6d4b0"
+                    text "[_hud_kw_i]" xalign 1.0 size 15 bold True color "#c6d4b0"
+                bar value _hud_kw range 100 xfill True ysize 8
+
+
 # ======================================================================
 # JALUR A — PERGI BERSAMA PAMAN
 # ======================================================================
 
 label with_uncle:
     $ chapter_2_route = "with_uncle"
+    show screen stat_hud
     sumarno "Maaf! Aku harus memastikan Ibu dan Adik selamat sampai posko. Pertahankan kota tercinta kita!"
     pasukan_laskar "Baiklah, No. Kamu tak perlu khawatir. Segera pergi ke posko evakuasi."
     paman "Ayo, No! Kita tidak punya banyak waktu."
@@ -1178,6 +1224,7 @@ label evacuation_route:
 
 label with_laskar:
     $ chapter_2_route = "with_laskar"
+    show screen stat_hud
     scene bg jalan_desa_api with fade
     sumarno "Maafkan aku, Bu. Aku janji akan menyusul Ibu ke posko sebelum matahari terbit."
     ibu "Janji, ya, No? Ibu tunggu di posko. Jaga diri baik-baik."
