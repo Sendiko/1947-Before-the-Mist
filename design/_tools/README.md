@@ -22,6 +22,13 @@ Skrip Python (Pillow + NumPy) yang dipakai untuk membuat aset di `design/` denga
 | `process_bab4_7.py` | Background Bab 4–7: merapikan 6 gambar AI (alun-alun & konvoi, parit bambu, rumah kosong Pak Guru, tebing, markas IMAM, kantor Mayer) + varian tebing subuh berkabut → `design/backgrounds/bab4_7/`. Mengimpor `process_baseh.py` |
 | `prepare_sprites.py` | Menyiapkan sprite dari `design/characters/base/` menjadi PNG setinggi 1080 px (posisi kepala & skala per karakter sudah diatur) → `game/images/characters/keluarga/`. Nama image & posisi ada di `game/src/images/sprites.rpy` |
 | `defringe.py`, `clean_hair.py` | Membersihkan sisa latar putih di tepi sprite dan di sela helai rambut (hanya kantong putih yang bersentuhan dengan area transparan, jadi putih mata tetap utuh) |
+| `render_c_bab3_ui.py` | Kit UI 5 minigame Bab 3 (A1 Keseimbangan, A2 Alihkan Perhatian, B1 Pastikan Kosong, B2 Jejak Bensin, B3 Lari Sebelum Subuh) + 5 mockup → `ref_C_*/minigame_bab3/` (salin ke `game/images/minigame/bab3/`; panduan di `game/src/images/minigame_bab3.rpy`). Argumen ke-4: gambar AI adegan A2 (`design/minigame_bab3/raw/a2_adegan_raw.png`) |
+| `process_cg.py` | Perbesar 13 CG event (Figma AI, `design/cg/raw/`) + 4 versi kereta keong (`design/cg/kereta/`) ke 1920x1080 → `game/images/cg/`. Definisi image di `game/src/images/cg.rpy` |
+| `make_kereta_keong.py` | Buat versi 1/3/5/6 keong dari `design/cg/raw/12_kereta_keong_6.png` dengan menutup keong di ekor pakai tambalan tanah → `design/cg/kereta/` |
+| `make_side_images.py` | Potret side image 324x374 (kartu kertas gaya C) dipotong dari sprite di `game/images/characters/` → `design/side_image/` (salin ke `game/images/side/`; definisi di `game/src/images/side_images.rpy`). Butuh `prepare_sprites_spec.py` || `mockup_side_image.py` | Mockup side image di textbox → `_preview/31_side_image.png` |
+| `prepare_sumarno_varian.py` | Varian kostum Sumarno (jelaga, penyusup, memikul) dari `design/characters/base/` → `game/images/characters/keluarga/sumarno_<varian>.png`, kepala diskalakan sama dengan sprite dasar |
+| `make_figuran.py` | Siluet figuran dari sprite: 20 siluet satuan + 5 kelompok (pengungsi, tentara, laskar) → `design/figuran/` (salin ke `game/images/figuran/`; definisi di `game/src/images/figuran.rpy`) |
+| `make_ekspresi.py` | Overlay ekspresi (sedih, merona, tegang, muram, kaget) seukuran kanvas sprite untuk Sumarno (4 kostum), Ibu, Adik, Paman, Komandan, Laskar, Mayer → `design/ekspresi/` (salin ke `game/images/ekspresi/`; layeredimage di `game/src/images/ekspresi.rpy`). Titik mata/mulut diisi manual di `FACE` |
 | `remove_bg.py` | Menghapus latar putih polos dari sprite (dipakai untuk `sumarno_1947.png`) |
 
 ## Cara pakai
