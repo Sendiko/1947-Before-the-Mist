@@ -4,6 +4,7 @@
 default babak2_day = 1
 default babak2_action = 1
 default babak2_slots_completed = 0
+default _babak2_intro_shown = False
 
 default activity_play_count = {
     "telik_sandi": 0,
@@ -163,7 +164,16 @@ screen babak2_map_hub():
 
 
 label babak2_hub:
+    if not _babak2_intro_shown:
+        $ _babak2_intro_shown = True
+        scene kartu babak2 with fade
+        pause 1.8
+        scene kartu bab6 with dissolve
+        pause 1.8
+
     while babak2_slots_completed < 6 and babak2_has_available_activity():
+        $ set_sumarno_kostum("dasar")
+        $ _sprites_suppressed = False
         scene black with dissolve
         call screen babak2_map_hub
         $ _hub_choice = _return
