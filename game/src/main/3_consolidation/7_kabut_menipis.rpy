@@ -58,45 +58,47 @@ init python:
 
 
 screen keong_train_panel(shell_count):
+    ## Tampilan: kit minigame (lokomotif + gerbong cangkang keong)
+    $ _cars = max(1, min(6, int(shell_count)))
     frame:
+        style "mg_panel"
         xalign 0.5
-        yalign 0.14
-        padding (28, 16)
+        yalign 0.1
         vbox:
-            spacing 8
-            text "Kereta Api Cangkang Keong Adik":
+            spacing 10
+            text "KERETA API CANGKANG KEONG ADIK" style "mg_label" xalign 0.5
+            hbox:
                 xalign 0.5
-                size 22
-                color "#ede6d6"
-            $ _cars = max(1, min(6, int(shell_count)))
-            $ _train_str = "LOKO" + (" — (o)" * _cars)
-            text "[_train_str]":
-                xalign 0.5
-                size 26
-                color "#e9c27a"
+                spacing -6
+                add "lokomotif" yalign 1.0
+                for _i in range(_cars):
+                    add ("gerbong_keong_%d" % (_i + 1)) yalign 1.0
 
 
 screen refleksi_stat_panel(sj, ik, kw, show_hint=False):
+    ## Tampilan: kit minigame (ikon stat)
     frame:
+        style "mg_panel"
         xalign 0.96
         yalign 0.30
-        xsize 320
-        padding (24, 20)
+        xsize 400
         vbox:
             spacing 14
-            text "Refleksi Diri" xalign 0.5 size 24 bold True color "#ede6d6"
+            xfill True
+            text "Refleksi Diri" style "mg_judul" size 32 xalign 0.5
 
-            text "Semangat Juang" size 18 color "#eaa08e"
-            bar value sj range 100 xfill True ysize 14
-
-            text "Ikatan Keluarga" size 18 color "#a9bccb"
-            bar value ik range 100 xfill True ysize 14
-
-            text "Kewaspadaan" size 18 color "#c6d4b0"
-            bar value kw range 100 xfill True ysize 14
+            for _ikon, _nama, _nilai, _warna in [("stat_semangat", "Semangat Juang", sj, "#eaa08e"), ("stat_keluarga", "Ikatan Keluarga", ik, "#a9bccb"), ("stat_kewaspadaan", "Kewaspadaan", kw, "#c6d4b0")]:
+                hbox:
+                    spacing 14
+                    add _ikon yalign 0.5 zoom 0.8
+                    vbox:
+                        yalign 0.5
+                        spacing 4
+                        text _nama style "mg_isi" size 22 color _warna
+                        bar value _nilai range 100 style "mg_bar" xsize 250
 
             if show_hint:
-                text "Masih ada waktu" xalign 0.5 size 17 italic True color "#d9d0c2"
+                text "Masih ada waktu" style "mg_isi" size 20 italic True xalign 0.5 color "#d9d0c2"
 
 
 # ==============================================================================
@@ -113,8 +115,12 @@ label kabut_menipis:
     $ _b7_least = bab7_least_activity(_b7_ts, _b7_gw, _b7_lk, _b7_sj, _b7_ik, _b7_kw)
     $ _b7_low_stat = bab7_lowest_stat(_b7_sj, _b7_ik, _b7_kw)
 
+    $ kostum_sumarno = "dasar"
+    call kartu_layar("kartu bab7")
+
     # --- Scene 01 INT. Markas, Bekas Penggilingan Padi - Malam ---
     scene bg markas_malam with fade
+    show figuran kelompok_laskar
     "{i}(Peta karung dari Bab 5 terbentang. Tiga titik arang menyala bergantian. Kabut di atas peta tampak lebih tipis dari terakhir kali.){/i}"
     "Tiga pekan telah lewat sejak malam pertama di penggilingan ini. Lampu minyak masih berselubung kain hitam, tapi lingkaran orang di sekeliling peta kini lebih besar, dan wajah-wajahnya lebih keras."
     "Komandan Laskar menyentuh peta dengan ujung rantingnya. Tiga titik arang kini dikelilingi coretan yang tak ada di malam pertama."
@@ -142,12 +148,13 @@ label kabut_menipis:
     if _b7_least == "telik_sandi":
         $ bab7_consequence = "ibu_jamu"
         $ ibu_jamu_hilang = True
+        scene cg bakul_jamu with dissolve
         "Seorang laskar menerobos masuk lewat pintu belakang, bajunya basah oleh embun dan keringat. Ia meletakkan sesuatu di atas peta: sebuah bakul anyaman, kosong. Tutupnya hilang."
         pasukan_laskar "Ditemukan di depan pos pasar, Komandan. Botol-botolnya pecah. Ibu Jamu tidak ada."
         "Sumarno merasa lantai bergeser di bawah kakinya."
-        sumarno "Dia... dia duduk terlalu dekat meja jaga. Kolonel Mayer sudah lama memperhatikan itu."
+        sumarno kaget "Dia... dia duduk terlalu dekat meja jaga. Kolonel Mayer sudah lama memperhatikan itu."
         komandan_laskar "Kita tahu, Marno. Hanya saja kabar itu sampai terlambat."
-        sumarno "(Pelan) Kalau saja Marno lebih sering mendengar. Kalau saja Marno yang menyampaikannya lebih dulu..."
+        sumarno sedih "(Pelan) Kalau saja Marno lebih sering mendengar. Kalau saja Marno yang menyampaikannya lebih dulu..."
         komandan_laskar "Dia tahu risikonya. Setiap orang di ruangan ini tahu risikonya."
         "Komandan mengangkat bakul kosong itu dan meletakkannya di sudut, seperti meletakkan sesuatu yang suci."
         komandan_laskar "Tapi telinga terbaik kita sudah hilang. Mulai sekarang kita tuli separuh, dan hanya kamu yang bisa belajar mendengar lagi."
@@ -158,7 +165,7 @@ label kabut_menipis:
         "Mantri Karto tiba di markas pada dini hari. Jubah putihnya yang kotor oleh lumpur kini lebih mirip jubah orang berkabung."
         mantri_karto "Rombongan pengungsi dari sebelah utara disergap di tikungan jalur tikus. Dua orang tertinggal. Satu di antaranya Pak Guru."
         "Sumarno berdiri terlalu cepat, kursinya terguling."
-        sumarno "Pak Guru? Yang rumahnya berpagar kayu?"
+        sumarno kaget "Pak Guru? Yang rumahnya berpagar kayu?"
         mantri_karto "Mereka tidak punya senjata untuk melawan, Nak. Rombongan itu hanya membawa tongkat dan buntelan. Kalau saja ada satu dua senapan..."
         "Sumarno teringat lembar daftar di meja Sersan Willem. Nama itu bukan sekadar nama. Itu orang yang mengajarinya membaca, dan juga membaca bahasa para penjajah."
         sumarno "(Batin) Pelajaran yang kukira sia-sia. Pelajaran itu yang membuatku bisa menguping Willem. Dan Pak Guru sendiri tidak bisa diselamatkan."
@@ -171,9 +178,9 @@ label kabut_menipis:
         "Paman tiba di markas dengan napas memburu, tangannya menghitam."
         paman "Karangnangka. Dawuhan Wetan. Dua-duanya sudah rata. Urutan di meja Mayer... mereka menepati daftar itu."
         "Sumarno merasakan dingin merambat dari tengkuk."
-        sumarno "Baseh?"
+        sumarno kaget "Baseh?"
         paman "Baseh selamat, No. Kali ini. Tapi Pak Lurah sendiri yang menggendong anak-anak turun ke parit. Lima puluh orang kehilangan rumah dalam satu pagi."
-        sumarno "Marno... tidak ada di sana."
+        sumarno sedih "Marno... tidak ada di sana."
         paman "Memang tidak. Tapi kamu juga tidak bisa ada di mana-mana."
         "Pak Lurah masuk, debu menempel di janggutnya. Ia menatap Sumarno tanpa kemarahan, hanya kelelahan yang dalam."
         pak_lurah "Yang hidup butuh tempat tinggal, Nak. Jangan lupakan lereng ini."
@@ -188,11 +195,15 @@ label kabut_menipis:
     "Adik menerima cangkang itu dan menatapnya serius, seperti memeriksa barang dagangan."
     adik "Tidak lecet. Bagus."
 
+    # CG kereta keong: panjang kereta mengikuti jumlah cangkang yang dikumpulkan
+    $ renpy.scene()
+    $ renpy.show(cg_kereta_keong(cangkang_keong))
+    with dissolve
     show screen keong_train_panel(cangkang_keong)
 
     if cangkang_keong <= 1:
         "Sumarno hanya punya sedikit yang bisa ia berikan. Kereta Adik di tanah hanya dua gerbong, pendek dan hampir tidak bisa disebut kereta."
-        adik "(Menatap kereta pendeknya) Kakak, kok cuma sedikit?"
+        adik sedih "(Menatap kereta pendeknya) Kakak, kok cuma sedikit?"
         sumarno "(Pelan) Kakak sibuk, Dik. Maaf. Kakak janji bawa lebih banyak."
         adik "(Mengangguk, lalu tersenyum kecil) Kereta pendek juga kereta kok, Kak."
     elif cangkang_keong <= 3:
@@ -205,9 +216,9 @@ label kabut_menipis:
     else:
         "Begitu melihat Sumarno membuka telapak tangannya, Adik berhenti bernapas."
         "Sumarno membuka kain kecil berisi enam cangkang keong dengan berbagai bentuk dan warna. Ia memungutnya satu demi satu dari jalan-jalan kota, parit, dan rel."
-        adik "(Berbisik) Banyaaak sekali..."
+        adik kaget "(Berbisik) Banyaaak sekali..."
         "Kereta yang dibangun Adik hari itu memanjang dari ujung tikar sampai mendekati akar pohon mangga. Ibu, yang berdiri di dekat tungku, diam-diam menyeka sudut matanya."
-        ibu "(Pelan) Panjangnya sampai pohon itu, Dik."
+        ibu merona "(Pelan) Panjangnya sampai pohon itu, Dik."
         adik "(Berbinar) Sampai stasiun! Kakak, sampai stasiun!"
 
     hide screen keong_train_panel
@@ -246,8 +257,12 @@ label kabut_menipis:
 
     # --- Scene 05 INT. Markas Baru, Rumah Tua di Pinggir Kota - Malam, Januari 1948 ---
     scene bg markas_imam with fade
+    show kartu tanggal_januari_1948 with dissolve
+    pause 2.0
+    hide kartu with dissolve
     "{i}Januari 1948. Perjanjian Renville ditandatangani. Garis demarkasi memotong Banyumas, dan Purwokerto tetap di tangan Belanda.{/i}"
     "Markas berpindah dari penggilingan ke sebuah rumah tua yang hampir tertutup rimbun pisang. Di dalamnya, belasan remaja duduk bersila di lantai. Beberapa masih mengenakan seragam sekolah yang pudar, lengkap dengan lencana yang sudah hampir lepas."
+    scene cg imam with dissolve
     "Seorang pemuda bertubuh tegap berdiri di depan peta, tidak lebih tua dari dua puluh."
     soeprapto "Nama kami IMAM. Indonesia Merdeka atau Mati."
     "Sumarno memandang wajah-wajah itu. Terlalu muda, terlalu bersih, terlalu mirip dirinya beberapa bulan lalu."
@@ -275,6 +290,9 @@ label kabut_menipis:
 
     # --- Scene 06 EXT. Alun-alun Purwokerto, Kantor Belanda - Subuh, 19 Desember 1948 ---
     scene bg kantor_mayer with fade
+    show kartu tanggal_desember_1948 with dissolve
+    pause 2.0
+    hide kartu with dissolve
     "{i}Desember 1948. Hampir satu tahun setelah Renville.{/i}"
     "Sebuah radio berderak di atas meja peta Kolonel Mayer. Suara penyiar menggema di antara dinding gosong yang telah ditambal seng."
     suara_radio "...pasukan Belanda telah memulai aksi polisionil terhadap Republik Indonesia. Yogyakarta, ibu kota Republik, sedang dikepung..."
@@ -292,20 +310,22 @@ label kabut_menipis:
 
     # --- Scene 07 EXT. Tebing Kecil, Belakang Posko - Subuh ---
     scene bg baseh_tenda_subuh with dissolve
+    show efek_kabut3 at kabut_geser(90.0)
     "Sumarno terbangun oleh suara langkah. Paman berdiri di pintu tenda dengan napas berat, di tangannya sebuah radio kecil yang baterainya hampir habis."
     paman "Yogya dikepung, No. Belanda menyerang lagi."
     "Sumarno bangun perlahan. Di luar tenda, kabut sudah mulai menipis. Bukan menghilang, hanya lebih tipis dari biasanya, seperti tirai yang sebentar lagi diangkat."
     ibu "(Dari belakang, tenang) Kamu akan pergi."
     sumarno "Bukan pergi, Bu. Marno akan pulang."
+    scene cg penutup with dissolve
     "Ibu menyentuh pipinya."
     ibu "Janji yang bisa ditepati saja, No."
     "Adik, setengah tertidur, memeluk cangkang-cangkangnya."
     adik "Kakak... kereta apinya mau sampai stasiun, ya?"
-    sumarno "(Berjongkok, menahan tangis) Sebentar lagi, Dik. Sebentar lagi."
+    sumarno sedih "(Berjongkok, menahan tangis) Sebentar lagi, Dik. Sebentar lagi."
     scene bg tebing_subuh with dissolve
     "Sumarno menatap Purwokerto di kejauhan. Garis kota yang gelap itu tampak lebih jelas dari biasanya."
 
+    call kartu_layar("kartu babak3", 3.0)
     scene black with fade
-    "{i}BABAK 3 — Kabut Menipis.{/i}"
 
     return

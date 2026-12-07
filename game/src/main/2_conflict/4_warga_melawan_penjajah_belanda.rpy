@@ -1,14 +1,16 @@
 default chapter_2_route = "unknown"
 
 label warga_melawan_penjajah_belanda:
+    call kartu_layar("kartu babak2")
+    call kartu_layar("kartu bab4")
     scene bg baseh_dapur with fade
     "Matahari terbit di balik kabut tebal. Asap hitam dari kota masih terlihat di kejauhan, tipis dan menggantung seperti kain lusuh."
     "Di dapur umum, para ibu membagikan bubur encer. Tidak ada yang berbicara banyak."
 
     adik "Kak, makan. Kata Ibu kalau tidak makan nanti sakit."
-    sumarno "(Tersenyum tipis) Iya, Dik. Terima kasih."
+    sumarno muram "(Tersenyum tipis) Iya, Dik. Terima kasih."
     "Adik duduk di sampingnya, menyusun cangkang keong di atas tanah. Hanya ada satu cangkang, jadi kereta apinya tidak bisa bergerak."
-    adik "Kak, kita pulang kapan?"
+    adik sedih "Kak, kita pulang kapan?"
     sumarno "Nanti, Dik. Kalau semuanya sudah aman."
 
     if chapter_2_route == "with_uncle":
@@ -16,10 +18,12 @@ label warga_melawan_penjajah_belanda:
     elif chapter_2_route == "with_laskar":
         "Ia menatap telapak tangannya yang masih menghitam oleh jelaga. Bau bensin belum hilang meski sudah dicuci. Ia tidak berani menatap Ibu terlalu lama."
 
-    paman "Semua kumpul! Ada kabar dari bawah!"
+    paman tegang "Semua kumpul! Ada kabar dari bawah!"
 
     scene bg alun_alun_konvoi with dissolve
+    show figuran barisan_tentara
     "Iring-iringan truk dan jip Belanda memasuki alun-alun Purwokerto. Tidak ada sambutan, tidak ada perlawanan. Yang ada hanya puing hitam, bau hangus, dan asap yang masih mengepul dari Gedung Pemerintahan."
+    scene cg mayer_bambu with dissolve
     "Kolonel Jantje Mayer turun dari jipnya. Sepatu botnya menginjak abu. Ia menatap sekeliling tanpa ekspresi."
     tentara_belanda "Kolonel, stasiun, jembatan, dan gedung pemerintahan semuanya hancur. Tidak ada yang bisa dipakai."
     kolonel_mayer "(Pelan, dingin) Mereka tidak meninggalkan kita kota. Mereka meninggalkan kita kuburan."
@@ -30,20 +34,24 @@ label warga_melawan_penjajah_belanda:
     kolonel_mayer "Artileri kita sudah tiba. Biarkan gunung itu tahu kita ada di sini."
 
     scene bg baseh_balai with dissolve
+    show figuran kerumunan_pengungsi
     "Para pengungsi berkerumun di depan balai bambu. Paman naik ke atas bangku kayu, napasnya masih belum teratur. Sumarno berdiri di barisan depan, Adik menggenggam ujung bajunya."
-    paman "Dengar semua! Belanda sudah masuk Purwokerto siang ini."
+    paman tegang "Dengar semua! Belanda sudah masuk Purwokerto siang ini."
     "Bisik-bisik menyebar di antara kerumunan. Seorang ibu menutup mulutnya dengan jarik."
     warga_pengungsi "Pak, bagaimana rumah kami? Sawah kami?"
     paman "Kota sudah jadi abu, Bu. Mereka tidak menemukan apa-apa yang bisa dipakai. Tapi mereka sedang menggeledah rumah-rumah, satu per satu. Dan mereka membawa meriam."
     "Sebuah siulan panjang membelah udara."
-    paman "TIARAP! SEMUA MASUK KOLONG BALAI!"
-    scene bg baseh_balai_debu with vpunch
+    paman kaget "TIARAP! SEMUA MASUK KOLONG BALAI!"
+    scene cg lindungi_adik with vpunch
+    show efek_kilatan at kilat
+    show efek_debu at debu_turun
     "DUAR! Tanah di lereng bawah posko meledak. Atap anyaman bambu bergetar, debu berjatuhan. Jeritan pecah di mana-mana. Sumarno menerjang Adik dan menutup tubuh kecil itu dengan badannya."
     "Dua dentuman lagi menyusul, makin dekat, lalu semuanya hening. Hanya ada suara bayi menangis dan batuk-batuk di antara debu."
-    adik "Kak... itu bukan lampion lagi ya?"
-    sumarno "(Pelan) Bukan, Dik."
+    adik sedih "Kak... itu bukan lampion lagi ya?"
+    sumarno sedih "(Pelan) Bukan, Dik."
     "Ibu merangkak mendekat, memeluk keduanya sekaligus. Tangannya gemetar hebat, tapi ia tidak menangis."
 
+    $ kostum_sumarno = "dasar"
     scene bg baseh_tenda_senja with dissolve
     "Sore menjelang senja. Kabut tipis mulai turun dari puncak gunung."
     "Para pengungsi memperbaiki tenda yang roboh. Sumarno memanggul sebatang bambu patah, tapi pandangannya kosong ke arah kota."
@@ -70,18 +78,23 @@ label warga_melawan_penjajah_belanda:
     sumarno "Dua-duanya, Bu. Tapi Marno tidak mau kita terus lari."
     "Ibu menatapnya, matanya berkaca-kaca, lalu mengangguk perlahan."
     sumarno "Semalam Marno janji sebelum matahari terbit, dan Marno nyaris telat. Kali ini Marno tidak berani janji soal waktu, Bu. Tapi Marno janji akan pulang."
-    ibu "Janji yang bisa kamu tepati saja, No. Itu sudah cukup buat Ibu."
+    ibu sedih "Janji yang bisa kamu tepati saja, No. Itu sudah cukup buat Ibu."
     "Ibu mencium kening Sumarno, lebih lama dari biasanya."
-    adik "Kak, mau pergi lagi?"
+    adik sedih "Kak, mau pergi lagi?"
     sumarno "(Berjongkok, tersenyum) Sebentar saja, Dik."
+    scene cg cangkang_keong with dissolve
     "Adik menyodorkan satu-satunya cangkang keong yang ia punya."
     adik "Pegang ini. Biar kereta apinya ikut jaga Kakak. Tapi nanti dibalikin ya, soalnya gerbong batubaranya cuma satu ini."
     "Sumarno menerima cangkang itu dengan kedua tangan, lalu menyimpannya di saku dada."
     sumarno "Siap, Dik. Kakak balikin. Sama gerbong-gerbong barunya."
 
+    scene bg baseh_tenda_senja with dissolve
+    show efek_kabut3 at kabut_geser(90.0)
+    show efek_kabut2 at kabut_geser(60.0)
     "Matahari tenggelam di balik punggung gunung. Kabut turun semakin tebal, menelan jalan setapak di belakang posko."
     "Paman sudah menunggu di ujung jalan dengan sebuah buntelan kecil di punggungnya."
     paman "Ayo, No. Kabut ini kawan kita malam ini."
+    scene cg lambaian_kabut with Dissolve(1.5)
     "Sumarno menoleh sekali lagi. Ibu berdiri di depan tenda dengan Adik di sampingnya, dua sosok kecil yang makin buram diselimuti kabut."
     "Ibu mengangkat tangannya pelan. Sumarno membalas, lalu berbalik, dan keduanya menghilang ke dalam putihnya kabut menuju kota."
     jump tiba_di_kota_untuk_bertarung

@@ -163,6 +163,9 @@ screen babak2_map_hub():
 
 
 label babak2_hub:
+    if babak2_slots_completed == 0:
+        call kartu_layar("kartu bab6")
+
     while babak2_slots_completed < 6 and babak2_has_available_activity():
         scene black with dissolve
         call screen babak2_map_hub

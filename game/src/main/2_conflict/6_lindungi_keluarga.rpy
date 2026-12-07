@@ -178,126 +178,106 @@ screen hujan_meriam_minigame(state):
 
     timer 0.05 repeat True action Function(hujan_meriam_tick, state, 0.05)
 
+    ## Tampilan: kit minigame (src/images/minigame_ui.rpy)
+    $ _ledak = state.phase == "salvo" and state.timer < 0.35
+
     frame:
+        style "mg_panel"
         xalign 0.5
         yalign 0.5
-        xsize 860
-        padding (32, 24)
+        xsize 900
 
         vbox:
             spacing 14
             xfill True
 
-            text "HUJAN MERIAM — Salvo [state.current_salvo] / [state.total_salvos]":
-                xalign 0.5
-                size 30
-                bold True
-
             hbox:
                 xfill True
-                if state.phase == "salvo":
-                    text "SIULAN PELURU! Pindahkan unit biru dari petak merah!" size 22 color "#e0563c"
-                else:
-                    text "Jeda antar salvo — rapikan posisi (ambil keong jika muncul)" size 22 color "#a9bf8e"
-                text "Terkena: [state.hits] / 2" xalign 1.0 size 22
+                vbox:
+                    text "LINDUNGI KELUARGA  ·  LERENG BASEH" style "mg_label"
+                    text "Hujan Meriam" style "mg_judul"
+                hbox:
+                    xalign 1.0
+                    yalign 0.5
+                    spacing 12
+                    add "ikon_salvo" yalign 0.5
+                    text "[state.current_salvo]/[state.total_salvos]" style "mg_judul" size 30 yalign 0.5
+                    null width 16
+                    add "ikon_terkena" yalign 0.5
+                    text "[state.hits]/2" style "mg_judul" size 30 yalign 0.5 color ("#ff8a6a" if state.hits else "#f3ead8")
 
-            bar:
-                value max(0.0, state.timer)
-                range state.timer_max
-                xfill True
-                ysize 20
+            if state.phase == "salvo":
+                text "Siulan peluru! Pindahkan warga dari petak sasaran!" style "mg_isi" color "#ff8a6a"
+            else:
+                text "Jeda antarsalvo. Rapikan posisi, ambil keong kalau muncul." style "mg_isi" color "#c6d4b0"
+
+            bar value max(0.0, state.timer) range state.timer_max style "mg_bar" xfill True
 
             grid 4 4:
                 xalign 0.5
                 spacing 10
 
                 for idx in range(16):
-                    $ _has_unit = idx in state.units
+                    $ _unit = state.units.get(idx)
                     $ _is_red = idx in state.red_cells
                     $ _is_sel = (state.selected_cell == idx)
-                    $ _is_keong = (state.keong_cell == idx)
 
-                    if _is_keong:
-                        textbutton "KEONG!\n(Ketuk)":
-                            xsize 175
-                            ysize 88
-                            background "#9a7a32"
-                            hover_background "#b89444"
-                            text_xalign 0.5
-                            text_size 20
-                            text_color "#ede6d6"
-                            action Function(hujan_meriam_click, state, idx)
-                    elif _has_unit and _is_red:
-                        $ _unit_label = state.units[idx]
-                        textbutton "[_unit_label]\n(BAHAYA!)":
-                            xsize 175
-                            ysize 88
-                            background ("#c9963a" if _is_sel else "#a8362a")
-                            hover_background "#c2412d"
-                            text_xalign 0.5
-                            text_size 19
-                            text_color "#ede6d6"
-                            action Function(hujan_meriam_click, state, idx)
-                    elif _has_unit:
-                        $ _unit_label = state.units[idx]
-                        textbutton "[_unit_label]":
-                            xsize 175
-                            ysize 88
-                            background ("#c9963a" if _is_sel else "#3f5568")
-                            hover_background "#56708a"
-                            text_xalign 0.5
-                            text_size 20
-                            text_color "#ede6d6"
-                            action Function(hujan_meriam_click, state, idx)
+                    if state.keong_cell == idx:
+                        $ _bg = "petak_aman"
+                    elif _is_sel:
+                        $ _bg = "petak_terpilih"
+                    elif _is_red and _unit:
+                        $ _bg = "petak_bahaya"
                     elif _is_red:
-                        textbutton "MERAH\n(Tembakan)":
-                            xsize 175
-                            ysize 88
-                            background "#6e2419"
-                            hover_background "#86301f"
-                            text_xalign 0.5
-                            text_size 18
-                            text_color "#eaa08e"
-                            action Function(hujan_meriam_click, state, idx)
+                        $ _bg = "petak_target"
                     else:
-                        textbutton "Aman":
-                            xsize 175
-                            ysize 88
-                            background "#2b2825"
-                            hover_background "#3b3733"
-                            text_xalign 0.5
-                            text_size 18
-                            text_color "#a39a8d"
-                            action Function(hujan_meriam_click, state, idx)
+                        $ _bg = "petak_aman"
 
-            text "Klik unit biru untuk memilih, lalu klik petak aman untuk memindahkan.":
-                xalign 0.5
-                size 18
-                color "#bdb3a6"
+                    button:
+                        xysize (175, 88)
+                        background _bg
+                        hover_background ("petak_aman_hover" if _bg == "petak_aman" else _bg)
+                        action Function(hujan_meriam_click, state, idx)
+
+                        if state.keong_cell == idx:
+                            add "keong_bercahaya" align (0.5, 0.5) zoom 0.85 at mg_kedip
+                        elif _unit:
+                            $ _tok = "token_ibu" if _unit == "Ibu" else ("token_adik" if _unit == "Adik" else "token_warga")
+                            hbox:
+                                align (0.5, 0.5)
+                                spacing 6
+                                add _tok zoom 0.95 yalign 0.5
+                                text _unit style "mg_isi" size 20 yalign 0.5
+                        if _ledak and _is_red:
+                            add "ledakan_petak"
+
+            text "Klik warga untuk memilih, lalu klik petak aman untuk memindahkan." style "mg_isi" size 22 xalign 0.5 color "#bdb3a6"
 
 
 screen bagi_jatah_minigame(state):
     modal True
 
+    ## Tampilan: kit minigame (src/images/minigame_ui.rpy)
     frame:
+        style "mg_panel"
         xalign 0.5
         yalign 0.5
-        xsize 760
-        padding (36, 28)
+        xsize 860
 
         vbox:
             spacing 16
             xfill True
 
-            text "BAGI JATAH — Dapur Umum Baseh":
-                xalign 0.5
-                size 30
-                bold True
+            vbox:
+                text "LINDUNGI KELUARGA  ·  DAPUR UMUM BASEH" style "mg_label"
+                text "Bagi Jatah" style "mg_judul"
 
-            text "Token Jatah Tersisa: [state.tokens_left] / [state.total_tokens]":
-                xalign 0.5
-                size 24
-                color "#e9c27a"
+            hbox:
+                spacing 8
+                text "Token jatah" style "mg_isi" yalign 0.5
+                null width 10
+                for _i in range(state.total_tokens):
+                    add ("token_jatah" if _i < state.tokens_left else "token_jatah_pakai") yalign 0.5
 
             vbox:
                 spacing 10
@@ -306,24 +286,26 @@ screen bagi_jatah_minigame(state):
                     $ _done = need in state.fulfilled
                     hbox:
                         xfill True
-                        text "[need]" yalign 0.5 size 22
-                        if _done:
-                            textbutton "Terpenuhi (Batalkan)":
-                                xalign 1.0
-                                background "#55663f"
-                                hover_background "#6b7f50"
-                                text_color "#ede6d6"
-                                action Function(bagi_jatah_toggle, state, need)
-                        else:
-                            textbutton "Beri Jatah":
-                                xalign 1.0
-                                sensitive (state.tokens_left > 0)
-                                action Function(bagi_jatah_toggle, state, need)
+                        hbox:
+                            spacing 18
+                            yalign 0.5
+                            add mg_ikon_kebutuhan(need) yalign 0.5 zoom 0.8
+                            text "[need]" style "mg_isi" yalign 0.5 color ("#c6d4b0" if _done else "#e6dccb")
+                        button:
+                            style "mg_tombol"
+                            xalign 1.0
+                            yalign 0.5
+                            selected _done
+                            sensitive (_done or state.tokens_left > 0)
+                            action Function(bagi_jatah_toggle, state, need)
+                            text ("Terpenuhi" if _done else "Beri Jatah") style "mg_tombol_text"
 
-            textbutton "Selesai Membagi":
+            button:
+                style "mg_tombol"
                 xalign 0.5
                 sensitive state.can_finish()
                 action Return("done")
+                text "Selesai Membagi" style "mg_tombol_text"
 
 
 # ==============================================================================
@@ -341,10 +323,13 @@ label lindungi_keluarga:
 label lindungi_keluarga_hari_1:
 
     # --- Scene 1.0 EXT. Posko Evakuasi, Desa Baseh - Menjelang Subuh ---
+    $ kostum_sumarno = "dasar"
     scene bg baseh_tenda_subuh with fade
-    "Hari 1 — Petak Kebun."
+    show kartu misi_lindungi_keluarga_hari1 with dissolve
+    pause 2.0
+    hide kartu with dissolve
     "Kabut turun pekat. Sumarno dan Paman muncul dari jalur tikus, napas mengepul. Ibu yang sedang menyalakan tungku di dapur umum menoleh, lalu menjatuhkan sendok kayunya."
-    ibu "Marno? Kamu kembali?"
+    ibu kaget "Marno? Kamu kembali?"
     sumarno "Marno ikut Paman, Bu. Marno tidak mau jauh dari Ibu dan Adik."
 
     if chapter_2_route == "with_laskar":
@@ -366,6 +351,8 @@ label lindungi_keluarga_hari_1:
     scene bg baseh_lereng with dissolve
     "Siulan panjang membelah fajar. Dari kejauhan, kilatan oranye berkedip di arah kota."
     scene bg baseh_lereng_salvo with Dissolve(0.15)
+    show efek_kilatan at kilat
+    show efek_debu at debu_turun
     "{i}(Total 4 salvo. Marker merah muncul 1 sampai 2 per salvo. Timer 3 detik. Pindahkan unit biru ke petak aman.){/i}"
     paman "(Berteriak) Petak merah! Pindah! Pindah!"
     sumarno "(Batin) Tiga hitungan. Satu, dua..."
@@ -450,6 +437,7 @@ label lindungi_keluarga_hari_1:
     # --- Scene 1.9 EXT. Balai Bambu, Posko Baseh - Senja ---
     if lk_hujan_failed:
         scene bg baseh_balai_debu with dissolve
+        show efek_debu at debu_turun
     else:
         scene bg baseh_balai with dissolve
     if lk_hujan_failed:
@@ -477,8 +465,12 @@ label lindungi_keluarga_hari_1:
 label lindungi_keluarga_hari_2:
 
     # --- Scene 2.0 EXT. Posko Evakuasi, Desa Baseh - Malam ---
+    $ kostum_sumarno = "dasar"
     scene bg baseh_tenda_senja with fade
-    "Hari 2 — Siulan di Atas Kabut."
+    show kartu misi_lindungi_keluarga_hari2 with dissolve
+    pause 2.0
+    hide kartu with dissolve
+    show figuran barisan_pengungsi_jauh
     "Tenda-tenda lebih padat. Beberapa pengungsi baru datang dari Karangnangka dengan wajah penuh debu."
     pak_lurah "Kemarin cuma enam petak yang dipakai. Besok bisa dua belas. Peluru mereka makin berani turun ke lembah."
     mantri_karto "(Mengusap peluh) Saya butuh obat lebih banyak, Pak. Luka kemarin sudah mulai bernanah."
@@ -493,6 +485,8 @@ label lindungi_keluarga_hari_2:
     scene bg baseh_lereng with dissolve
     "Kabut tipis tak lagi cukup menyembunyikan tenda. Siulan pertama membelah langit."
     scene bg baseh_lereng_salvo with Dissolve(0.15)
+    show efek_kilatan at kilat
+    show efek_debu at debu_turun
     "{i}(Total 5 salvo. Marker merah muncul 2 sampai 3 per salvo. 6 unit biru. Timer 3 detik.){/i}"
     sumarno "(Batin) Enam orang di enam petak. Aku tidak boleh salah menghitung."
 
@@ -570,6 +564,7 @@ label lindungi_keluarga_hari_2:
     # --- Scene 2.9 EXT. Balai Bambu, Posko Baseh - Senja ---
     if lk_hujan_failed:
         scene bg baseh_balai_debu with dissolve
+        show efek_debu at debu_turun
     else:
         scene bg baseh_balai with dissolve
     if lk_hujan_failed:
@@ -596,12 +591,16 @@ label lindungi_keluarga_hari_2:
 label lindungi_keluarga_hari_3:
 
     # --- Scene 3.0 EXT. Posko Evakuasi, Desa Baseh - Malam ---
+    $ kostum_sumarno = "dasar"
     scene bg baseh_balai with fade
-    "Hari 3 — Salvo Penutup."
+    show kartu misi_lindungi_keluarga_hari3 with dissolve
+    pause 2.0
+    hide kartu with dissolve
+    show figuran kerumunan_pengungsi
     "Pak Lurah mengumpulkan semua warga di balai. Wajah-wajah lelah, tapi tak ada yang beranjak."
     pak_lurah "Besok mereka menembak dengan semua yang mereka punya. Delapan petak harus berpindah dalam satu napas."
     sumarno "Marno yang mengomando, Pak. Marno janji tidak akan ada yang tertinggal."
-    adik "(Menarik baju Sumarno) Kak, kalau besok Kakak tidak pulang, kereta apinya ikut tidak pulang?"
+    adik sedih "(Menarik baju Sumarno) Kak, kalau besok Kakak tidak pulang, kereta apinya ikut tidak pulang?"
     sumarno "(Berjongkok, tersenyum) Kereta apinya akan pulang bersama Kakak. Dengan gerbong-gerbong baru."
 
     if chapter_2_route == "with_laskar":
@@ -613,6 +612,8 @@ label lindungi_keluarga_hari_3:
     scene bg baseh_lereng with dissolve
     "Siulan paling nyaring terdengar dari kota. Kali ini bukan satu, melainkan beruntun."
     scene bg baseh_lereng_salvo with Dissolve(0.15)
+    show efek_kilatan at kilat
+    show efek_debu at debu_turun
     "{i}(Total 6 salvo. Marker merah muncul 3 sampai 4 per salvo. 8 unit biru. Timer 3 detik.){/i}"
     paman "(Berteriak) Semua petak! Jangan berhenti bergerak!"
     sumarno "(Batin) Delapan. Empat petak merah. Satu, dua, tiga..."
@@ -693,6 +694,7 @@ label lindungi_keluarga_hari_3:
     # --- Scene 3.9 EXT. Balai Bambu, Posko Baseh - Senja ---
     if lk_hujan_failed:
         scene bg baseh_balai_debu with dissolve
+        show efek_debu at debu_turun
     else:
         scene bg baseh_balai with dissolve
     if lk_hujan_failed:

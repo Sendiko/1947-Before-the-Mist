@@ -579,6 +579,9 @@ init python:
 # SCREENS MINIGAME BAB 3
 # ======================================================================
 
+## Tampilan memakai kit aset di game/images/minigame/bab3/ (lihat src/images/minigame_bab3.rpy).
+## Logika permainan ada di kelas state di atas; screen hanya menggambar dan meneruskan input.
+
 screen bab3_a1_keseimbangan(state):
     modal True
 
@@ -589,71 +592,83 @@ screen bab3_a1_keseimbangan(state):
     key "K_d" action NullAction()
     timer 0.04 repeat True action Function(b3_a1_tick, state, 0.04)
 
-    frame:
+    $ _keys = _b3_pg.key.get_pressed()
+    $ _kiri = bool(_keys[_b3_pg.K_LEFT] or _keys[_b3_pg.K_a])
+    $ _kanan = bool(_keys[_b3_pg.K_RIGHT] or _keys[_b3_pg.K_d])
+    $ _aman = BAB3_CFG["a1_safe_min"] <= state.marker <= BAB3_CFG["a1_safe_max"]
+
+    # Posisi Sumarno di jalan menanjak mengikuti kemajuan segmen
+    $ _prog = min(1.0, state.elapsed / state.duration)
+    $ _x = int(260 + _prog * 1400)
+    $ _i = min(len(bab3_a1_tanah_y) - 2, _x // 120)
+    $ _y = int(bab3_a1_tanah_y[_i] + (bab3_a1_tanah_y[_i + 1] - bab3_a1_tanah_y[_i]) * ((_x - _i * 120) / 120.0))
+
+    add "a1_jalan_samping"
+
+    fixed:
+        xysize (360, 420)
+        at b3_miring(_x, _y + 8, (state.marker - 0.5) * 36)
+        add "a1_sumarno_badan"
+        if state.bekal_count >= 1:
+            add "a1_sumarno_buntelan_kanan"
+        if state.bekal_count >= 2:
+            add "a1_sumarno_buntelan_kiri"
+
+    # Bekal yang masih terbawa
+    hbox:
+        pos (40, 40)
+        spacing 8
+        add ("a1_buntelan_makanan" if state.bekal_count >= 1 else "a1_buntelan_makanan_hilang")
+        add ("a1_buntelan_pakaian" if state.bekal_count >= 2 else "a1_buntelan_pakaian_hilang")
+
+    vbox:
         xalign 0.5
-        yalign 0.5
-        xsize 940
-        padding (40, 32)
+        ypos 36
+        spacing 14
 
-        vbox:
-            spacing 18
-            xfill True
-
-            text "BEBAN DAN KESEIMBANGAN — Segmen [state.segment] / 3":
-                xalign 0.5
-                size 32
-                bold True
-
+        frame:
+            style "b3_panel"
+            xalign 0.5
             hbox:
-                xfill True
-                text "Buntelan tersisa: [state.bekal_count] / 2" size 22 color "#e8c37a"
-                text "Oleng: [state.oleng_count] / 2" xalign 1.0 size 22 color ("#e0563c" if state.oleng_count >= 2 else "#d9d0c2")
+                spacing 48
+                vbox:
+                    text "JALAN SETAPAK  ·  SEGMEN [state.segment]/3" style "b3_label"
+                    text "Beban dan Keseimbangan" style "b3_judul"
+                vbox:
+                    yalign 0.5
+                    text "OLENG" style "b3_label"
+                    text "[state.oleng_count] / 2" style "b3_judul" size 32 color (gui.menu_hover_color if state.oleng_count >= 2 else gui.menu_ink_color)
 
-            if state.helped:
-                text "Memapah warga — langkah terasa lebih berat (+25% goyangan)" xalign 0.5 size 20 color "#a9bccb"
+        fixed:
+            xalign 0.5
+            xysize (900, 100)
+            add "a1_bar_keseimbangan" yalign 0.5
+            if _aman:
+                add "a1_marker" xpos int(state.marker * 900) xanchor 0.5 yalign 0.5
+            else:
+                add "a1_marker" xpos int(state.marker * 900) xanchor 0.5 yalign 0.5 at b3_denyut
 
-            # Batang keseimbangan dengan zona aman 40% di tengah
-            frame:
-                xfill True
-                ysize 76
-                background "#1b1917"
-                fixed:
-                    xfill True
-                    yfill True
-                    # Zona aman tengah (30% - 70%)
-                    frame:
-                        xalign 0.5
-                        yalign 0.5
-                        xsize 344
-                        ysize 56
-                        background "#2f4a32"
-                    # Marker keseimbangan
-                    frame:
-                        xalign state.marker
-                        yalign 0.5
-                        xsize 22
-                        ysize 66
-                        background ("#a9bf8e" if (state.marker >= 0.30 and state.marker <= 0.70) else "#e0563c")
+        if not _aman:
+            text "Oleng! Kembalikan jarum ke tengah." style "b3_info" xalign 0.5 color "#ff9a7a"
+        elif state.helped:
+            text "Memapah warga: langkah lebih berat (+25% goyangan)" style "b3_info" xalign 0.5
 
-            text "Tahan ← / → (atau A / D) untuk menjaga marker di zona hijau":
-                xalign 0.5
-                size 22
-                color "#d9d0c2"
-
-            hbox:
-                xalign 0.5
-                spacing 24
-                textbutton "<-- Tahan/Klik Kiri" action Function(b3_a1_nudge, state, -1)
-                textbutton "Tahan/Klik Kanan -->" action Function(b3_a1_nudge, state, 1)
-
-            vbox:
-                spacing 6
-                text "Kemajuan Segmen [state.segment]" size 18 color "#bfb5a6"
-                bar:
-                    value state.elapsed
-                    range state.duration
-                    xfill True
-                    ysize 22
+    hbox:
+        xalign 0.5
+        yalign 0.97
+        spacing 18
+        imagebutton:
+            idle ("tombol_kiri_tekan" if _kiri else "tombol_kiri")
+            hover "tombol_kiri_tekan"
+            action Function(b3_a1_nudge, state, -1)
+        frame:
+            style "b3_panel"
+            yalign 0.5
+            text "Tahan A / D (atau panah kiri / kanan) supaya pikulan tetap seimbang" style "b3_isi"
+        imagebutton:
+            idle ("tombol_kanan_tekan" if _kanan else "tombol_kanan")
+            hover "tombol_kanan_tekan"
+            action Function(b3_a1_nudge, state, 1)
 
 
 screen bab3_a2_alihkan(state):
@@ -662,83 +677,94 @@ screen bab3_a2_alihkan(state):
     key "K_SPACE" action NullAction()
     timer 0.05 repeat True action Function(b3_a2_tick, state, 0.05)
 
+    $ _m = int(round(state.meter))
+    $ _sisa = max(0, int(state.duration - state.elapsed))
+
+    add "a2_adegan"
+
+    # Adik menoleh ke langit merah: layar sedikit memerah
+    if state.looking_at_sky:
+        add Solid("#a0281424")
+
+    # Burung di dahan mangga (kiri atas)
+    if state.bird_visible:
+        imagebutton:
+            pos (330, 190)
+            anchor (0.5, 0.5)
+            idle ("a2_burung_1" if int(state.elapsed * 3) % 2 == 0 else "a2_burung_2")
+            hover "a2_burung_2"
+            action Function(b3_a2_bird, state)
+
+    # Siulan sebelum dentuman, lalu kilatan saat dentuman
+    if state.blast_warning:
+        add "a2_siulan" pos (1560, 330) anchor (0.5, 0.5) at b3_denyut
+    if state.status_msg.startswith("DUAR") and state.status_timer > 1.7:
+        add "efek_kilatan"
+
     frame:
+        style "b3_panel"
+        pos (40, 36)
+        vbox:
+            spacing 6
+            text "ALIHKAN PERHATIAN  ·  SISA [_sisa] DTK" style "b3_label"
+            hbox:
+                spacing 16
+                add ("a2_adik_tenang" if _m >= 40 else "a2_adik_takut") yalign 0.5
+                vbox:
+                    yalign 0.5
+                    spacing 6
+                    text "Ketenangan Adik  [_m]/100" style "b3_isi"
+                    bar value state.meter range 100.0 style "b3_bar" xsize 400
+
+    # Keadaan Adik dan pesan terakhir
+    vbox:
         xalign 0.5
-        yalign 0.5
-        xsize 960
-        padding (40, 32)
+        yalign 0.72
+        spacing 6
+        if state.blast_warning:
+            text "Siulan meriam! Tahan SPASI untuk menutup telinga Adik!" style "b3_info" xalign 0.5 size 34 color "#ff9a7a"
+        elif state.looking_at_sky:
+            text "Adik menoleh ke langit merah..." style "b3_info" xalign 0.5 color "#ffc4a8"
+        text "[state.status_msg]" style "b3_info" xalign 0.5 size 24
+
+    $ _hc = int(state.hand_cooldown) + 1
+    hbox:
+        xalign 0.5
+        yalign 0.97
+        spacing 40
 
         vbox:
-            spacing 16
-            xfill True
-
-            hbox:
-                xfill True
-                text "ALIHKAN PERHATIAN ADIK" size 30 bold True
-                $ _a2_left = max(0, int(state.duration - state.elapsed))
-                text "Sisa waktu: [_a2_left] dtk" xalign 1.0 size 24 color "#e8c37a"
-
-            vbox:
-                spacing 6
-                $ _a2_m = int(round(state.meter))
-                text "Ketenangan Adik: [_a2_m] / 100" size 22 color ("#a9bf8e" if _a2_m >= 70 else ("#e8c37a" if _a2_m >= 40 else "#e0563c"))
-                bar:
-                    value state.meter
-                    range 100.0
-                    xfill True
-                    ysize 28
-
-            frame:
-                xfill True
-                ysize 130
-                background ("#3b1c1c" if state.blast_warning else ("#2c211d" if state.looking_at_sky else "#1b1917"))
-                vbox:
+            spacing 6
+            if state.bird_visible:
+                imagebutton:
                     xalign 0.5
-                    yalign 0.5
-                    spacing 8
-                    if state.blast_warning:
-                        text "SIULAN LEDAKAN JAUH! TAHAN SPASI SEKARANG!":
-                            xalign 0.5
-                            size 26
-                            bold True
-                            color "#ff7b5c"
-                    elif state.looking_at_sky:
-                        text "Adik menoleh ke langit merah... (Ketenangan turun!)":
-                            xalign 0.5
-                            size 24
-                            color "#eaa08e"
-                    else:
-                        text "Adik menatap Sumarno.":
-                            xalign 0.5
-                            size 24
-                            color "#a9bf8e"
-                    text "[state.status_msg]" xalign 0.5 size 20 color "#d9d0c2"
+                    idle "a2_aksi_burung"
+                    hover Transform("a2_aksi_burung", matrixcolor=BrightnessMatrix(0.15))
+                    action Function(b3_a2_bird, state)
+            else:
+                add "a2_aksi_burung_cooldown" xalign 0.5
+            text ("Tunjuk burung" if state.bird_visible else "Tunggu burung") style "b3_info" size 22 xalign 0.5
 
-            hbox:
-                xalign 0.5
-                spacing 20
+        vbox:
+            spacing 6
+            if state.hand_cooldown <= 0.0:
+                imagebutton:
+                    xalign 0.5
+                    idle "a2_aksi_tangan"
+                    hover Transform("a2_aksi_tangan", matrixcolor=BrightnessMatrix(0.15))
+                    action Function(b3_a2_hand, state)
+                text "Genggam tangan" style "b3_info" size 22 xalign 0.5
+            else:
+                add "a2_aksi_tangan_cooldown" xalign 0.5
+                text "Genggam ([_hc] dtk)" style "b3_info" size 22 xalign 0.5
 
-                if state.bird_visible:
-                    textbutton "Tunjuk Burung di Dahan (+20)":
-                        action Function(b3_a2_bird, state)
-                else:
-                    textbutton "Tunjuk Burung (Menunggu...)" action NullAction() sensitive False
-
-                if state.hand_cooldown <= 0.0:
-                    textbutton "Genggam Tangan Adik (+10)":
-                        action Function(b3_a2_hand, state)
-                else:
-                    $ _hc = int(state.hand_cooldown) + 1
-                    textbutton "Genggam Tangan ([_hc] dtk)" action NullAction() sensitive False
-
-            frame:
-                xfill True
-                padding (16, 12)
-                background ("#2f4a32" if state.covering_ears else "#23201d")
-                if state.covering_ears:
-                    text "MENUTUP TELINGA ADIK (SPASI ditahan)" xalign 0.5 size 22 color "#a9bf8e" bold True
-                else:
-                    text "Tahan SPASI saat siulan muncul untuk menutup telinga Adik" xalign 0.5 size 20 color "#bfb5a6"
+        vbox:
+            spacing 6
+            if state.covering_ears or state.blast_warning:
+                add "a2_aksi_telinga" xalign 0.5
+            else:
+                add "a2_aksi_telinga_cooldown" xalign 0.5
+            text ("Menutup telinga" if state.covering_ears else "Tahan SPASI") style "b3_info" size 22 xalign 0.5
 
 
 screen bab3_b1_pastikan_kosong(state):
@@ -746,175 +772,215 @@ screen bab3_b1_pastikan_kosong(state):
 
     timer 0.05 repeat True action Function(b3_b1_tick, state, 0.05)
 
+    $ _mx, _my = renpy.get_mouse_pos()
+    $ _cnt = state.checked_count()
+    $ _panel = state.karcis_msg or state.confirm_early
+
+    add "b1_denah_stasiun"
+    if not state.rooms["kantor"]["checked"]:
+        add "b1_sandal" pos (1490, 640) anchor (0.5, 0.5)
+
+    # Ruangan yang bisa diklik
+    for _rid, _nama in bab3_b1_ruang:
+        $ _x1, _y1, _x2, _y2 = bab3_denah["ruangan"][_nama]
+        button:
+            pos (_x1, _y1)
+            xysize (_x2 - _x1, _y2 - _y1)
+            background None
+            hover_background Solid("#e9c27a26")
+            sensitive (not _panel)
+            action Function(b3_b1_check, state, _rid)
+
+    # Gelap stasiun, hanya lingkaran lampu minyak yang mengikuti kursor
+    add "b1_cahaya_lampu" pos (_mx - 1920, _my - 1080)
+
+    if not state.rooms["kantor"]["checked"]:
+        add "b1_cahaya_pintu" pos (1490, 560) anchor (0.5, 0.5) at b3_denyut
+
+    for _rid, _nama in bab3_b1_ruang:
+        $ _x1, _y1, _x2, _y2 = bab3_denah["ruangan"][_nama]
+        $ _cx = (_x1 + _x2) // 2
+        $ _cy = (_y1 + _y2) // 2
+        if state.rooms[_rid]["checked"]:
+            add "b1_cek" pos (_cx, _cy) anchor (0.5, 0.5)
+        elif state.checking_room == _rid:
+            vbox:
+                pos (_cx, _cy)
+                anchor (0.5, 0.5)
+                spacing 6
+                text "Memeriksa..." style "b3_info" size 22 xalign 0.5
+                bar value state.check_progress range BAB3_CFG["b1_check_duration"] style "b3_bar" xsize 220
+        elif _rid == "gudang":
+            text "Temanmu memeriksa..." style "b3_info" size 20 pos (_cx, _cy) anchor (0.5, 0.5)
+
+    if state.rooms["ruang_tiket"]["checked"] and not state.karcis_clicked:
+        imagebutton:
+            pos bab3_denah["titik_kunci"]["meja_loket"]
+            anchor (0.5, 0.5)
+            idle "b1_karcis"
+            hover Transform("b1_karcis", matrixcolor=BrightnessMatrix(0.2))
+            action Function(b3_b1_karcis, state)
+
+    # Panel bawah
     frame:
+        style "b3_panel"
         xalign 0.5
-        yalign 0.5
-        xsize 980
-        padding (36, 28)
+        yalign 1.0
+        yoffset -6
+        xsize 1500
+        hbox:
+            spacing 30
+            vbox:
+                yalign 0.5
+                text "STASIUN BARAT  ·  DIPERIKSA [_cnt]/5" style "b3_label"
+                text "Pastikan Kosong" style "b3_judul" size 32
+            text "[state.status_msg]" style "b3_isi" yalign 0.5 xsize 820
+            button:
+                style "b3_tombol"
+                yalign 0.5
+                sensitive (_cnt >= 3 and state.checking_room is None and not _panel)
+                action Function(b3_b1_pour, state)
+                text ("Siram Sekarang" if _cnt >= 3 else "Siram (min. 3)") style "b3_tombol_text"
 
-        vbox:
-            spacing 16
-            xfill True
-
-            hbox:
-                xfill True
-                text "PASTIKAN KOSONG — Denah Stasiun Barat" size 30 bold True
-                $ _b1_cnt = state.checked_count()
-                text "Diperiksa: [_b1_cnt] / 5" xalign 1.0 size 22 color "#e8c37a"
-
-            text "[state.status_msg]" size 20 color "#d9d0c2"
-
-            grid 3 2:
-                xfill True
+    if state.karcis_msg and not state.confirm_early:
+        frame:
+            style "b3_panel"
+            xalign 0.5
+            yalign 0.42
+            xsize 980
+            vbox:
                 spacing 14
+                hbox:
+                    spacing 20
+                    add "b1_karcis" yalign 0.5
+                    text "Di meja loket masih tergeletak karcis-karcis yang belum terpakai. Sumarno terdiam sebentar, teringat gerbong batubara yang ia susun bersama Adik." style "b3_isi" yalign 0.5 xsize 800
+                button:
+                    style "b3_tombol"
+                    xalign 0.5
+                    action SetField(state, "karcis_msg", False)
+                    text "Lanjut" style "b3_tombol_text"
 
-                for rid in ["ruang_tiket", "ruang_tunggu", "ruang_sinyal", "gudang", "kantor"]:
-                    $ r = state.rooms[rid]
-                    frame:
-                        xfill True
-                        ysize 138
-                        padding (14, 12)
-                        background ("#243527" if r["checked"] else ("#3a3122" if state.checking_room == rid else "#1b1917"))
-                        vbox:
-                            spacing 6
-                            xfill True
-                            hbox:
-                                xfill True
-                                text r["name"] size 21 bold True color "#f0e6d6"
-                                if r["checked"]:
-                                    text "✓" xalign 1.0 size 24 bold True color "#a9bf8e"
-                            text r["clue"] size 16 color "#bfb5a6"
-                            if state.checking_room == rid:
-                                bar:
-                                    value state.check_progress
-                                    range BAB3_CFG["b1_check_duration"]
-                                    xfill True
-                                    ysize 12
-                            elif not r["checked"] and rid != "gudang":
-                                textbutton "Periksa":
-                                    action Function(b3_b1_check, state, rid)
-                            elif rid == "ruang_tiket" and r["checked"] and not state.karcis_clicked:
-                                textbutton "Lihat Karcis":
-                                    action Function(b3_b1_karcis, state)
-
-                # Slot ke-6: tombol Siram Sekarang
-                frame:
-                    xfill True
-                    ysize 138
-                    padding (14, 12)
-                    background "#261e1a"
-                    vbox:
-                        xalign 0.5
-                        yalign 0.5
-                        spacing 8
-                        if state.checked_count() >= 3:
-                            textbutton "Siram Sekarang":
-                                xalign 0.5
-                                action Function(b3_b1_pour, state)
-                        else:
-                            textbutton "Siram Sekarang (Min. 3)":
-                                xalign 0.5
-                                action NullAction()
-                                sensitive False
-
-            if state.karcis_msg:
-                frame:
-                    xfill True
-                    padding (16, 12)
-                    background "#25211c"
-                    text "Di meja loket masih tergeletak karcis-karcis yang belum terpakai. Sumarno terdiam sebentar, teringat gerbong batubara yang ia susun bersama Adik." size 19 color "#e8c37a"
-
-            if state.confirm_early:
-                frame:
-                    xfill True
-                    padding (18, 14)
-                    background "#3b231e"
-                    vbox:
-                        spacing 10
-                        text "Pasukan Laskar: \"Sudah semua dicek, No?\"" xalign 0.5 size 22 bold True color "#f5d6a6"
-                        hbox:
-                            xalign 0.5
-                            spacing 24
-                            textbutton "Periksa lagi" action Function(b3_b1_cancel_early, state)
-                            textbutton "Sudah" action Return("done")
+    if state.confirm_early:
+        frame:
+            style "b3_panel"
+            xalign 0.5
+            yalign 0.42
+            vbox:
+                spacing 14
+                text "Pasukan Laskar: \"Sudah semua dicek, No?\"" style "b3_isi" size 32 xalign 0.5
+                hbox:
+                    xalign 0.5
+                    spacing 24
+                    button:
+                        style "b3_tombol"
+                        action Function(b3_b1_cancel_early, state)
+                        text "Periksa lagi" style "b3_tombol_text"
+                    button:
+                        style "b3_tombol"
+                        action Return("done")
+                        text "Sudah" style "b3_tombol_text"
 
 
 screen bab3_b2_jejak_bensin(state):
     modal True
 
+    timer 0.15 repeat True action Function(renpy.restart_interaction)
+
+    $ _x0, _y0, _w, _h = bab3_b2_petak
+    $ _api = "b2_api_%d" % (1 + int(renpy.get_game_runtime() * 6) % 3)
+    $ _kunci = "b2_titik_kunci_%d" % (1 + int(renpy.get_game_runtime() * 2) % 2)
+    $ _fuel = int(round(state.fuel))
+    $ _nk = len(state.touched_keys)
+
+    add "b1_denah_stasiun"
+    add Solid("#0000005a")
+
+    # Petak lantai
+    for r in range(state.rows):
+        for c in range(state.cols):
+            $ _pos = (c, r)
+            $ _px = _x0 + c * _w
+            $ _py = _y0 + r * _h
+            if _pos in state.obstacles:
+                frame:
+                    pos (_px + 4, _py + 4)
+                    xysize (_w - 8, _h - 8)
+                    background Solid("#120f0dd8")
+                    text "TERHALANG" style "b3_label" color "#6d655c" xalign 0.5 yalign 0.5
+            else:
+                $ can_go = state.can_step(c, r)
+                button:
+                    pos (_px + 4, _py + 4)
+                    xysize (_w - 8, _h - 8)
+                    background (Solid("#e9c27a1c") if can_go else None)
+                    hover_background (Solid("#e9c27a55") if can_go else None)
+                    hovered Function(b3_b2_hover, state, c, r)
+                    action Function(b3_b2_click, state, c, r)
+
+    # Jejak bensin: stempel di sepanjang garis antarpetak
+    for _k in range(len(state.trail) - 1):
+        $ _a = state.trail[_k]
+        $ _b = state.trail[_k + 1]
+        for _s in range(6):
+            $ _f = _s / 6.0
+            add "b2_jejak_bensin" pos (int(_x0 + (_a[0] + 0.5 + (_b[0] - _a[0]) * _f) * _w), int(_y0 + (_a[1] + 0.5 + (_b[1] - _a[1]) * _f) * _h)) anchor (0.5, 0.5)
+
+    # Penanda awal, titik kunci, pintu
+    add "b2_sudut_barat" pos (_x0 + int((state.start[0] + 0.5) * _w), _y0 + int((state.start[1] + 0.5) * _h)) anchor (0.5, 0.5)
+    add "b2_pintu_samping" pos (_x0 + int((state.exit_pos[0] + 0.5) * _w), _y0 + int((state.exit_pos[1] + 0.5) * _h)) anchor (0.5, 0.5)
+    for _kp, _nama in state.keypoints.items():
+        $ _kx = _x0 + int((_kp[0] + 0.5) * _w)
+        $ _ky = _y0 + int((_kp[1] + 0.5) * _h)
+        if _kp in state.touched_keys:
+            add _api pos (_kx, _ky) anchor (0.5, 0.75)
+        else:
+            add _kunci pos (_kx, _ky) anchor (0.5, 0.5)
+        text _nama style "b3_info" size 20 pos (_kx, _ky + 50) xanchor 0.5
+
+    # Ujung jejak
+    $ _hd = state.trail[-1]
+    add "b2_ikon_jeriken" pos (_x0 + int((_hd[0] + 0.5) * _w), _y0 + int((_hd[1] + 0.5) * _h)) anchor (0.5, 0.5) zoom 0.6
+
+    # Panel bawah
     frame:
+        style "b3_panel"
         xalign 0.5
-        yalign 0.5
-        xsize 980
-        padding (36, 28)
-
-        vbox:
-            spacing 14
-            xfill True
-
-            hbox:
-                xfill True
-                text "JEJAK BENSIN — Lantai Stasiun Barat" size 30 bold True
-                $ _b2_keys = len(state.touched_keys)
-                text "Titik Kunci: [_b2_keys] / 3" xalign 1.0 size 22 color "#e8c37a"
-
-            hbox:
-                xfill True
-                spacing 16
-                $ _b2_fuel = int(round(state.fuel))
-                text "Bensin: [_b2_fuel]%" size 22 color ("#a9bf8e" if _b2_fuel >= 10 else "#e0563c")
-                bar:
-                    value state.fuel
-                    range 100.0
-                    xfill True
-                    ysize 24
-
-            text "[state.status_msg]" size 18 color "#d9d0c2"
-
-            grid state.cols state.rows:
-                xalign 0.5
+        yalign 1.0
+        yoffset -6
+        xsize 1500
+        hbox:
+            spacing 26
+            vbox:
+                yalign 0.5
+                text "LANTAI STASIUN BARAT  ·  TITIK KUNCI [_nk]/3" style "b3_label"
+                text "Jejak Bensin" style "b3_judul" size 32
+            add "b2_ikon_jeriken" yalign 0.5 zoom 0.7
+            vbox:
+                yalign 0.5
                 spacing 6
+                text "Bensin [_fuel]%" style "b3_isi" color (gui.menu_ink_color if _fuel >= 10 else gui.menu_hover_color)
+                bar value state.fuel range 100.0 style "b3_bar" xsize 260
+            text "[state.status_msg]" style "b3_isi" size 22 yalign 0.5 xsize 640
 
-                for r in range(state.rows):
-                    for c in range(state.cols):
-                        $ pos = (c, r)
-                        $ is_obs = pos in state.obstacles
-                        $ is_trail = pos in state.trail_set
-                        $ is_head = pos == state.trail[-1]
-                        $ is_key = pos in state.keypoints
-                        $ is_exit = pos == state.exit_pos
-                        $ can_go = state.can_step(c, r)
-
-                        if is_obs:
-                            frame:
-                                xsize 102
-                                ysize 68
-                                background "#2a2623"
-                                text "TEMBOK" xalign 0.5 yalign 0.5 size 14 color "#665e57"
-                        else:
-                            $ _bg = "#d4882a" if is_head else ("#8c5820" if is_trail else ("#2f4a32" if is_exit else ("#4a3a1f" if is_key else ("#2e2b27" if can_go else "#1b1917"))))
-                            $ _lbl = "PINTU" if is_exit else ("AWAL" if pos == state.start else ("KUNCI ✓" if (is_key and is_trail) else ("KUNCI" if is_key else ("●" if is_head else ("~" if is_trail else "")))))
-                            button:
-                                xsize 102
-                                ysize 68
-                                background _bg
-                                hover_background ("#b8732a" if can_go else _bg)
-                                hovered Function(b3_b2_hover, state, c, r)
-                                action Function(b3_b2_click, state, c, r)
-                                text _lbl xalign 0.5 yalign 0.5 size 15 bold (is_key or is_exit or pos == state.start) color "#f5ebd6"
-
-            text "Legenda: AWAL (Sudut Barat) -> sentuh 3 KUNCI (Balok, Loket, Lantai) -> PINTU (Pintu Samping)":
-                xalign 0.5
-                size 17
-                color "#bfb5a6"
-
-            if not state.has_valid_moves():
+    if not state.has_valid_moves():
+        frame:
+            style "b3_panel"
+            xalign 0.5
+            yalign 0.42
+            vbox:
+                spacing 14
+                text "Jalan buntu! Jejak tidak bisa diteruskan." style "b3_isi" size 32 xalign 0.5 color gui.menu_hover_color
                 hbox:
                     xalign 0.5
-                    spacing 20
-                    text "Jalan buntu!" yalign 0.5 size 20 color "#ff7b5c" bold True
-                    textbutton "Ulangi Jejak" action Function(b3_b2_reset, state)
-                    textbutton "Nyalakan dari Sini" action Return("gagal")
+                    spacing 24
+                    button:
+                        style "b3_tombol"
+                        action Function(b3_b2_reset, state)
+                        text "Ulangi Jejak" style "b3_tombol_text"
+                    button:
+                        style "b3_tombol"
+                        action Return("gagal")
+                        text "Nyalakan di Sini" style "b3_tombol_text"
 
 
 screen bab3_b3_lari_subuh(state):
@@ -927,77 +993,77 @@ screen bab3_b3_lari_subuh(state):
     key "K_d" action Function(b3_b3_lane, state, 1)
     timer 0.04 repeat True action Function(b3_b3_tick, state, 0.04)
 
-    frame:
+    $ _keys = _b3_pg.key.get_pressed()
+    $ _spasi = bool(_keys[_b3_pg.K_SPACE])
+    $ _fajar = min(1.0, state.elapsed / state.dawn_duration)
+    $ _sisa = max(0, int(state.dawn_duration - state.elapsed))
+    $ _goyah = state.stagger_timer > 0.0
+
+    # Langit malam berangsur menjadi fajar (timer visual)
+    add "b3_langit_malam"
+    add "b3_langit_fajar" alpha _fajar
+    add "b3_jalan"
+
+    # Puing jatuh: bayangan peringatan di lajur, puing turun dari atas
+    if state.debris_lane is not None:
+        $ _t = max(0.0, min(1.0, 1.0 - state.debris_warn_timer / BAB3_CFG["b3_debris_warn"]))
+        $ _dx = bab3_b3_lajur_x[state.debris_lane]
+        add "b3_bayangan" pos (_dx, 1000) anchor (0.5, 0.5) zoom (0.6 + 0.6 * _t)
+        add bab3_b3_puing[state.debris_lane] pos (_dx, int(-160 + 1120 * _t)) anchor (0.5, 1.0)
+
+    # Sumarno berlari (frame berganti mengikuti jarak tempuh)
+    $ _frame = "b3_sumarno_lari_%d" % (1 + int(state.distance * 1.5) % 2)
+    add _frame pos (bab3_b3_lajur_x[state.lane], 1090) anchor (0.5, 1.0) rotate (8 if _goyah else 0) alpha (0.6 if _goyah else 1.0)
+
+    # Jarak ke posko
+    vbox:
         xalign 0.5
-        yalign 0.5
-        xsize 940
-        padding (36, 28)
-
-        vbox:
-            spacing 16
-            xfill True
-
-            # Langit fajar sebagai timer visual
-            frame:
-                xfill True
-                ysize 54
-                background state.sky_color()
-                hbox:
-                    xfill True
+        ypos 30
+        spacing 10
+        frame:
+            style "b3_panel"
+            xalign 0.5
+            hbox:
+                spacing 40
+                vbox:
+                    text "LERENG GUNUNG SLAMET" style "b3_label"
+                    text "Lari Sebelum Subuh" style "b3_judul"
+                vbox:
                     yalign 0.5
-                    $ _b3_left = max(0, int(state.dawn_duration - state.elapsed))
-                    text "LARI SEBELUM SUBUH" size 26 bold True color "#f5ebd6"
-                    text "Fajar: [_b3_left] dtk | Tabrakan: [state.collisions]" xalign 1.0 size 22 color "#f5ebd6"
+                    text "FAJAR" style "b3_label"
+                    text "[_sisa] dtk" style "b3_judul" size 32
+                vbox:
+                    yalign 0.5
+                    text "TABRAKAN" style "b3_label"
+                    text "[state.collisions]" style "b3_judul" size 32
+        fixed:
+            xalign 0.5
+            xysize (1040, 90)
+            add Solid("#f3ead8b0") xysize (960, 6) pos (20, 45) yanchor 0.5
+            add "b3_ikon_posko" pos (1000, 45) anchor (0.5, 0.5)
+            add "b3_ikon_pelari" pos (20 + int(960 * state.distance / state.target_dist), 45) anchor (0.5, 0.5)
 
-            vbox:
-                spacing 6
-                $ _b3_pct = int(round(state.distance))
-                text "Jarak ke Posko: [_b3_pct]%" size 20 color "#e8c37a"
-                bar:
-                    value state.distance
-                    range state.target_dist
-                    xfill True
-                    ysize 24
+    if state.thought_msg:
+        text "Sumarno (batin): \"[state.thought_msg]\"" style "b3_info" xalign 0.5 yalign 0.42 size 32 color "#ffc4a8"
 
-            # 3 Lajur jalan setapak
-            hbox:
-                xfill True
-                spacing 16
-                for idx, lname in [(0, "LAJUR KIRI"), (1, "LAJUR TENGAH"), (2, "LAJUR KANAN")]:
-                    $ has_debris = (state.debris_lane == idx)
-                    $ has_player = (state.lane == idx)
-                    frame:
-                        xfill True
-                        ysize 160
-                        padding (12, 12)
-                        background ("#59251e" if has_debris else ("#263829" if has_player else "#1b1917"))
-                        vbox:
-                            xalign 0.5
-                            yalign 0.5
-                            spacing 10
-                            text lname xalign 0.5 size 18 color "#bfb5a6"
-                            if has_debris:
-                                text "⚠ PUING JATUH!" xalign 0.5 size 20 bold True color "#ff7b5c"
-                            if has_player:
-                                if state.stagger_timer > 0.0:
-                                    text "SUMARNO (TERHUYUNG)" xalign 0.5 size 20 bold True color "#eaa08e"
-                                else:
-                                    text "▲ SUMARNO ▲" xalign 0.5 size 22 bold True color "#a9bf8e"
-
-            if state.thought_msg:
-                text "Sumarno (Batin): \"[state.thought_msg]\"" xalign 0.5 size 20 color "#eaa08e"
-            else:
-                text "Ketuk SPASI cepat untuk berlari, ← / → (atau A / D) untuk menghindar":
-                    xalign 0.5
-                    size 20
-                    color "#d9d0c2"
-
-            hbox:
-                xalign 0.5
-                spacing 20
-                textbutton "← Kiri" action Function(b3_b3_lane, state, -1)
-                textbutton "KETUK SPASI (LARI)" action Function(b3_b3_tap, state)
-                textbutton "Kanan →" action Function(b3_b3_lane, state, 1)
+    hbox:
+        xalign 0.97
+        yalign 0.97
+        spacing 14
+        imagebutton:
+            idle "tombol_kiri"
+            hover "tombol_kiri_tekan"
+            action Function(b3_b3_lane, state, -1)
+        imagebutton:
+            yalign 0.5
+            idle ("tombol_spasi_tekan" if _spasi else "tombol_spasi")
+            hover "tombol_spasi_tekan"
+            action Function(b3_b3_tap, state)
+        imagebutton:
+            idle "tombol_kanan"
+            hover "tombol_kanan_tekan"
+            action Function(b3_b3_lane, state, 1)
+    text "Ketuk SPASI untuk berlari\nA / D (atau panah) untuk pindah lajur" style "b3_info" size 22 xalign 0.97 yalign 0.85 text_align 1.0
 
 
 screen stat_hud():
@@ -1056,15 +1122,19 @@ label with_uncle:
     pasukan_laskar "Baiklah, No. Kamu tak perlu khawatir. Segera pergi ke posko evakuasi."
     paman "Ayo, No! Kita tidak punya banyak waktu."
     sumarno "Iya, Paman! Ibu, mari kubantu bawakan barangnya."
-    ibu "Makasih ya, No."
+    ibu merona "Makasih ya, No."
     "Ibu mencium kening Sumarno, mengekspresikan cintanya kepada sang anak."
 
     jump evacuation_route
 
 
 label evacuation_route:
+    call kartu_layar("kartu bab3")
+    $ kostum_sumarno = "memikul"
+
     # --- Scene 01A-1 EXT. Jalan Setapak Menuju Lereng Gunung Slamet - Malam ---
     scene bg jalan_setapak_obor with fade
+    show figuran kerumunan_pengungsi at figuran_api
     "Jalan setapak itu dipenuhi warga yang berduyun-duyun naik ke lereng. Obor-obor kecil bergoyang di tangan mereka, bayi menangis, dan roda gerobak berderit di atas tanah berbatu. Tidak ada yang berbicara keras. Semua orang hanya melangkah, terus melangkah."
     "Sumarno berjalan paling belakang, memanggul dua buntelan besar di punggungnya. Ibu menggandeng Adik di depannya, sementara Paman memimpin rombongan kecil mereka."
 
@@ -1152,9 +1222,13 @@ label evacuation_route:
     else:
         $ a1_hasil = "gagal"
 
+    scene cg pengungsi_obor with dissolve
     "Adik berhenti melangkah. Ia menoleh ke belakang, ke arah langit di atas kota yang mulai berwarna jingga kemerahan."
     adik "Kak, kenapa langitnya merah? Kan ini belum pagi."
     "Sumarno terdiam sejenak. Ia berjongkok, lalu merapikan kerudung kecil Adik yang miring."
+
+    scene bg jalan_setapak_obor with dissolve
+    show figuran kerumunan_pengungsi at figuran_api
 
     # --- Misi Gameplay A2: Alihkan Perhatian ---
     $ _a2_state = AlihkanPerhatianState()
@@ -1180,36 +1254,38 @@ label evacuation_route:
     elif a2_hasil == "cukup":
         adik "Bohong. Lampion kok bunyinya DUAR?"
     else:
-        adik "(Suaranya bergetar, matanya basah) Bohong... Lampion tidak bunyi DUAR, Kak."
+        adik sedih "(Suaranya bergetar, matanya basah) Bohong... Lampion tidak bunyi DUAR, Kak."
         "Ibu menggendong Adik. Langkah rombongan melambat dan Paman menoleh dengan wajah tegang."
-        paman "Jangan sampai ada yang tertinggal. Cepat sedikit."
-        sumarno "(Batin) Seharusnya aku bisa menenangkannya."
+        paman tegang "Jangan sampai ada yang tertinggal. Cepat sedikit."
+        sumarno muram "(Batin) Seharusnya aku bisa menenangkannya."
 
     "Dari kejauhan terdengar dentuman pelan yang bergema di antara bukit. Ibu mengeratkan genggamannya pada tangan Adik, lalu menarik tangan kecil itu agar kembali berjalan."
     ibu "Sudah, Dik. Jangan menoleh terus. Lihat jalan di depan, nanti kamu jatuh."
     "Sumarno kembali berdiri dan mengejar langkah Paman di depan. Matanya masih tertuju pada cahaya di kejauhan."
-    sumarno "Paman... apa betul kota kita dibakar oleh kita sendiri?"
+    sumarno muram "Paman... apa betul kota kita dibakar oleh kita sendiri?"
     "Paman tidak menoleh. Langkahnya tetap mantap, tapi suaranya terdengar berat."
     paman "Betul, No. Kolonel Gatot yang memberi perintah. Lebih baik kota kita jadi abu di tangan sendiri daripada jadi benteng untuk Belanda."
-    sumarno "Tapi itu rumah kita, Paman. Alun-alun, stasiun, pasar... semuanya."
+    sumarno sedih "Tapi itu rumah kita, Paman. Alun-alun, stasiun, pasar... semuanya."
     paman "(Berhenti sebentar, menatap Sumarno) Rumah itu bisa dibangun lagi, No. Tapi kalau ibu dan adikmu yang hilang, tidak ada yang bisa membangunnya kembali. Itu sebabnya Paman minta kamu ikut Paman."
     "Sumarno menunduk. Di dadanya ada rasa lega, tapi juga rasa bersalah yang menyesakkan. Teman-temannya mungkin sedang berada di tengah api itu sekarang."
     "Tiba-tiba Adik berhenti lagi. Tangan kecilnya merogoh saku baju dan mengeluarkan sebuah cangkang keong."
     adik "Kak, aku cuma bawa satu. Yang lain ketinggalan di rumah. Nanti kereta apinya jadi pendek."
-    sumarno "(Tersenyum tipis, matanya berkaca-kaca) Nanti Kakak buatkan lagi yang lebih panjang. Sama layangan juga, Kakak janji."
+    sumarno sedih "(Tersenyum tipis, matanya berkaca-kaca) Nanti Kakak buatkan lagi yang lebih panjang. Sama layangan juga, Kakak janji."
     "Adik mengangguk puas dan menggenggam cangkang keong itu erat-erat. Rombongan kecil itu kembali melangkah menembus gelap."
 
     # --- Scene 01A-2 EXT. Posko Evakuasi, Lereng Gunung Slamet - Menjelang Subuh ---
+    $ kostum_sumarno = "dasar"
     scene bg baseh_tenda_subuh with fade
+    show figuran barisan_pengungsi_jauh at figuran_kabut
     "Posko evakuasi berupa deretan tenda terpal dan balai bambu darurat. Beberapa ibu sedang mengaduk bubur di dapur umum, sementara para pengungsi duduk berkelompok dengan tatapan kosong. Kabut tipis mulai turun dari puncak gunung."
     "Ibu menidurkan Adik di atas tikar, berselimutkan jarik. Paman mengambil tiga gelas teh hangat dari dapur umum dan membagikannya."
     ibu "Minum dulu, No. Kamu dari tadi memanggul beban tidak berhenti."
     sumarno "Iya, Bu. Sebentar. Marno mau lihat ke bawah dulu."
     "Sumarno berjalan ke tepi tebing kecil di belakang posko, tempat beberapa warga sudah berdiri menghadap ke arah kota. Paman menyusul dan berdiri di sampingnya."
-    scene bg lereng_lautan_api with dissolve
+    scene cg lautan_api with kabut_naik
     "Di bawah sana, Purwokerto terbentang seperti lautan api. Kobaran jingga menjilat langit, dan asap hitam menggulung naik ke arah bulan. Suara ledakan terdengar bersahutan, jauh dan teredam."
     "Seorang warga di dekat mereka terisak pelan. Yang lain hanya menutup mulut dengan tangan."
-    sumarno "(Berbisik) Stasiun... alun-alun... Pak Guru dulu mengajar di sebelah sana..."
+    sumarno sedih "(Berbisik) Stasiun... alun-alun... Pak Guru dulu mengajar di sebelah sana..."
     "Paman menaruh tangannya di pundak Sumarno, tanpa berkata apa-apa untuk beberapa saat."
     paman "Kamu lihat baik-baik, No. Ingat malam ini. Suatu hari kota itu akan kembali ke tangan kita, tapi bukan dengan tangan yang diam saja."
     "Sumarno mengepalkan tangannya. Air matanya menetes, memantulkan cahaya api dari kejauhan."
@@ -1227,15 +1303,18 @@ label with_laskar:
     show screen stat_hud
     scene bg jalan_desa_api with fade
     sumarno "Maafkan aku, Bu. Aku janji akan menyusul Ibu ke posko sebelum matahari terbit."
-    ibu "Janji, ya, No? Ibu tunggu di posko. Jaga diri baik-baik."
+    ibu sedih "Janji, ya, No? Ibu tunggu di posko. Jaga diri baik-baik."
     sumarno "Paman, aku titip Ibu dan Adik, ya. Tolong jaga mereka sampai aku kembali."
     paman "Baiklah, No. Tepati janjimu. Awas kalau matahari terbit kamu belum sampai posko, Paman sendiri yang akan turun dan memukulimu."
     sumarno "Tenang, Paman. Aku akan tepati janjiku."
     pasukan_laskar "Ayo, No! Biar kita tidak telat. Nanti dipukuli Pamanmu, loh!"
     sumarno "Paman, Ibu, Sumarno izin pamit!"
 
+    call kartu_layar("kartu bab3")
+
     # --- Scene 01B-1 EXT. Titik Kumpul Laskar, Belakang Pasar - Malam ---
     scene bg gudang_tua with fade
+    show figuran kelompok_laskar at figuran_malam
     "Di balik reruntuhan gudang tua belakang pasar, belasan pemuda laskar berkumpul mengitari peta kasar yang digambar di atas selembar karung. Lampu minyak kecil menjadi satu-satunya penerangan. Beberapa jerigen bensin berjajar di sudut, ditutupi kain basah."
     "Sumarno dan temannya melangkah masuk, napas keduanya masih terengah setelah berlari dari desa."
     pasukan_laskar "Komandan! Ini Sumarno, yang tadi saya ceritakan. Dia mau ikut."
@@ -1245,7 +1324,7 @@ label with_laskar:
     komandan_laskar "Cukup. Dengarkan baik-baik, kita tidak punya waktu panjang."
     "Komandan menunjuk tiga titik di atas peta."
     komandan_laskar "Tiga tempat. Stasiun Barat, Stasiun Timur, dan Gedung Pemerintahan di dekat alun-alun. Kalau tiga ini jatuh utuh ke tangan Belanda, mereka punya jalur kereta, markas, dan kantor sekaligus. Jadi malam ini ketiganya harus jadi abu."
-    sumarno "(Menelan ludah) Siap, Komandan."
+    sumarno tegang "(Menelan ludah) Siap, Komandan."
     komandan_laskar "Bensin dan peledak sederhana sudah disiapkan. Pastikan gedung kosong sebelum dibakar. Kita membakar bangunan, bukan menyakiti warga sendiri. Mengerti?"
     pasukan_laskar "Mengerti!"
     "Sumarno menerima satu jerigen kecil dan sebuah bungkusan kain dari tangan temannya. Tangannya sedikit gemetar, tapi pandangannya mantap."
@@ -1308,31 +1387,38 @@ label with_laskar:
         "Sumarno menyalakan sisa jejak dari jarak dekat dan melompat keluar lewat pintu samping. Api hanya merambat setengah jalan."
         pasukan_laskar "Tidak habis terbakar. Biar yang lain menyelesaikan. Ayo!"
 
+    # Setelah membakar stasiun: baju bernoda jelaga sampai pagi di Baseh
+    $ kostum_sumarno = "jelaga"
+
     if not b1_penjaga_ditemukan:
         "Sebuah batuk keras terdengar dari dalam kantor. Seorang penjaga stasiun tua berlari terhuyung menembus asap."
         penjaga_stasiun "(Terbatuk-batuk) Tolong! Aku di dalam!"
         "Sumarno menjatuhkan jerigen dan melompat masuk. Ia menyeret penjaga itu keluar lewat pintu samping, bajunya hangus di ujung lengan."
-        pasukan_laskar "(Pucat) Aku kira sudah kosong... Aku tidak memeriksa kantornya, No."
+        pasukan_laskar kaget "(Pucat) Aku kira sudah kosong... Aku tidak memeriksa kantornya, No."
         sumarno "(Batin, terengah) Hampir saja. Dan itu salahku juga."
         "Penjaga itu tidak berkata apa-apa. Ia hanya menatap Sumarno lama sebelum menghilang ke dalam gelap."
 
     "Mereka berlari keluar tanpa menoleh ke belakang."
     scene bg stasiun_terbakar with fade
+    show efek_langit_api at api_berkedip
     "Di Stasiun Timur, gerakan mereka semakin cepat dan semakin sunyi. Tidak ada kata yang terucap, hanya aba-aba tangan dan suara langkah di atas kerikil rel. Dalam waktu singkat, kobaran kedua menyala di kejauhan."
     scene bg gedung_pemerintahan with fade
     "Terakhir, mereka tiba di alun-alun. Gedung Pemerintahan berdiri megah di bawah sinar bulan. Di bawah pohon beringin, sisa-sisa bambu runcing buatan anak-anak masih tertancap rapi di tanah."
     sumarno "(Menatap bangunan itu) Anak-anak itu mengumpulkan bambu di sini kemarin..."
     pasukan_laskar "Makanya kita lakukan ini, No. Biar bambu-bambu itu nanti punya kota untuk dibela."
     "Sumarno mengangguk. Ia melangkah maju, menyiram bensin di tangga depan, lalu mundur ke belakang bersama pasukan lainnya."
-    scene bg gedung_pemerintahan_api with vpunch
+    scene cg bumi_hangus with vpunch
+    show efek_kilatan at kilat
+    show efek_debu at debu_turun
     "Sebuah ledakan sederhana mengguncang gedung. Api membubung tinggi ke langit malam, menerangi seluruh alun-alun."
 
     # --- Scene 01B-3 EXT. Jalan Keluar Kota - Menjelang Subuh ---
     scene bg jalan_desa_api with fade
+    show efek_langit_api at api_berkedip
     "Di belakang mereka, kota mulai bergemuruh. Atap-atap runtuh, dan kepulan asap tebal mengaburkan bintang-bintang. Wajah Sumarno dan temannya hitam oleh jelaga, napas mereka berat."
     "Langit di timur mulai memucat tipis."
     pasukan_laskar "No! Sudah hampir subuh! Kamu masih ingat janjimu ke ibumu?"
-    sumarno "(Tersentak) Astaga... iya! Posko!"
+    sumarno kaget "(Tersentak) Astaga... iya! Posko!"
     pasukan_laskar "Cepat naik ke lereng sekarang! Biar sisanya kami yang urus. Jangan sampai Pamanmu benar-benar turun gunung buat memukulimu!"
     sumarno "(Tertawa kecil di tengah napas yang tersengal) Terima kasih, Kawan. Hati-hati!"
     "Keduanya saling menepuk bahu. Sumarno berbalik dan berlari menaiki jalan setapak menuju lereng, sementara temannya menghilang kembali ke dalam asap."
@@ -1358,12 +1444,13 @@ label with_laskar:
     if b3_hasil == "terlambat":
         "Sumarno tiba di posko dengan baju kotor dan napas tersengal. Langit sudah terang oranye keemasan. Dari kejauhan, ia melihat Ibu sedang duduk di depan tenda sambil memeluk Adik yang tertidur."
         sumarno "Bu!"
+        scene cg pelukan_ibu with dissolve
         "Ibu mendongak. Wajahnya yang sembap seketika berubah lega. Ia berdiri dan langsung memeluk Sumarno erat-erat."
         ibu "Alhamdulillah... Ibu hampir saja minta Paman menyusulmu, No."
         sumarno "Maaf, Bu. Marno terlambat."
         "Paman muncul dari balik tenda. Kali ini wajah garangnya tidak dibuat-buat."
         paman "Matahari sudah terbit, No. Paman bilang apa semalam?"
-        sumarno "(Menunduk) Maaf, Paman..."
+        sumarno sedih "(Menunduk) Maaf, Paman..."
         "Ibu menahan senyum di sela matanya yang masih sembap."
         ibu "Sudah, Mas. Yang penting dia pulang."
         paman "(Mendengus, lalu mengacak rambut Sumarno) Kali ini Paman maafkan. Lain kali Paman benar-benar turun gunung."
@@ -1371,6 +1458,7 @@ label with_laskar:
     else:
         "Sumarno tiba di posko dengan baju kotor dan napas tersengal. Langit mulai berwarna biru keabuan. Dari kejauhan, ia melihat Ibu sedang duduk di depan tenda sambil memeluk Adik yang tertidur."
         sumarno "Bu!"
+        scene cg pelukan_ibu with dissolve
         "Ibu mendongak. Wajahnya yang sembap seketika berubah lega. Ia berdiri dan langsung memeluk Sumarno erat-erat."
         ibu "Alhamdulillah... Ibu kira kamu tidak jadi datang, No."
         sumarno "Marno janji, kan Bu. Maaf Marno terlambat."
@@ -1378,13 +1466,14 @@ label with_laskar:
         paman "Matahari belum terbit. Hari ini kamu selamat dari Paman, No."
         sumarno "(Tersenyum lelah) Terima kasih, Paman."
 
+    scene bg baseh_tenda_subuh with dissolve
     "Adik terbangun dan mengucek matanya. Begitu melihat Sumarno, ia langsung menghambur memeluk kaki kakaknya."
-    adik "Kakak! Kakak bau asap!"
+    adik merona "Kakak! Kakak bau asap!"
     "Belum sempat Sumarno menjawab, terdengar ledakan besar dari arah kota. Tanah di bawah kaki mereka bergetar pelan. Semua orang di posko serentak menoleh."
-    scene bg lereng_lautan_api with dissolve
+    scene cg lautan_api with kabut_naik
     "Sumarno berjalan ke tepi tebing tempat warga lain sudah berdiri. Dari atas sana, Purwokerto terlihat seperti lautan api, kobaran jingga yang membara dari ujung ke ujung kota."
     "Sumarno terdiam. Tangannya yang masih berbau bensin mengepal pelan di sisi tubuhnya. Api itu adalah api yang ia nyalakan dengan tangannya sendiri."
-    sumarno "(Berbisik) Purwokerto..."
+    sumarno sedih "(Berbisik) Purwokerto..."
     "Ibu berdiri di sampingnya dan menggenggam tangannya tanpa berkata apa-apa. Di kejauhan, asap hitam naik menutupi bulan yang perlahan memudar bersama datangnya fajar."
 
     jump warga_melawan_penjajah_belanda

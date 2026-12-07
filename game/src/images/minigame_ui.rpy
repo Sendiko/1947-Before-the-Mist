@@ -8,7 +8,8 @@
 ##   add "meter_risiko_40"            # meter risiko
 ##   imagebutton idle "petak_aman" hover "petak_aman_hover" action ...
 ##
-## Aset ini BELUM dipasang di screen minigame (screen masih memakai teks).
+## Dipakai oleh screen minigame Babak 2 (src/main/2_conflict/), screen choice & notify
+## (meter risiko dan ikon rampasan), serta panel Bab 7.
 ## Daftar & saran pemakaian per minigame:
 ##
 ## ANTAR LOGISTIK (6_telik_sandi.rpy, screen antar_logistik_minigame)
@@ -54,3 +55,91 @@ transform mg_kedip:
     linear 0.35 alpha 0.45
     linear 0.35 alpha 1.0
     repeat
+
+# --- Gaya panel gelap untuk minigame Babak 2 (ikon kit bergaris krem) ------------------
+style mg_panel is frame:
+    background Frame("tombol_hover", 14, 14)
+    padding (32, 22, 32, 22)
+
+style mg_label is text:
+    size 15
+    kerning 2
+    color "#e9a07a"
+
+style mg_judul is text:
+    font gui.menu_title_font
+    size 36
+    color "#f3ead8"
+
+style mg_isi is text:
+    font gui.menu_text_font
+    size 26
+    color "#e6dccb"
+
+style mg_bar is bar:
+    ysize 14
+    left_bar Solid(gui.accent_color)
+    right_bar Solid("#f3ead826")
+    thumb None
+
+style mg_tombol is button:
+    xysize (240, 60)
+    background "tombol_idle"
+    hover_background "tombol_aktif"
+    selected_background "tombol_aktif"
+    insensitive_background Transform("tombol_idle", alpha=0.4)
+
+style mg_tombol_text is text:
+    font gui.menu_text_font
+    size 24
+    xalign 0.5
+    yalign 0.5
+    color gui.menu_ink_color
+    hover_color "#f3ead8"
+    selected_color "#f3ead8"
+    insensitive_color gui.menu_idle_color
+
+init python:
+    import re as _mg_re
+
+    _MG_RAMPASAN = [
+        ("ransum", "loot_ransum"), ("susu", "loot_susu_sarden"), ("selimut", "loot_selimut"),
+        ("beras", "loot_beras"), ("garam", "loot_garam_gula"), ("senapan", "loot_peti_senapan"),
+        ("peluru", "loot_peluru"), ("obat", "loot_obat"), ("kabel", "loot_kabel"),
+        ("minyak", "loot_minyak"), ("jaket", "loot_jaket_bot"), ("dinamit", "loot_dinamit"),
+        ("dokumen", "loot_dokumen"),
+    ]
+
+    _MG_KEBUTUHAN = [
+        ("anak", "need_makanan_anak"), ("lansia", "need_makanan_lansia"), ("air", "need_air_bersih"),
+        ("darurat", "need_obat_darurat"), ("luka", "need_obat_luka"), ("selimut", "need_selimut"),
+    ]
+
+    def mg_ikon_notify(pesan):
+        """Ikon untuk notifikasi Rampasan++/Intel++, atau None."""
+        p = pesan.lower()
+        if p.startswith("rampasan"):
+            for kata, img in _MG_RAMPASAN:
+                if kata in p:
+                    return img
+        elif p.startswith("intel"):
+            return "ikon_telinga"
+        return None
+
+    def mg_ikon_kebutuhan(nama):
+        n = nama.lower()
+        for kata, img in _MG_KEBUTUHAN:
+            if kata in n:
+                return img
+        return "need_makanan_anak"
+
+    def mg_risiko(items):
+        """Angka risiko dari pilihan menu 'Risiko terlihat: N%', atau None."""
+        for i in items:
+            m = _mg_re.search(r"Risiko terlihat: (\d+)%", i.caption)
+            if m:
+                return int(m.group(1))
+        return None
+
+    def mg_meter_risiko(nilai):
+        return "meter_risiko_%d" % min((15, 40, 65, 90), key=lambda b: abs(b - nilai))

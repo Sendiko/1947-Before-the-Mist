@@ -134,98 +134,72 @@ screen sergap_penjaga_minigame(state):
     key "K_SPACE" action Function(sergap_press_space, state)
     timer 0.04 repeat True action Function(sergap_tick, state, 0.04)
 
+    ## Tampilan: kit minigame (src/images/minigame_ui.rpy)
+    $ _spasi = bool(_pg.key.get_pressed()[_pg.K_SPACE])
+    $ _senter = state.approach_duration < 3.0
+    $ _arah = "kanan" if state.direction == 1 else "kiri"
+    $ _penjaga = "penjaga_jalan_%s%s" % (_arah, "_senter" if _senter else "")
+    $ _cincin = {"red": "cincin_merah", "yellow": "cincin_kuning", "green": "cincin_hijau"}[state.zone]
+
     frame:
+        style "mg_panel"
         xalign 0.5
-        yalign 0.5
-        xsize 920
-        padding (40, 32)
+        yalign 0.55
+        xsize 1000
 
         vbox:
-            spacing 18
+            spacing 16
             xfill True
-
-            text "SERGAP PENJAGA — Penjaga [state.guard_index] / [state.total_guards]":
-                xalign 0.5
-                size 32
-                bold True
 
             hbox:
                 xfill True
-                text "Terbungkam: [state.silenced]" size 22 color "#a9bf8e"
-                text "Peringatan: [state.warnings] / 2" xalign 1.0 size 22
+                vbox:
+                    text "PENYERGAPAN  ·  PENJAGA [state.guard_index]/[state.total_guards]" style "mg_label"
+                    text "Sergap Penjaga" style "mg_judul"
+                hbox:
+                    xalign 1.0
+                    yalign 0.5
+                    spacing 18
+                    add "ikon_terbungkam" zoom 0.6 yalign 0.5
+                    text "[state.silenced]" style "mg_judul" yalign 0.5
+                    add ("peringatan_%d" % min(2, state.warnings)) yalign 0.5
 
             if state.phase == "approach":
-                # Guard patrol lane showing silhouette direction
-                frame:
-                    xfill True
-                    ysize 88
-                    background "#1b1917"
-                    fixed:
-                        xfill True
-                        yfill True
-                        if state.direction == 1:
-                            text ">> PENJAGA >>":
-                                xalign state.guard_xalign
-                                yalign 0.5
-                                size 24
-                                color "#d9d0c2"
-                        else:
-                            text "<< PENJAGA <<":
-                                xalign state.guard_xalign
-                                yalign 0.5
-                                size 24
-                                color "#d9d0c2"
+                # Jalur patroli: penjaga melintas, cincin menyusut di atasnya
+                fixed:
+                    xalign 0.5
+                    xysize (840, 240)
+                    add "jalur_patroli" yalign 1.0
+                    add _cincin pos (int(state.guard_xalign * 840), 130) anchor (0.5, 0.5) zoom (0.35 + 0.65 * state.ring_remaining)
+                    add _penjaga pos (int(state.guard_xalign * 840), 200) anchor (0.5, 1.0) zoom 1.4
 
                 if state.zone == "red":
-                    text "CINCIN MERAH — Terlalu dini! Tunggu...":
-                        xalign 0.5
-                        size 26
-                        color "#e0563c"
+                    text "Cincin merah: terlalu dini. Tunggu..." style "mg_isi" xalign 0.5 color "#ff8a6a"
                 elif state.zone == "yellow":
-                    text "CINCIN KUNING — Hati-hati (tekan SPASI = pergumulan)":
-                        xalign 0.5
-                        size 26
-                        color "#e2b04f"
+                    text "Cincin kuning: SPASI sekarang berarti pergumulan" style "mg_isi" xalign 0.5 color "#e9c27a"
                 else:
-                    text "CINCIN HIJAU — TEKAN SPASI SEKARANG!":
-                        xalign 0.5
-                        size 28
-                        bold True
-                        color "#a9bf8e"
+                    text "Cincin hijau: TEKAN SPASI SEKARANG!" style "mg_isi" size 32 xalign 0.5 color "#c6d4b0"
 
-                bar:
-                    value state.ring_remaining
-                    range 1.0
-                    xfill True
-                    ysize 28
-
-                text "Tekan SPASI saat cincin berwarna HIJAU (biarkan lewat jika ragu)":
+                hbox:
                     xalign 0.5
-                    size 19
-                    color "#bdb3a6"
+                    spacing 20
+                    add ("tombol_spasi_tekan" if _spasi else "tombol_spasi") yalign 0.5
+                    text "Biarkan lewat kalau ragu" style "mg_isi" size 22 yalign 0.5 color "#bdb3a6"
 
             else:
-                text "PERGUMULAN! TEKAN SPASI BERKALI-KALI!":
+                text "Pergumulan! Tekan SPASI berkali-kali!" style "mg_isi" size 34 xalign 0.5 color "#e9c27a"
+                hbox:
                     xalign 0.5
-                    size 28
-                    bold True
-                    color "#e2b04f"
-
-                text "Progres Pergumulan:":
-                    size 20
-                bar:
-                    value state.struggle_progress
-                    range 100.0
-                    xfill True
-                    ysize 32
-
-                text "Waktu Tersisa:":
-                    size 20
-                bar:
-                    value state.struggle_timer
-                    range state.struggle_max
-                    xfill True
-                    ysize 18
+                    spacing 30
+                    add "cincin_kuning" zoom 0.6 yalign 0.5 at mg_kedip
+                    vbox:
+                        yalign 0.5
+                        spacing 10
+                        text "Kekuatan" style "mg_label"
+                        bar value state.struggle_progress range 100.0 style "mg_bar" xsize 560 ysize 22
+                        text "Waktu" style "mg_label"
+                        bar value state.struggle_timer range state.struggle_max style "mg_bar" xsize 560
+                add ("tombol_spasi_tekan" if _spasi else "tombol_spasi") xalign 0.5
 
 
 # ==============================================================================
@@ -243,8 +217,11 @@ label penyergapan:
 label penyergapan_hari_1:
 
     # --- Scene 1.0 INT. Markas, Bekas Penggilingan Padi - Malam ---
+    $ kostum_sumarno = "dasar"
     scene bg markas_malam with fade
-    "Hari 1 — Rel Mati."
+    show kartu misi_penyergapan_hari1 with dissolve
+    pause 2.0
+    hide kartu with dissolve
     "Komandan Laskar membentangkan peta karung di atas mesin penggiling. Ujung rantingnya berhenti di sebuah garis hitam di pinggir kota, bekas rel cabang Pabrik Gula."
     komandan_laskar "Belanda memarkir lima gerbong di rel mati ini. Menunggu truk dari pos pasar untuk mengangkutnya. Penjaganya cuma dua, dan mereka bosan."
     pasukan_laskar "Aku yang menemanimu malam ini, No. Kita kerjakan dalam dua tahap. Sunyikan dulu penjaganya, baru jarah gerbongnya."
@@ -253,6 +230,7 @@ label penyergapan_hari_1:
     komandan_laskar "Tidak ada yang pernah, Marno. Dan tidak ada yang siap. Kita tidak merayakan ini. Kita menyelesaikannya."
     komandan_laskar "Ingat satu hal. Semakin sedikit penjaga yang berdiri, semakin sedikit mata yang melihatmu di gerbong. Kerjakan yang pertama dengan baik, yang kedua jadi lebih mudah."
     "Sumarno menyelipkan belati ke ikat pinggangnya. Tangannya yang lain menyentuh cangkang keong di saku dada."
+    $ kostum_sumarno = "penyusup"
     sumarno "(Batin) Janji yang bisa kamu tepati saja, No."
 
     # --- Scene 1A-1 EXT. Rel Mati, Bekas Pabrik Gula - Malam (Misi Sergap Penjaga) ---
@@ -439,8 +417,11 @@ label penyergapan_h1_laporan:
 label penyergapan_hari_2:
 
     # --- Scene 2.0 INT. Markas, Bekas Penggilingan Padi - Malam ---
+    $ kostum_sumarno = "penyusup"
     scene bg markas_malam with fade
-    "Hari 2 — Cahaya Senter."
+    show kartu misi_penyergapan_hari2 with dissolve
+    pause 2.0
+    hide kartu with dissolve
     komandan_laskar "Malam ini Emplasemen Darurat di Jalan Lingkar Timur. Lima gerbong baru dari pelabuhan utara, empat penjaga, dan semuanya membawa senter."
     pasukan_laskar "Mereka jalan lebih cepat dan lebih rapat. Kalau salah menghitung, kita dikepung dari dua sisi."
     sumarno "Dan gerbongnya, Komandan?"
@@ -627,8 +608,11 @@ label penyergapan_h2_laporan:
 label penyergapan_hari_3:
 
     # --- Scene 3.0 INT. Markas, Bekas Penggilingan Padi - Malam ---
+    $ kostum_sumarno = "penyusup"
     scene bg markas_malam with fade
-    "Hari 3 — Depo Lokomotif."
+    show kartu misi_penyergapan_hari3 with dissolve
+    pause 2.0
+    hide kartu with dissolve
     komandan_laskar "Depo Lokomotif tua di ujung kota. Kolonel Mayer menyimpan lima gerbong terakhirnya di sana, dengan enam penjaga yang mereka sebut \"terbaik\"."
     pasukan_laskar "Mereka tidak seceroboh dua malam sebelumnya. Mereka berjalan rapat dan menoleh bergantian."
     sumarno "Dan isinya?"

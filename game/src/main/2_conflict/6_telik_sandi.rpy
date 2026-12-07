@@ -99,53 +99,56 @@ screen antar_logistik_minigame(state):
 
     timer 0.05 repeat True action Function(antar_logistik_tick, state, 0.05)
 
+    ## Tampilan: kit minigame (src/images/minigame_ui.rpy)
+    $ _penjaga = {"away": "penjaga_membelakangi", "turning": "penjaga_menoleh"}.get(state.guard_state, "penjaga_melihat")
+    $ _langkah = 800.0 / max(1, state.target_int)
+
     frame:
+        style "mg_panel"
         xalign 0.5
-        yalign 0.5
-        xsize 900
-        padding (40, 32)
+        yalign 0.55
+        xsize 1240
 
         vbox:
-            spacing 20
+            spacing 18
             xfill True
-
-            text "ANTAR LOGISTIK — [state.guard_name]":
-                xalign 0.5
-                size 34
-                bold True
-
-            if state.guard_state == "away":
-                text "PENJAGA MEMBELAKANGI — Tahan SPASI untuk melangkah":
-                    xalign 0.5
-                    size 26
-                    color "#a9bf8e"
-            elif state.guard_state == "turning":
-                text "PENJAGA MULAI MENOLEH! — Lepas SPASI!":
-                    xalign 0.5
-                    size 26
-                    color "#e2b04f"
-            else:
-                text "PENJAGA MENOLEH! — DIAM!":
-                    xalign 0.5
-                    size 28
-                    bold True
-                    color "#e0563c"
-
-            bar:
-                value state.progress
-                range state.target_points
-                xfill True
-                ysize 32
 
             hbox:
                 xfill True
-                text "Titik: [state.progress_int] / [state.target_int]" size 22
-                text "Peringatan: [state.warnings] / 2" xalign 1.0 size 22
+                vbox:
+                    text "TELIK SANDI  ·  ANTAR LOGISTIK" style "mg_label"
+                    text "Melewati [state.guard_name]" style "mg_judul"
+                add ("peringatan_%d" % min(2, state.warnings)) xalign 1.0 yalign 0.5
 
-            if state.is_moving:
-                text "Status: Melangkah..." xalign 0.5 size 20 color "#c6d4b0"
-            else:
-                text "Status: Diam (tahan SPASI untuk maju)" xalign 0.5 size 20 color "#bdb3a6"
+            hbox:
+                spacing 30
+                if state.guard_state == "away":
+                    add _penjaga yalign 0.5
+                else:
+                    add _penjaga yalign 0.5 at mg_kedip
+                vbox:
+                    yalign 0.5
+                    spacing 14
+                    if state.guard_state == "away":
+                        text "Penjaga membelakangi. Tahan SPASI untuk melangkah." style "mg_isi" color "#c6d4b0"
+                    elif state.guard_state == "turning":
+                        text "Penjaga mulai menoleh! Lepas SPASI!" style "mg_isi" color "#e9c27a"
+                    else:
+                        text "Penjaga melihat! Diam!" style "mg_isi" size 30 color "#ff8a6a"
+
+                    # Jalur menuju titik tujuan
+                    fixed:
+                        xysize (860, 48)
+                        add "jalur_dasar"
+                        for _i in range(1, state.target_int + 1):
+                            add ("pip_terisi" if _i <= state.progress_int else "pip_kosong") pos (int(30 + _i * _langkah), 24) anchor (0.5, 0.5)
+                        add "pip_sekarang" pos (int(30 + state.progress * _langkah), 24) anchor (0.5, 0.5)
+
+                    hbox:
+                        spacing 24
+                        add ("tombol_spasi_tekan" if state.is_moving else "tombol_spasi") yalign 0.5
+                        text ("Melangkah..." if state.is_moving else "Diam") style "mg_isi" yalign 0.5
+                        text "Titik [state.progress_int] / [state.target_int]" style "mg_isi" yalign 0.5
 
 
 # ==============================================================================
@@ -163,8 +166,11 @@ label telik_sandi:
 label telik_sandi_hari_1:
 
     # --- Scene 1.0 INT. Markas, Bekas Penggilingan Padi - Malam ---
+    $ kostum_sumarno = "dasar"
     scene bg markas_malam with fade
-    "Hari 1 — Bakul Jamu."
+    show kartu misi_telik_sandi_hari1 with dissolve
+    pause 2.0
+    hide kartu with dissolve
     "Ibu Jamu meletakkan sebuah bakul anyaman di pangkuan Sumarno. Aroma kunyit dan jahe menyengat. Di bawah deretan botol, terselip belasan nasi bungkus."
     ibu_jamu "Botol di atas, nasi di bawah. Kalau ada yang bertanya, kamu anak saya yang bantu jualan."
     sumarno "(Tersenyum kecil) Sudah lama tidak ada yang memanggil saya begitu, Bu."
@@ -224,7 +230,9 @@ label telik_sandi_hari_1:
                 $ renpy.notify("Logistik gagal terkirim")
 
     # --- Scene 1B-1 EXT. Pos Jaga Pasar - Tengah Malam (Misi Menyusup) ---
+    $ kostum_sumarno = "penyusup"
     scene bg pos_jaga_pasar with dissolve
+    show figuran patroli_tentara at figuran_malam
     $ ts_day_intel = 0
     $ ts_got_gang_intel = False
     $ ts_infiltration_failed = False
@@ -356,8 +364,11 @@ label telik_sandi_h1_laporan:
 label telik_sandi_hari_2:
 
     # --- Scene 2.0 INT. Markas, Bekas Penggilingan Padi - Malam ---
+    $ kostum_sumarno = "dasar"
     scene bg markas_malam with fade
-    "Hari 2 — Senter di Tengah Kabut."
+    show kartu misi_telik_sandi_hari2 with dissolve
+    pause 2.0
+    hide kartu with dissolve
     "Ibu Jamu mengikat bungkusan berisi perban dan kina ke dalam gendongan kain, lalu menimbunnya dengan setandan pisang."
     komandan_laskar "Mantri Karto menunggu di surau tua tepi sungai. Dua orang kita terkena pecahan meriam di lereng. Tanpa perban, lukanya membusuk. Rutenya lebih panjang dari kemarin, dan Belanda sudah mulai memakai senter."
     sumarno "Setelah itu, Komandan?"
@@ -411,6 +422,7 @@ label telik_sandi_hari_2:
                 $ renpy.notify("Logistik gagal terkirim")
 
     # --- Scene 2B-1 EXT. Rumah Dinas Bekas Asisten Residen - Tengah Malam (Misi Menyusup) ---
+    $ kostum_sumarno = "penyusup"
     scene bg kolong_rumah_dinas with dissolve
     $ ts_day_intel = 0
     $ ts_infiltration_failed = False
@@ -536,8 +548,11 @@ label telik_sandi_h2_laporan:
 label telik_sandi_hari_3:
 
     # --- Scene 3.0 INT. Markas, Bekas Penggilingan Padi - Malam ---
+    $ kostum_sumarno = "dasar"
     scene bg markas_malam with fade
-    "Hari 3 — Di Bawah Atap yang Runtuh."
+    show kartu misi_telik_sandi_hari3 with dissolve
+    pause 2.0
+    hide kartu with dissolve
     komandan_laskar "Dua karung beras dan garam untuk pejuang di pos hutan. Tiga hari mereka hanya makan daun singkong. Penjaga di jalan raya malam ini Sersan Willem. Ia tidak malas seperti Hendrik dan tidak mudah ditipu seperti Gerrit."
     sumarno "Dan setelahnya?"
     komandan_laskar "Tempat paling berbahaya di seluruh kota: Gedung Pemerintahan. Markas Kolonel Mayer."
@@ -601,6 +616,7 @@ label telik_sandi_hari_3:
                 $ renpy.notify("Logistik gagal terkirim")
 
     # --- Scene 3B-1 INT. Gedung Pemerintahan, Lantai Dua - Tengah Malam (Misi Menyusup) ---
+    $ kostum_sumarno = "penyusup"
     scene bg gedung_lantai2 with dissolve
     $ ts_day_intel = 0
     $ ts_infiltration_failed = False

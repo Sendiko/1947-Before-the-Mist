@@ -7,7 +7,13 @@
 ## TIDAK sedang tampil di layar (mis. saat CG, minigame, narasi gelap, atau tokoh di luar layar).
 ## Kalau ingin selalu tampil, ubah config.side_image_only_not_showing menjadi False.
 
-image side sumarno = "images/side/side_sumarno.png"
+# Potret Sumarno mengikuti kostum yang sedang dipakai (variabel kostum_sumarno, lihat ekspresi.rpy)
+image side sumarno = ConditionSwitch(
+    "kostum_sumarno == 'jelaga'", "images/side/side_sumarno_jelaga.png",
+    "kostum_sumarno == 'penyusup'", "images/side/side_sumarno_penyusup.png",
+    "kostum_sumarno == 'memikul'", "images/side/side_sumarno_memikul.png",
+    "True", "images/side/side_sumarno.png",
+    predict_all=True)
 image side sumarno jelaga = "images/side/side_sumarno_jelaga.png"      # ikut varian kostum yang sedang dipakai
 image side sumarno penyusup = "images/side/side_sumarno_penyusup.png"
 image side sumarno memikul = "images/side/side_sumarno_memikul.png"
@@ -55,7 +61,23 @@ init 1 python:
         "tentara_belanda": "soldat", "soldat": "soldat", "soldat_dirk": "soldat",
         "soldat_bram": "soldat", "kopral_maarten": "soldat",
     }
+    # Selama CG tampil, callback sprite (characters.rpy) dilewati supaya sprite tidak menutupi
+    # ilustrasi. Tokoh yang bicara tampil sebagai side image.
+    def _lewati_saat_cg(f):
+        def _cb(event, *args, **kwargs):
+            if renpy.showing("cg"):
+                return
+            return f(event, *args, **kwargs)
+        return _cb
+
     for _var, _tag in _side_tag.items():
         _c = getattr(store, _var, None)
-        if _c is not None and getattr(_c, "image_tag", None) is None:
+        if _c is None:
+            continue
+        if getattr(_c, "image_tag", None) is None:
             _c.image_tag = _tag
+        _cb_asli = _c.display_args.get("callback")
+        if callable(_cb_asli) and not getattr(_cb_asli, "_lewati_cg", False):
+            _baru = _lewati_saat_cg(_cb_asli)
+            _baru._lewati_cg = True
+            _c.display_args["callback"] = _baru

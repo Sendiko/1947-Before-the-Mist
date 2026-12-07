@@ -6,6 +6,9 @@
 ##   scene cg makan_malam with fade
 ##   "Malam itu kami makan bersama di atas tikar pandan."
 ##   scene bg rumah_ruang_tengah with dissolve    # kembali ke latar biasa
+##
+## Selama CG tampil, sprite tokoh tidak dimunculkan; yang bicara tampil sebagai side image
+## (diatur di side_images.rpy).
 
 # Bab 1
 image cg makan_malam = "images/cg/cg_makan_malam.png"          # keluarga makan di tikar pandan saat senja (Paman ikut)

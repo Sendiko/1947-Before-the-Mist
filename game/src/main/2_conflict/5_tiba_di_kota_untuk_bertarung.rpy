@@ -1,19 +1,23 @@
 default chapter_5_choice = None
 
 label tiba_di_kota_untuk_bertarung:
+    call kartu_layar("kartu bab5")
     scene bg parit_bambu with fade
+    show efek_kabut3 at kabut_geser(90.0)
+    show efek_kabut2 at kabut_geser(60.0)
+    show efek_kabut1 at kabut_geser(40.0)
     "Kabut begitu pekat hingga obor pun tak berguna. Paman berjalan di depan tanpa penerangan, menyibak semak dengan tongkat bambu."
     "Sumarno mengikuti tepat di belakangnya, satu tangan menekan cangkang keong di saku dada agar tidak berbunyi."
     "Dari kejauhan terdengar deru mesin truk, lalu suara orang berteriak dalam bahasa yang tidak ia mengerti."
     "Paman mengangkat tangan. Keduanya membeku di balik rumpun bambu."
-    paman "(Berbisik) Dengar baik-baik, No. Patroli mereka lewat tiap seperempat malam. Bukan jam, tapi kebiasaan. Mereka malas turun dari truk kalau kabut setebal ini."
+    paman tegang "(Berbisik) Dengar baik-baik, No. Patroli mereka lewat tiap seperempat malam. Bukan jam, tapi kebiasaan. Mereka malas turun dari truk kalau kabut setebal ini."
     sumarno "(Berbisik) Paman tahu dari mana?"
     paman "Dari tiga hari memperhatikan, sambil pura-pura jual singkong."
     "Sumarno hampir tertawa, tapi tertahan. Mereka kembali melangkah, lebih pelan, menyusuri parit kering di belakang deretan rumah yang gelap dan kosong."
     scene bg rumah_kosong with dissolve
     "Pintu-pintu terbuka. Sebuah kursi rotan tergeletak di tengah jalan."
     "Sumarno memperlambat langkah di depan sebuah rumah dengan pagar kayu yang ia kenal."
-    sumarno "Ini rumah Pak Guru..."
+    sumarno sedih "Ini rumah Pak Guru..."
     paman "Jangan dilihat, No. Kalau dilihat, kaki jadi berat."
     "Sumarno memaksa matanya lurus ke depan."
     scene bg markas_luar with dissolve
@@ -27,11 +31,12 @@ label tiba_di_kota_untuk_bertarung:
     paman "Mulai malam ini kamu bukan cuma keponakan Paman."
 
     scene bg markas_malam with dissolve
+    show figuran kelompok_laskar
     "Di dalam, satu lampu minyak berselubung kain hitam menjadi satu-satunya cahaya. Mesin penggiling tua berdiri dalam bayang-bayang seperti raksasa tertidur."
     "Belasan orang duduk melingkar: laskar muda berbaju lusuh, dua prajurit TNI dengan seragam compang-camping, seorang pedagang tahu, seorang tukang becak, dan seorang ibu penjual jamu yang duduk paling dekat dengan peta."
     "Semua kepala menoleh ketika Sumarno dan Paman melangkah masuk."
     "Dari sudut ruangan, seorang pemuda berdiri dengan wajah penuh lega. Teman Sumarno dari barisan laskar."
-    pasukan_laskar "No! Alhamdulillah kamu masih utuh! Aku kira api semalam sudah melahapmu!"
+    pasukan_laskar merona "No! Alhamdulillah kamu masih utuh! Aku kira api semalam sudah melahapmu!"
     sumarno "(Tersenyum lelah) Belum jodoh, Kawan."
     "Komandan Laskar bangkit dari tempat duduknya. Ia mengamati Sumarno beberapa saat, lalu menoleh pada Paman."
     komandan_laskar "Ini keponakan yang Anda ceritakan?"
@@ -48,6 +53,7 @@ label tiba_di_kota_untuk_bertarung:
         komandan_laskar "Jujur. Itu lebih berguna dari keberanian palsu."
 
     "Komandan mengangguk ke arah lingkaran. Sumarno duduk di antara mereka."
+    scene cg peta_karung with dissolve
     "Di tengah, terbentang peta kota yang digambar tangan di atas lembaran karung. Beberapa titik ditandai dengan arang."
     "Pasukan Belanda sudah mengubah pasar menjadi pos jaga, dan alun-alun menjadi tempat parkir truk."
     komandan_laskar "Kita tidak punya meriam, tidak punya tank, dan jumlah kita sedikit. Yang kita punya adalah kabut, rasa kenal pada tanah ini, dan warga yang tidak mau menyerah. Itu cukup, asal dipakai dengan benar."

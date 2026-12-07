@@ -1,7 +1,7 @@
 ## Overlay efek (Referensi C — Peta Kota Terbakar)
 ## File ada di game/images/efek/. Dibuat dengan design/_tools/render_c_effects.py.
 ##
-## File ini HANYA mendefinisikan image & transform; belum dipakai di alur cerita.
+## Dipakai di adegan api, ledakan, dan kabut (src/main/). Tampilkan setelah `scene`.
 ## Contoh pemakaian:
 ##
 ##   # Kabut berlapis yang bergeser pelan (urutan: jauh -> dekat)

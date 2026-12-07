@@ -3,7 +3,7 @@
 ## File: game/images/minigame/bab3/. Dibuat dengan design/_tools/render_c_bab3_ui.py.
 ##
 ## Ren'Py otomatis membuat image dari nama file (mis. `add "a1_marker"`).
-## Screen minigame-nya BELUM dibuat; daftar ini menjelaskan aset mana untuk apa.
+## Dipakai oleh screen bab3_* di src/main/1_prologue/3_malam_lautan_api.rpy.
 ##
 ## UMUM
 ##   tombol_kiri / tombol_kanan / tombol_a / tombol_d (+ _tekan)   petunjuk tombol 96x96
@@ -70,3 +70,81 @@ define bab3_a1_tanah_y = [868, 851, 839, 821, 802, 782, 765, 749, 736, 716, 699,
 
 # Tiga lajur B3 (x pusat di bagian bawah layar)
 define bab3_b3_lajur_x = [640, 960, 1280]
+
+# Ruangan di state B1 -> nama ruangan di bab3_denah
+define bab3_b1_ruang = [
+    ("ruang_tunggu", "Ruang Tunggu"),
+    ("ruang_tiket", "Ruang Tiket"),
+    ("gudang", "Gudang"),
+    ("ruang_sinyal", "Ruang Sinyal"),
+    ("kantor", "Kantor Kepala Stasiun"),
+]
+
+# Petak B2 (8x5) dipetakan ke area denah x 160..1760, y 110..970
+define bab3_b2_petak = (160, 110, 200, 172)   # x0, y0, lebar, tinggi
+
+# Puing B3 per lajur
+define bab3_b3_puing = ["b3_puing_balok", "b3_puing_genteng", "b3_puing_batu"]
+
+# --- Gaya panel kertas & teks untuk screen minigame Bab 3 -----------------------
+style b3_panel is frame:
+    background Frame("gui/hub/label.png", 18, 18)
+    padding (28, 16, 30, 16)
+
+style b3_label is text:
+    size 15
+    kerning 2
+    color gui.menu_hover_color
+
+style b3_judul is text:
+    font gui.menu_title_font
+    size 38
+    color gui.menu_ink_color
+
+style b3_isi is text:
+    font gui.menu_text_font
+    size 26
+    color gui.menu_ink_color
+
+style b3_info is text:
+    font gui.menu_text_font
+    size 28
+    color "#f3ead8"
+    outlines [(2, "#000000a0", 0, 1)]
+
+style b3_bar is bar:
+    ysize 14
+    left_bar Solid(gui.accent_color)
+    right_bar Solid("#23211f33")
+    thumb None
+
+style b3_tombol is button:
+    xysize (240, 60)
+    background "tombol_idle"
+    hover_background "tombol_hover"
+    insensitive_background Transform("tombol_idle", alpha=0.45)
+
+style b3_tombol_text is text:
+    font gui.menu_text_font
+    size 26
+    xalign 0.5
+    yalign 0.5
+    color gui.menu_ink_color
+    hover_color "#f3ead8"
+    insensitive_color gui.menu_idle_color
+
+transform b3_miring(x, y, sudut):
+    pos (x, y)
+    anchor (0.5, 1.0)
+    transform_anchor True
+    rotate_pad False
+    rotate sudut
+
+transform b3_denyut:
+    alpha 1.0
+    linear 0.3 alpha 0.35
+    linear 0.3 alpha 1.0
+    repeat
+
+transform b3_terang:
+    matrixcolor BrightnessMatrix(0.15)

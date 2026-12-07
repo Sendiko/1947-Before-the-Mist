@@ -1,8 +1,11 @@
 ## Kartu judul & badge (Referensi C — Peta Kota Terbakar)
 ## File ada di game/images/cards/. Dibuat dengan design/_tools/render_c_cards.py.
 ##
-## File ini HANYA mendefinisikan image; belum dipakai di alur cerita.
+## Dipakai di awal tiap bab/babak dan hari misi (src/main/).
 ## Contoh pemakaian:
+##
+##   call kartu_layar("kartu bab1")      # kartu layar penuh, HUD statistik disembunyikan sementara
+##   call kartu_layar("kartu babak3", 3.0)
 ##
 ##   scene kartu bab1 with fade          # kartu bab (layar penuh)
 ##   pause 2.0
@@ -57,3 +60,16 @@ transform badge_pojok:
     xalign 0.92
     yalign 0.18
     zoom 0.8
+
+# Kartu bab/babak layar penuh. HUD statistik (stat_hud) disembunyikan selama kartu tampil
+# lalu dimunculkan lagi kalau tadinya tampil.
+label kartu_layar(gambar, durasi=2.5):
+    $ _hud_tampil = renpy.get_screen("stat_hud") is not None
+    hide screen stat_hud
+    $ renpy.scene()
+    $ renpy.show(gambar)
+    with fade
+    $ renpy.pause(durasi)
+    if _hud_tampil:
+        show screen stat_hud
+    return

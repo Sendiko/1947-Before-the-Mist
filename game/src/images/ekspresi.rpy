@@ -102,3 +102,22 @@ layeredimage mayer:   # Kolonel Jantje Mayer
         attribute tegang "images/ekspresi/mayer/mayer_tegang.png"   # keringat dingin
         attribute muram "images/ekspresi/mayer/mayer_muram.png"   # bayangan muram di dahi
         attribute kaget "images/ekspresi/mayer/mayer_kaget.png"   # garis kaget di samping kepala
+
+
+## Kostum Sumarno yang sedang dipakai: "dasar", "jelaga", "penyusup", atau "memikul".
+## Sprite muncul otomatis lewat callback di characters.rpy, dan setiap `scene` menghapus
+## atribut gambar. Karena itu kostum disimpan di variabel ini dan dipasang ulang setiap kali
+## sprite Sumarno ditampilkan, termasuk side image-nya.
+##   $ kostum_sumarno = "memikul"
+##   sumarno sedih "..."           # ekspresi lewat atribut dialog, kostum ikut otomatis
+default kostum_sumarno = "dasar"
+
+init python:
+    _KOSTUM_SUMARNO = ("dasar", "jelaga", "penyusup", "memikul")
+
+    def _pasang_kostum_sumarno(name):
+        if not any(a in _KOSTUM_SUMARNO for a in name[1:]):
+            name = tuple(name) + (getattr(store, "kostum_sumarno", "dasar"),)
+        return name
+
+    config.adjust_attributes["sumarno"] = _pasang_kostum_sumarno
