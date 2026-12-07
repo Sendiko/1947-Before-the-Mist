@@ -7,7 +7,13 @@
 ## TIDAK sedang tampil di layar (mis. saat CG, minigame, narasi gelap, atau tokoh di luar layar).
 ## Kalau ingin selalu tampil, ubah config.side_image_only_not_showing menjadi False.
 
-image side sumarno = "images/side/side_sumarno.png"
+# Potret Sumarno mengikuti kostum yang sedang dipakai (_sumarno_kostum, lihat set_sumarno_kostum di characters.rpy)
+image side sumarno = ConditionSwitch(
+    "_sumarno_kostum == 'jelaga'", "images/side/side_sumarno_jelaga.png",
+    "_sumarno_kostum == 'penyusup'", "images/side/side_sumarno_penyusup.png",
+    "_sumarno_kostum == 'memikul'", "images/side/side_sumarno_memikul.png",
+    "True", "images/side/side_sumarno.png",
+    predict_all=True)
 image side sumarno jelaga = "images/side/side_sumarno_jelaga.png"      # ikut varian kostum yang sedang dipakai
 image side sumarno penyusup = "images/side/side_sumarno_penyusup.png"
 image side sumarno memikul = "images/side/side_sumarno_memikul.png"
