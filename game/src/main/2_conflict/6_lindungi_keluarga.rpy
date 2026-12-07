@@ -341,7 +341,7 @@ label lindungi_keluarga:
 label lindungi_keluarga_hari_1:
 
     # --- Scene 1.0 EXT. Posko Evakuasi, Desa Baseh - Menjelang Subuh ---
-    scene black with fade
+    scene bg baseh_tenda_subuh with fade
     "Hari 1 — Petak Kebun."
     "Kabut turun pekat. Sumarno dan Paman muncul dari jalur tikus, napas mengepul. Ibu yang sedang menyalakan tungku di dapur umum menoleh, lalu menjatuhkan sendok kayunya."
     ibu "Marno? Kamu kembali?"
@@ -363,8 +363,9 @@ label lindungi_keluarga_hari_1:
     "{i}(Tutorial: klik unit biru di petak merah lalu klik petak aman sebelum waktu habis.){/i}"
 
     # --- Scene 1A-1 EXT. Lereng Baseh - Subuh, Pukul 05.00 (Hujan Meriam) ---
-    scene black with dissolve
+    scene bg baseh_lereng with dissolve
     "Siulan panjang membelah fajar. Dari kejauhan, kilatan oranye berkedip di arah kota."
+    scene bg baseh_lereng_salvo with Dissolve(0.15)
     "{i}(Total 4 salvo. Marker merah muncul 1 sampai 2 per salvo. Timer 3 detik. Pindahkan unit biru ke petak aman.){/i}"
     paman "(Berteriak) Petak merah! Pindah! Pindah!"
     sumarno "(Batin) Tiga hitungan. Satu, dua..."
@@ -427,7 +428,7 @@ label lindungi_keluarga_hari_1:
                     $ _hm_state.start_next_salvo()
 
     # --- Scene 1B-1 EXT. Dapur Umum, Balai Bambu - Pagi (Bagi Jatah) ---
-    scene black with dissolve
+    scene bg baseh_dapur with dissolve
     "Pagi merayap di antara kabut. Bubur encer mengepul di panci besar. Ibu dan para ibu lain menunggu keputusan Sumarno. Di meja, ada tiga token jatah."
     ibu "Biar Ibu yang bagi, No. Kamu cukup bilang mana yang paling mendesak."
     sumarno "(Menimbang) Adik dan anak-anak dulu. Setelah itu air, lalu obat untuk yang terluka tadi."
@@ -447,7 +448,10 @@ label lindungi_keluarga_hari_1:
         ibu "(Pelan) Besok kita cari lebih banyak, No. Sisanya kita bagi rata."
 
     # --- Scene 1.9 EXT. Balai Bambu, Posko Baseh - Senja ---
-    scene black with dissolve
+    if lk_hujan_failed:
+        scene bg baseh_balai_debu with dissolve
+    else:
+        scene bg baseh_balai with dissolve
     if lk_hujan_failed:
         $ babak2_record_grade("lindungi_keluarga", 1, "Gagal")
         ibu "(Mengusap kepala Sumarno) Kamu sudah berusaha, No. Besok kita coba lagi."
@@ -473,7 +477,7 @@ label lindungi_keluarga_hari_1:
 label lindungi_keluarga_hari_2:
 
     # --- Scene 2.0 EXT. Posko Evakuasi, Desa Baseh - Malam ---
-    scene black with fade
+    scene bg baseh_tenda_senja with fade
     "Hari 2 — Siulan di Atas Kabut."
     "Tenda-tenda lebih padat. Beberapa pengungsi baru datang dari Karangnangka dengan wajah penuh debu."
     pak_lurah "Kemarin cuma enam petak yang dipakai. Besok bisa dua belas. Peluru mereka makin berani turun ke lembah."
@@ -486,8 +490,9 @@ label lindungi_keluarga_hari_2:
     paman "Besok pukul lima, No. Siulannya tetap tiga hitungan, tapi kali ini lebih banyak yang harus kamu pindahkan."
 
     # --- Scene 2A-1 EXT. Lereng Baseh - Subuh, Pukul 05.00 (Hujan Meriam) ---
-    scene black with dissolve
+    scene bg baseh_lereng with dissolve
     "Kabut tipis tak lagi cukup menyembunyikan tenda. Siulan pertama membelah langit."
+    scene bg baseh_lereng_salvo with Dissolve(0.15)
     "{i}(Total 5 salvo. Marker merah muncul 2 sampai 3 per salvo. 6 unit biru. Timer 3 detik.){/i}"
     sumarno "(Batin) Enam orang di enam petak. Aku tidak boleh salah menghitung."
 
@@ -543,7 +548,7 @@ label lindungi_keluarga_hari_2:
                     $ _hm_state.start_next_salvo()
 
     # --- Scene 2B-1 EXT. Dapur Umum, Balai Bambu - Pagi (Bagi Jatah) ---
-    scene black with dissolve
+    scene bg baseh_dapur with dissolve
     "Persediaan menipis. Panci bubur sudah terlihat dasarnya. Ada empat kebutuhan, tapi hanya tiga token jatah."
     mantri_karto "(Pelan) Kita tidak bisa memenuhi semuanya, Marno. Siapa yang kamu pilih?"
     sumarno "(Menarik napas) Mereka yang paling lemah dulu. Sisanya kita cari lagi."
@@ -563,7 +568,10 @@ label lindungi_keluarga_hari_2:
         $ renpy.notify("Belum terpenuhi: " + lk_unmet_text)
 
     # --- Scene 2.9 EXT. Balai Bambu, Posko Baseh - Senja ---
-    scene black with dissolve
+    if lk_hujan_failed:
+        scene bg baseh_balai_debu with dissolve
+    else:
+        scene bg baseh_balai with dissolve
     if lk_hujan_failed:
         $ babak2_record_grade("lindungi_keluarga", 2, "Gagal")
         ibu "Besok kita bangun lagi, No. Kamu tidak sendirian."
@@ -588,7 +596,7 @@ label lindungi_keluarga_hari_2:
 label lindungi_keluarga_hari_3:
 
     # --- Scene 3.0 EXT. Posko Evakuasi, Desa Baseh - Malam ---
-    scene black with fade
+    scene bg baseh_balai with fade
     "Hari 3 — Salvo Penutup."
     "Pak Lurah mengumpulkan semua warga di balai. Wajah-wajah lelah, tapi tak ada yang beranjak."
     pak_lurah "Besok mereka menembak dengan semua yang mereka punya. Delapan petak harus berpindah dalam satu napas."
@@ -602,8 +610,9 @@ label lindungi_keluarga_hari_3:
         paman "Kamu menahan diri demi mereka. Besok, buktikan itu bukan sia-sia."
 
     # --- Scene 3A-1 EXT. Lereng Baseh - Subuh, Pukul 05.00 (Hujan Meriam) ---
-    scene black with dissolve
+    scene bg baseh_lereng with dissolve
     "Siulan paling nyaring terdengar dari kota. Kali ini bukan satu, melainkan beruntun."
+    scene bg baseh_lereng_salvo with Dissolve(0.15)
     "{i}(Total 6 salvo. Marker merah muncul 3 sampai 4 per salvo. 8 unit biru. Timer 3 detik.){/i}"
     paman "(Berteriak) Semua petak! Jangan berhenti bergerak!"
     sumarno "(Batin) Delapan. Empat petak merah. Satu, dua, tiga..."
@@ -662,7 +671,7 @@ label lindungi_keluarga_hari_3:
                     $ _hm_state.start_next_salvo()
 
     # --- Scene 3B-1 EXT. Dapur Umum, Balai Bambu - Pagi (Bagi Jatah) ---
-    scene black with dissolve
+    scene bg baseh_dapur with dissolve
     "Tak ada yang bicara. Dapur umum nyaris kosong. Ada lima kebutuhan dan hanya empat token jatah."
     ibu "(Pelan) Kita punya sedikit, tapi kita punya satu sama lain."
     sumarno "(Mengambil token terakhir) Biar yang paling lemah makan dulu."
@@ -682,7 +691,10 @@ label lindungi_keluarga_hari_3:
         mantri_karto "Kita akan bertahan, Nak. Dengan cara kita sendiri."
 
     # --- Scene 3.9 EXT. Balai Bambu, Posko Baseh - Senja ---
-    scene black with dissolve
+    if lk_hujan_failed:
+        scene bg baseh_balai_debu with dissolve
+    else:
+        scene bg baseh_balai with dissolve
     if lk_hujan_failed:
         $ babak2_record_grade("lindungi_keluarga", 3, "Gagal")
         ibu "(Lembut) Mereka tidak menyalahkanmu, No. Kami semua masih di sini."

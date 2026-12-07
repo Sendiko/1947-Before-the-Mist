@@ -114,7 +114,7 @@ label kabut_menipis:
     $ _b7_low_stat = bab7_lowest_stat(_b7_sj, _b7_ik, _b7_kw)
 
     # --- Scene 01 INT. Markas, Bekas Penggilingan Padi - Malam ---
-    scene black with fade
+    scene bg markas_malam with fade
     "{i}(Peta karung dari Bab 5 terbentang. Tiga titik arang menyala bergantian. Kabut di atas peta tampak lebih tipis dari terakhir kali.){/i}"
     "Tiga pekan telah lewat sejak malam pertama di penggilingan ini. Lampu minyak masih berselubung kain hitam, tapi lingkaran orang di sekeliling peta kini lebih besar, dan wajah-wajahnya lebih keras."
     "Komandan Laskar menyentuh peta dengan ujung rantingnya. Tiga titik arang kini dikelilingi coretan yang tak ada di malam pertama."
@@ -136,7 +136,7 @@ label kabut_menipis:
     komandan_laskar "Tapi menghitung saja tidak cukup. Ada sesuatu yang tidak kita hitung. Malam ini sebuah kabar sampai ke meja ini."
 
     # --- Scene 02 INT. Markas - Menjelang Subuh (Harga) ---
-    scene black with dissolve
+    scene bg markas_subuh with dissolve
     "{i}(Peta meredup. Satu titik arang padam.){/i}"
 
     if _b7_least == "telik_sandi":
@@ -179,7 +179,7 @@ label kabut_menipis:
         pak_lurah "Yang hidup butuh tempat tinggal, Nak. Jangan lupakan lereng ini."
 
     # --- Scene 03 EXT. Posko Evakuasi, Desa Baseh - Pagi ---
-    scene black with dissolve
+    scene bg baseh_tenda with dissolve
     "Kabut pagi merayap pelan di antara tenda terpal. Sumarno tiba dengan langkah yang lebih lambat dari biasanya, satu tangan menutupi saku dada."
     "Adik duduk di depan tenda, menyusun sesuatu di atas tanah. Ia menoleh. Matanya melebar, lalu ia berlari."
     adik "Kakak pulang!"
@@ -213,7 +213,7 @@ label kabut_menipis:
     hide screen keong_train_panel
 
     # --- Scene 04 EXT. Tebing Kecil, Belakang Posko - Senja (Refleksi) ---
-    scene black with dissolve
+    scene bg tebing_senja with dissolve
     $ _all_low = (_b7_sj < 50 and _b7_ik < 50 and _b7_kw < 50)
     show screen refleksi_stat_panel(_b7_sj, _b7_ik, _b7_kw, _all_low)
 
@@ -245,7 +245,7 @@ label kabut_menipis:
     paman "Bagus. Karena sebentar lagi, kamu tidak akan melakukannya sendirian."
 
     # --- Scene 05 INT. Markas Baru, Rumah Tua di Pinggir Kota - Malam, Januari 1948 ---
-    scene black with fade
+    scene bg markas_imam with fade
     "{i}Januari 1948. Perjanjian Renville ditandatangani. Garis demarkasi memotong Banyumas, dan Purwokerto tetap di tangan Belanda.{/i}"
     "Markas berpindah dari penggilingan ke sebuah rumah tua yang hampir tertutup rimbun pisang. Di dalamnya, belasan remaja duduk bersila di lantai. Beberapa masih mengenakan seragam sekolah yang pudar, lengkap dengan lencana yang sudah hampir lepas."
     "Seorang pemuda bertubuh tegap berdiri di depan peta, tidak lebih tua dari dua puluh."
@@ -274,7 +274,7 @@ label kabut_menipis:
     "Sumarno menggenggam cangkang keong di sakunya."
 
     # --- Scene 06 EXT. Alun-alun Purwokerto, Kantor Belanda - Subuh, 19 Desember 1948 ---
-    scene black with fade
+    scene bg kantor_mayer with fade
     "{i}Desember 1948. Hampir satu tahun setelah Renville.{/i}"
     "Sebuah radio berderak di atas meja peta Kolonel Mayer. Suara penyiar menggema di antara dinding gosong yang telah ditambal seng."
     suara_radio "...pasukan Belanda telah memulai aksi polisionil terhadap Republik Indonesia. Yogyakarta, ibu kota Republik, sedang dikepung..."
@@ -291,7 +291,7 @@ label kabut_menipis:
         kolonel_mayer "Gandakan penjagaan di pos pasar dan jalan lingkar. Jaringan mereka bergerak di antara dua tempat itu."
 
     # --- Scene 07 EXT. Tebing Kecil, Belakang Posko - Subuh ---
-    scene black with dissolve
+    scene bg baseh_tenda_subuh with dissolve
     "Sumarno terbangun oleh suara langkah. Paman berdiri di pintu tenda dengan napas berat, di tangannya sebuah radio kecil yang baterainya hampir habis."
     paman "Yogya dikepung, No. Belanda menyerang lagi."
     "Sumarno bangun perlahan. Di luar tenda, kabut sudah mulai menipis. Bukan menghilang, hanya lebih tipis dari biasanya, seperti tirai yang sebentar lagi diangkat."
@@ -302,6 +302,7 @@ label kabut_menipis:
     "Adik, setengah tertidur, memeluk cangkang-cangkangnya."
     adik "Kakak... kereta apinya mau sampai stasiun, ya?"
     sumarno "(Berjongkok, menahan tangis) Sebentar lagi, Dik. Sebentar lagi."
+    scene bg tebing_subuh with dissolve
     "Sumarno menatap Purwokerto di kejauhan. Garis kota yang gelap itu tampak lebih jelas dari biasanya."
 
     scene black with fade

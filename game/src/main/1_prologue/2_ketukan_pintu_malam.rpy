@@ -1,9 +1,10 @@
 label night_knock:
-    scene black with fade
+    scene bg rumah_ruang_tengah_malam with fade
     "Malam itu, suara jangkrik terdengar di antara kebun yang rimbun. Sumarno terbangun ketika waktu tahajud tiba."
     sumarno "Loh? Paman di mana? Perasaan tadi Paman tidur di ruang tamu."
     sumarno "Ah, mungkin sedang ronda. Nanti juga pulang sendiri. Salat dulu saja."
 
+    scene bg rumah_ruang_tengah_api with Dissolve(2.0)
     "Setelah selesai salat, warna oranye tampak di antara gorden jendela. Paman datang tergesa-gesa dari pintu depan."
     paman "Eh, No, sudah bangun?"
     sumarno "Iya, Paman. Baru salat tahajud. Di luar ada apa? Kebakaran?"
@@ -20,6 +21,7 @@ label night_knock:
     adik "Kenapa, Bu?"
     ibu "Nanti Ibu jelaskan. Yuk, bangun dulu. Kita bersiap pergi."
 
+    scene bg jalan_desa_api with fade
     "Mereka meninggalkan rumah dan menyusuri jalan desa menuju lereng Gunung Slamet."
     paman "Barang-barang sudah semua, Dek? No?"
     ibu "Sudah."

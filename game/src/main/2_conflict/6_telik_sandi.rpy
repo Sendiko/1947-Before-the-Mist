@@ -163,7 +163,7 @@ label telik_sandi:
 label telik_sandi_hari_1:
 
     # --- Scene 1.0 INT. Markas, Bekas Penggilingan Padi - Malam ---
-    scene black with fade
+    scene bg markas_malam with fade
     "Hari 1 — Bakul Jamu."
     "Ibu Jamu meletakkan sebuah bakul anyaman di pangkuan Sumarno. Aroma kunyit dan jahe menyengat. Di bawah deretan botol, terselip belasan nasi bungkus."
     ibu_jamu "Botol di atas, nasi di bawah. Kalau ada yang bertanya, kamu anak saya yang bantu jualan."
@@ -172,7 +172,7 @@ label telik_sandi_hari_1:
     sumarno "Siap, Komandan."
 
     # --- Scene 1A-1 EXT. Gang Belakang Pasar - Malam (Misi Antar Logistik) ---
-    scene black with dissolve
+    scene bg gang_pasar with dissolve
     "Kabut menggantung rendah. Di ujung jalan, Soldat Hendrik bersandar pada tiang lampu yang padam, senapannya tersampir malas di bahu. Ia sering menguap, dan sesekali menoleh tanpa pola."
     "{i}(Hendrik membelakangi: tahan SPASI untuk melangkah. Hendrik menoleh: lepas SPASI.){/i}"
     sumarno "(Batin) Jalan saat ia membelakangi, diam saat ia menoleh. Seperti petak umpet dengan Adik, hanya saja yang jaga kali ini membawa senapan."
@@ -189,6 +189,7 @@ label telik_sandi_hari_1:
 
         if _res == "success":
             $ ts_logistics_done = True
+            scene bg rumah_pak_tahu with dissolve
             "Tiga ketukan, jeda, satu ketukan. Pintu rumah Pak Tahu terbuka sedikit, lalu tertutup cepat di belakang Sumarno. Di ruang bawah tanah, enam orang berbaju lusuh menatap bakul itu seperti menatap harta karun."
             pak_tahu "Masuk, masuk! Ibu Jamu memang tidak pernah salah memilih orang."
             pejuang "(Mengunyah pelan) Dua hari kami cuma minum air sumur. Terima kasih, Nak."
@@ -223,7 +224,7 @@ label telik_sandi_hari_1:
                 $ renpy.notify("Logistik gagal terkirim")
 
     # --- Scene 1B-1 EXT. Pos Jaga Pasar - Tengah Malam (Misi Menyusup) ---
-    scene black with dissolve
+    scene bg pos_jaga_pasar with dissolve
     $ ts_day_intel = 0
     $ ts_got_gang_intel = False
     $ ts_infiltration_failed = False
@@ -328,7 +329,7 @@ label telik_sandi_h1_mundur:
 
 label telik_sandi_h1_laporan:
     # --- Scene 1.9 INT. Markas - Menjelang Subuh ---
-    scene black with dissolve
+    scene bg markas_subuh with dissolve
     if ts_infiltration_failed:
         $ babak2_record_grade("telik_sandi", 1, "Gagal")
         komandan_laskar "Kamu hidup. Itu kabar paling penting malam ini. Besok kita coba lagi."
@@ -355,7 +356,7 @@ label telik_sandi_h1_laporan:
 label telik_sandi_hari_2:
 
     # --- Scene 2.0 INT. Markas, Bekas Penggilingan Padi - Malam ---
-    scene black with fade
+    scene bg markas_malam with fade
     "Hari 2 — Senter di Tengah Kabut."
     "Ibu Jamu mengikat bungkusan berisi perban dan kina ke dalam gendongan kain, lalu menimbunnya dengan setandan pisang."
     komandan_laskar "Mantri Karto menunggu di surau tua tepi sungai. Dua orang kita terkena pecahan meriam di lereng. Tanpa perban, lukanya membusuk. Rutenya lebih panjang dari kemarin, dan Belanda sudah mulai memakai senter."
@@ -363,7 +364,7 @@ label telik_sandi_hari_2:
     komandan_laskar "Pos komunikasi di bekas rumah dinas Asisten Residen. Dengarkan siapa bicara dengan siapa."
 
     # --- Scene 2A-1 EXT. Jalan Tepi Sungai - Malam (Misi Antar Logistik) ---
-    scene black with dissolve
+    scene bg jalan_sungai with dissolve
     "Kabut lebih tipis malam ini. Kopral Gerrit berjalan mondar-mandir sambil menyapukan senter ke kiri dan kanan. Ia menoleh lebih sering, dan lebih cepat."
     "{i}(Gerrit membelakangi: tahan SPASI. Gerrit menoleh: lepas SPASI. Lima titik menuju surau.){/i}"
     sumarno "(Batin) Lima titik sampai surau. Cahaya itu tidak mengenal ampun."
@@ -380,6 +381,7 @@ label telik_sandi_hari_2:
 
         if _res == "success":
             $ ts_logistics_done = True
+            scene bg surau_tua with dissolve
             "Surau tua itu hanya diterangi lampu minyak yang redup. Dua laskar terbaring di tikar, satu dengan kaki terbalut kain sarung yang sudah merah."
             mantri_karto "(Membuka bungkusan, mengembuskan napas) Kina dan perban. Tuhan masih menyisakan jalan."
             laskar_terluka "(Meringis, tersenyum) Anak muda, kamu lewat di bawah senter itu seperti bayangan."
@@ -409,7 +411,7 @@ label telik_sandi_hari_2:
                 $ renpy.notify("Logistik gagal terkirim")
 
     # --- Scene 2B-1 EXT. Rumah Dinas Bekas Asisten Residen - Tengah Malam (Misi Menyusup) ---
-    scene black with dissolve
+    scene bg kolong_rumah_dinas with dissolve
     $ ts_day_intel = 0
     $ ts_infiltration_failed = False
 
@@ -508,7 +510,7 @@ label telik_sandi_h2_mundur:
 
 label telik_sandi_h2_laporan:
     # --- Scene 2.9 INT. Markas - Menjelang Subuh ---
-    scene black with dissolve
+    scene bg markas_subuh with dissolve
     if ts_infiltration_failed:
         $ babak2_record_grade("telik_sandi", 2, "Gagal")
         komandan_laskar "Mereka tahu ada telinga di bawah teras mereka. Besok mereka lebih waspada, dan kita pun begitu."
@@ -534,7 +536,7 @@ label telik_sandi_h2_laporan:
 label telik_sandi_hari_3:
 
     # --- Scene 3.0 INT. Markas, Bekas Penggilingan Padi - Malam ---
-    scene black with fade
+    scene bg markas_malam with fade
     "Hari 3 — Di Bawah Atap yang Runtuh."
     komandan_laskar "Dua karung beras dan garam untuk pejuang di pos hutan. Tiga hari mereka hanya makan daun singkong. Penjaga di jalan raya malam ini Sersan Willem. Ia tidak malas seperti Hendrik dan tidak mudah ditipu seperti Gerrit."
     sumarno "Dan setelahnya?"
@@ -548,7 +550,7 @@ label telik_sandi_hari_3:
         komandan_laskar "Kalau begitu kamu hafal lorongnya. Itu keuntungan kita."
 
     # --- Scene 3A-1 EXT. Jalan Raya Menuju Hutan - Malam (Misi Antar Logistik) ---
-    scene black with dissolve
+    scene bg jalan_raya_hutan with dissolve
     "Sersan Willem berdiri tegap di tengah jalan, tidak bersandar, tidak menguap. Kepalanya bergerak cepat ke kiri dan kanan seperti burung hantu, dan ia menoleh dengan jeda yang tak bisa ditebak."
     "{i}(Willem membelakangi: tahan SPASI. Willem menoleh: lepas SPASI. Tujuh titik menuju hutan.){/i}"
     sumarno "(Batin) Tujuh titik. Satu langkah salah dan beras ini jadi umpan, bukan makanan."
@@ -565,6 +567,7 @@ label telik_sandi_hari_3:
 
         if _res == "success":
             $ ts_logistics_done = True
+            scene bg pos_hutan with dissolve
             "Suara burung hantu, dua pendek, satu panjang. Dari balik pepohonan muncul Pasukan Laskar, teman lama Sumarno, bersama seorang prajurit TNI berseragam compang-camping."
             pasukan_laskar "Beras! Tiga hari kami makan daun singkong, No. Rasanya mulai seperti dendam."
             prajurit_tni "Anak kota, hari ini kamu menghidupi satu regu."
@@ -598,7 +601,7 @@ label telik_sandi_hari_3:
                 $ renpy.notify("Logistik gagal terkirim")
 
     # --- Scene 3B-1 INT. Gedung Pemerintahan, Lantai Dua - Tengah Malam (Misi Menyusup) ---
-    scene black with dissolve
+    scene bg gedung_lantai2 with dissolve
     $ ts_day_intel = 0
     $ ts_infiltration_failed = False
 
@@ -694,7 +697,7 @@ label telik_sandi_h3_mundur:
 
 label telik_sandi_h3_laporan:
     # --- Scene 3.9 INT. Markas - Menjelang Subuh ---
-    scene black with dissolve
+    scene bg markas_subuh with dissolve
     if ts_infiltration_failed:
         $ babak2_record_grade("telik_sandi", 3, "Gagal")
         komandan_laskar "Mayer tahu ada tikus di rumahnya. Ia akan memperketat penjagaan, dan kita harus lebih berhati-hati."

@@ -243,7 +243,7 @@ label penyergapan:
 label penyergapan_hari_1:
 
     # --- Scene 1.0 INT. Markas, Bekas Penggilingan Padi - Malam ---
-    scene black with fade
+    scene bg markas_malam with fade
     "Hari 1 — Rel Mati."
     "Komandan Laskar membentangkan peta karung di atas mesin penggiling. Ujung rantingnya berhenti di sebuah garis hitam di pinggir kota, bekas rel cabang Pabrik Gula."
     komandan_laskar "Belanda memarkir lima gerbong di rel mati ini. Menunggu truk dari pos pasar untuk mengangkutnya. Penjaganya cuma dua, dan mereka bosan."
@@ -256,7 +256,7 @@ label penyergapan_hari_1:
     sumarno "(Batin) Janji yang bisa kamu tepati saja, No."
 
     # --- Scene 1A-1 EXT. Rel Mati, Bekas Pabrik Gula - Malam (Misi Sergap Penjaga) ---
-    scene black with dissolve
+    scene bg rel_mati with dissolve
     "Kabut menggantung rendah di antara rangka pabrik yang hangus. Dari balik tumpukan bantalan rel, Sumarno dan temannya mengintip. Dua siluet penjaga berjalan bergantian di sepanjang rel, senapan tersampir malas."
     "{i}(Siluet penjaga melintas dari kiri atau kanan secara acak. Lingkaran menyusut di atas kepalanya: Merah, Kuning, Hijau. Tekan SPASI. Total 2 penjaga.){/i}"
     pasukan_laskar "(Berbisik) Tunggu sampai ia lewat di depan kita. Jangan bergerak waktu cincinnya masih merah."
@@ -311,7 +311,7 @@ label penyergapan_hari_1:
             pasukan_laskar "Tanpa satu pun kesalahan? Hari pertama? Aku mulai takut padamu, No."
 
     # --- Scene 1B-1 EXT. Gerbong Kereta, Rel Mati - Tengah Malam (Misi Jarah Gerbong) ---
-    scene black with dissolve
+    scene bg dalam_gerbong with dissolve
     $ gw_day_loot = 0
     $ gw_jarah_failed = False
 
@@ -412,7 +412,7 @@ label penyergapan_h1_mundur:
 
 label penyergapan_h1_laporan:
     # --- Scene 1.9 INT. Markas - Menjelang Subuh ---
-    scene black with dissolve
+    scene bg markas_subuh with dissolve
     if gw_jarah_failed:
         $ babak2_record_grade("penyergapan", 1, "Gagal")
         komandan_laskar "Kamu hidup, itu yang terpenting. Besok kita coba lagi."
@@ -439,7 +439,7 @@ label penyergapan_h1_laporan:
 label penyergapan_hari_2:
 
     # --- Scene 2.0 INT. Markas, Bekas Penggilingan Padi - Malam ---
-    scene black with fade
+    scene bg markas_malam with fade
     "Hari 2 — Cahaya Senter."
     komandan_laskar "Malam ini Emplasemen Darurat di Jalan Lingkar Timur. Lima gerbong baru dari pelabuhan utara, empat penjaga, dan semuanya membawa senter."
     pasukan_laskar "Mereka jalan lebih cepat dan lebih rapat. Kalau salah menghitung, kita dikepung dari dua sisi."
@@ -451,7 +451,7 @@ label penyergapan_hari_2:
         komandan_laskar "Dan sekarang kita punya kesempatan mencuri gulungan cadangannya. Tanpa cadangan, kalau kabel itu putus, mereka tuli."
 
     # --- Scene 2A-1 EXT. Emplasemen Darurat, Jalan Lingkar Timur - Malam (Misi Sergap Penjaga) ---
-    scene black with dissolve
+    scene bg emplasemen with dissolve
     "Kabut lebih tipis dari semalam. Empat siluet berjalan bolak-balik di antara gerbong, cahaya senter menyapu ke segala arah. Jarak antar penjaga lebih rapat, dan langkah mereka lebih cepat."
     "{i}(Total 4 penjaga. Lingkaran menyusut lebih cepat dari Hari 1.){/i}"
     pasukan_laskar "(Berbisik) Dengar baik-baik. Mereka tidak akan memberi kita waktu panjang. Perhatikan cincinnya."
@@ -504,7 +504,7 @@ label penyergapan_hari_2:
             pasukan_laskar "Tidak ada satu pun senter yang jatuh ke arahmu? Ajari aku cara bernapas seperti itu."
 
     # --- Scene 2B-1 EXT. Gerbong Kereta, Emplasemen Darurat - Tengah Malam (Misi Jarah Gerbong) ---
-    scene black with dissolve
+    scene bg dalam_gerbong with dissolve
     $ gw_day_loot = 0
     $ gw_jarah_failed = False
 
@@ -601,7 +601,7 @@ label penyergapan_h2_mundur:
 
 label penyergapan_h2_laporan:
     # --- Scene 2.9 INT. Markas - Menjelang Subuh ---
-    scene black with dissolve
+    scene bg markas_subuh with dissolve
     if gw_jarah_failed:
         $ babak2_record_grade("penyergapan", 2, "Gagal")
         komandan_laskar "Mereka tahu ada orang di rel. Besok mereka lebih waspada, dan kita pun begitu."
@@ -627,7 +627,7 @@ label penyergapan_h2_laporan:
 label penyergapan_hari_3:
 
     # --- Scene 3.0 INT. Markas, Bekas Penggilingan Padi - Malam ---
-    scene black with fade
+    scene bg markas_malam with fade
     "Hari 3 — Depo Lokomotif."
     komandan_laskar "Depo Lokomotif tua di ujung kota. Kolonel Mayer menyimpan lima gerbong terakhirnya di sana, dengan enam penjaga yang mereka sebut \"terbaik\"."
     pasukan_laskar "Mereka tidak seceroboh dua malam sebelumnya. Mereka berjalan rapat dan menoleh bergantian."
@@ -642,7 +642,7 @@ label penyergapan_hari_3:
         komandan_laskar "Kalau begitu kamu hafal sudutnya. Itu keuntungan kita."
 
     # --- Scene 3A-1 EXT. Depo Lokomotif Tua - Malam (Misi Sergap Penjaga) ---
-    scene black with dissolve
+    scene bg depo_lokomotif with dissolve
     "Atap seng depo itu berderak ditiup angin. Enam siluet berjalan dengan jarak rapat, bergantian menyapukan senter dari kiri ke kanan. Tidak ada celah yang jelas."
     "{i}(Total 6 penjaga. Lingkaran menyusut paling cepat. Siluet lebih sering bersilangan.){/i}"
     pasukan_laskar "(Berbisik) Ini yang paling sulit, Nak. Kalau salah, kita tidak akan sempat mundur."
@@ -697,7 +697,7 @@ label penyergapan_hari_3:
             prajurit_tni "Tanpa satu kesalahan melawan enam penjaga terbaik? Kalau semua anak muda sepertimu, Belanda sudah lama pulang."
 
     # --- Scene 3B-1 EXT. Gerbong Kereta, Depo Lokomotif - Tengah Malam (Misi Jarah Gerbong) ---
-    scene black with dissolve
+    scene bg dalam_gerbong with dissolve
     $ gw_day_loot = 0
     $ gw_jarah_failed = False
 
@@ -792,7 +792,7 @@ label penyergapan_h3_mundur:
 
 label penyergapan_h3_laporan:
     # --- Scene 3.9 INT. Markas - Menjelang Subuh ---
-    scene black with dissolve
+    scene bg markas_subuh with dissolve
     if gw_jarah_failed:
         $ babak2_record_grade("penyergapan", 3, "Gagal")
         komandan_laskar "Mayer akan memperketat depo itu, dan kita harus lebih berhati-hati."

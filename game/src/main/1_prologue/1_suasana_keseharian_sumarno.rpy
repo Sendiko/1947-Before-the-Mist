@@ -6,7 +6,7 @@ label before_conflict:
     "Suatu hari yang indah di Purwokerto, tahun 1947."
     "Warga-warga sibuk dengan keperluan mereka sendiri: berjualan, berangkat ke kantor, membeli barang di pasar, dan lainnya."
 
-    scene black with dissolve
+    scene bg rumah_dapur with dissolve
     "Di dapur sederhana rumahnya, Sumarno membantu Ibu sebelum memulai hari."
 
     ibu "Sudah pulang kamu, No? Taruh kayunya di pojok situ. Adikmu dari tadi menanyakan kapan kamu mau buatkan layangan."
@@ -16,7 +16,7 @@ label before_conflict:
     sumarno "Maaf, Dik. Ayo, Mas Marno bantu bikin kereta apinya lagi. Yang ini gerbong batubaranya, ya?"
     adik "Iya, Kak!"
 
-    scene black with dissolve
+    scene bg rumah_teras with dissolve
     "Siang harinya, Paman datang membawa persediaan dari desa sebelah."
     paman "No! Kamu di mana? Bantu Paman angkat ini, No."
     sumarno "Apa ini, Paman? Beras lagi?"
@@ -25,7 +25,7 @@ label before_conflict:
     paman "Buang jauh-jauh pikiran itu, No. Kasihan ibumu, adikmu masih kecil. Kalau kamu kenapa-kenapa di garis depan, siapa yang melindungi mereka di sini?"
     paman "Berikan ini pada adikmu. Paman mau bicara sebentar dengan ibumu di dalam."
 
-    scene black with dissolve
+    scene bg rumah_ruang_tengah with dissolve
     "Menjelang senja, mereka duduk di tikar pandan sambil menikmati teh hangat, singkong rebus, dan mendoan."
     ibu "Gimana, Mas, tadi di pasar? Sumarno bilang Mas sampai ke pasar desa sebelah?"
     paman "Lumayan capek, Dek. Agak sulit mencari beras dan gula merah. Banyak yang sudah habis, jadi harus cari ke desa sebelah. Harganya pun ikut naik."
@@ -35,6 +35,7 @@ label before_conflict:
     paman "Besok ya, kalau Adik sudah besar kita jalan-jalan keliling kota bersama."
     ibu "Gimana, Mas? Kurang tidak singkongnya? Aku rebuskan lagi kalau mau."
     paman "Tidak usah, Dek, Mas sudah kenyang. Enak sekali mendoan dan sambal kecapnya. No, bantu Paman membereskan barang-barang di luar. Kita siap-siap menutup rumah malam ini."
+    scene bg rumah_teras_senja with dissolve
     sumarno "Oke, Paman!"
 
     jump night_knock

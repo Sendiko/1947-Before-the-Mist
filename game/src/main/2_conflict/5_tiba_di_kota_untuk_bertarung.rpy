@@ -1,7 +1,7 @@
 default chapter_5_choice = None
 
 label tiba_di_kota_untuk_bertarung:
-    scene black with fade
+    scene bg parit_bambu with fade
     "Kabut begitu pekat hingga obor pun tak berguna. Paman berjalan di depan tanpa penerangan, menyibak semak dengan tongkat bambu."
     "Sumarno mengikuti tepat di belakangnya, satu tangan menekan cangkang keong di saku dada agar tidak berbunyi."
     "Dari kejauhan terdengar deru mesin truk, lalu suara orang berteriak dalam bahasa yang tidak ia mengerti."
@@ -10,11 +10,13 @@ label tiba_di_kota_untuk_bertarung:
     sumarno "(Berbisik) Paman tahu dari mana?"
     paman "Dari tiga hari memperhatikan, sambil pura-pura jual singkong."
     "Sumarno hampir tertawa, tapi tertahan. Mereka kembali melangkah, lebih pelan, menyusuri parit kering di belakang deretan rumah yang gelap dan kosong."
+    scene bg rumah_kosong with dissolve
     "Pintu-pintu terbuka. Sebuah kursi rotan tergeletak di tengah jalan."
     "Sumarno memperlambat langkah di depan sebuah rumah dengan pagar kayu yang ia kenal."
     sumarno "Ini rumah Pak Guru..."
     paman "Jangan dilihat, No. Kalau dilihat, kaki jadi berat."
     "Sumarno memaksa matanya lurus ke depan."
+    scene bg markas_luar with dissolve
     "Di ujung parit berdiri sebuah bangunan tua berdinding seng berkarat, bekas penggilingan padi, setengah tertutup rimbun bambu."
     "Paman berhenti sepuluh langkah darinya, menyatukan kedua telapak tangan di depan mulut, dan menirukan suara burung hantu dua kali pendek, satu kali panjang."
     "Hening. Lalu dari balik bangunan, terdengar balasan yang sama."
@@ -24,7 +26,7 @@ label tiba_di_kota_untuk_bertarung:
     "Paman menatapnya sebentar. Untuk pertama kalinya, sorot matanya tidak terlihat seperti seorang paman, tapi seperti seorang prajurit."
     paman "Mulai malam ini kamu bukan cuma keponakan Paman."
 
-    scene black with dissolve
+    scene bg markas_malam with dissolve
     "Di dalam, satu lampu minyak berselubung kain hitam menjadi satu-satunya cahaya. Mesin penggiling tua berdiri dalam bayang-bayang seperti raksasa tertidur."
     "Belasan orang duduk melingkar: laskar muda berbaju lusuh, dua prajurit TNI dengan seragam compang-camping, seorang pedagang tahu, seorang tukang becak, dan seorang ibu penjual jamu yang duduk paling dekat dengan peta."
     "Semua kepala menoleh ketika Sumarno dan Paman melangkah masuk."
