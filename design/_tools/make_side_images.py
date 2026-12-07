@@ -13,8 +13,9 @@ W, H = 300, 350            # ukuran kartu
 PAD = 14                   # bingkai kertas
 PW, PH = W - 2 * PAD, H - 2 * PAD
 PAPER, INK, RED = (232, 226, 212), (35, 33, 31), (176, 46, 34)
-ZOOM = {"adik": 2.0, "mayer": 2.2, "nenek": 1.55}   # default 2.35
+ZOOM = {"adik": 2.0, "mayer": 2.2, "nenek": 1.55, "sumarno_penyusup": 2.55}   # default 2.35
 GESER_X = {"nenek": -45}   # geser pusat potongan (px sprite)
+LEHER = {"sumarno_penyusup": 190}   # tinggi kepala manual bila leher tak terdeteksi
 os.makedirs(OUT, exist_ok=True)
 
 
@@ -46,7 +47,7 @@ for name in ONLY:
     top = SPEC[name][0]
     spr = Image.open(os.path.join(GAME, "images/characters", FOLDER[name], name + ".png")).convert("RGBA")
     a = np.asarray(spr.getchannel("A"))
-    hh = head_box(a, top)
+    hh = LEHER.get(name) or head_box(a, top)
     ch = int(hh * ZOOM.get(name, 2.35))
     cw = int(ch * PW / PH)
     cols = np.where((a[top:top + hh] > 128).any(0))[0]

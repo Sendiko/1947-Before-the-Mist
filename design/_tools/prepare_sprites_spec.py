@@ -29,3 +29,7 @@ SPEC = {
 }
 
 FOLDER = {'sumarno': 'keluarga', 'ibu': 'keluarga', 'adik': 'keluarga', 'paman': 'keluarga', 'komandan': 'laskar', 'laskar': 'laskar', 'mayer': 'belanda', 'sersan_willem': 'belanda', 'kopral_pieter': 'belanda', 'soldat_hendrik': 'belanda', 'kopral_gerrit': 'belanda', 'letnan_de_vries': 'belanda', 'soldat_jan': 'belanda', 'soldat': 'belanda', 'ibu_jamu': 'pendukung', 'pak_tahu': 'pendukung', 'mantri_karto': 'pendukung', 'pak_lurah': 'pendukung', 'prajurit_tni': 'pendukung', 'tukang_becak': 'pendukung', 'soeprapto': 'pendukung', 'nenek': 'pendukung', 'ibu_muda': 'pendukung', 'penjaga_stasiun': 'pendukung'}
+
+# Varian kostum Sumarno (dibuat dengan prepare_sumarno_varian.py, bukan prepare_sprites.py)
+SPEC.update({"sumarno_jelaga": (110, None), "sumarno_penyusup": (150, None), "sumarno_memikul": (110, None)})
+FOLDER.update({"sumarno_jelaga": "keluarga", "sumarno_penyusup": "keluarga", "sumarno_memikul": "keluarga"})
