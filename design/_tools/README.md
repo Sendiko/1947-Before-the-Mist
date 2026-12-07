@@ -22,6 +22,7 @@ Skrip Python (Pillow + NumPy) yang dipakai untuk membuat aset di `design/` denga
 | `process_bab4_7.py` | Background Bab 4–7: merapikan 6 gambar AI (alun-alun & konvoi, parit bambu, rumah kosong Pak Guru, tebing, markas IMAM, kantor Mayer) + varian tebing subuh berkabut → `design/backgrounds/bab4_7/`. Mengimpor `process_baseh.py` |
 | `prepare_sprites.py` | Menyiapkan sprite dari `design/characters/base/` menjadi PNG setinggi 1080 px (posisi kepala & skala per karakter sudah diatur) → `game/images/characters/keluarga/`. Nama image & posisi ada di `game/src/images/sprites.rpy` |
 | `defringe.py`, `clean_hair.py` | Membersihkan sisa latar putih di tepi sprite dan di sela helai rambut (hanya kantong putih yang bersentuhan dengan area transparan, jadi putih mata tetap utuh) |
+| `render_c_bab3_ui.py` | Kit UI 5 minigame Bab 3 (A1 Keseimbangan, A2 Alihkan Perhatian, B1 Pastikan Kosong, B2 Jejak Bensin, B3 Lari Sebelum Subuh) + 5 mockup → `ref_C_*/minigame_bab3/` (salin ke `game/images/minigame/bab3/`; panduan di `game/src/images/minigame_bab3.rpy`). Argumen ke-4: gambar AI adegan A2 (`design/minigame_bab3/raw/a2_adegan_raw.png`) |
 | `remove_bg.py` | Menghapus latar putih polos dari sprite (dipakai untuk `sumarno_1947.png`) |
 
 ## Cara pakai
