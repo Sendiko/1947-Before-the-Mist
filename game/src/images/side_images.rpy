@@ -8,6 +8,9 @@
 ## Kalau ingin selalu tampil, ubah config.side_image_only_not_showing menjadi False.
 
 image side sumarno = "images/side/side_sumarno.png"
+image side sumarno jelaga = "images/side/side_sumarno_jelaga.png"      # ikut varian kostum yang sedang dipakai
+image side sumarno penyusup = "images/side/side_sumarno_penyusup.png"
+image side sumarno memikul = "images/side/side_sumarno_memikul.png"
 image side ibu = "images/side/side_ibu.png"
 image side adik = "images/side/side_adik.png"
 image side paman = "images/side/side_paman.png"

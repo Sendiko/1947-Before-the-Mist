@@ -12,17 +12,17 @@
 ##   show paman at kanan, cahaya_lampu      # tambahkan pewarnaan cahaya di adegan malam
 ##   hide ibu
 ##
-## Ekspresi tambahan bisa ditambahkan nanti sebagai `image sumarno sedih = ...`, dst.
+## Sumarno, Ibu, Adik, Paman, Komandan, Laskar, dan Mayer didefinisikan sebagai layeredimage
+## di game/src/images/ekspresi.rpy (kostum + overlay ekspresi).
 
-image sumarno = "images/characters/keluarga/sumarno.png"
-image ibu = "images/characters/keluarga/ibu.png"
-image adik = "images/characters/keluarga/adik.png"
-image paman = "images/characters/keluarga/paman.png"
+
+## Varian kostum Sumarno (atribut dari tag `sumarno`, ukuran sama dengan sprite dasar)
+##   show sumarno jelaga at kiri      # rute Laskar setelah membakar: baju bernoda jelaga, ban lengan merah-putih
+##   show sumarno penyusup at kiri    # misi malam (Telik Sandi, Penyergapan): baju gelap, ikat kepala, belati
+##   show sumarno memikul at kiri     # evakuasi Bab 3 (jalur Paman): memikul pikulan dan bakul
+##   show sumarno at kiri             # kembali ke baju rumah biasa
 
 ## Gelombang B — laskar & antagonis
-image komandan = "images/characters/laskar/komandan.png"   # Komandan Laskar
-image laskar = "images/characters/laskar/laskar.png"       # Pasukan Laskar (teman Sumarno)
-image mayer = "images/characters/belanda/mayer.png"        # Kolonel Jantje Mayer
 
 ## Gelombang C — tokoh pendukung
 image ibu_jamu = "images/characters/pendukung/ibu_jamu.png"
