@@ -207,31 +207,6 @@ style input:
 screen choice(items):
     style_prefix "choice"
 
-    ## Meter risiko untuk pilihan "Tetap ... (Risiko terlihat: N%)" di Menguping & Jarah Gerbong
-    ## (aset kit minigame, fungsi di src/images/minigame_ui.rpy)
-    $ _risiko = mg_risiko(items)
-    if _risiko is not None:
-        $ _gerbong = renpy.showing("bg dalam_gerbong")
-        frame:
-            style "mg_panel"
-            xalign 0.5
-            ypos 120
-            hbox:
-                spacing 30
-                if _gerbong:
-                    hbox:
-                        yalign 0.5
-                        spacing 4
-                        for _i in range(5):
-                            add ("gerbong_dijarah" if _i < gw_day_loot else ("gerbong_terbuka" if _i == gw_day_loot else "gerbong_terkunci")) zoom 0.7
-                else:
-                    add "ikon_telinga" yalign 0.5
-                vbox:
-                    yalign 0.5
-                    spacing 6
-                    text ("PENYERGAPAN  ·  JARAH GERBONG" if _gerbong else "TELIK SANDI  ·  MENGUPING") style "mg_label"
-                    add mg_meter_risiko(_risiko)
-
     vbox:
         for i in items:
             textbutton i.caption action i.action
