@@ -1366,7 +1366,8 @@ label evacuation_route:
     if _b3_a1_oleng == 0:
         $ a1_hasil = "sempurna"
         $ ikatan_keluarga += 1
-        $ renpy.notify("Ikatan Keluarga++ (Beban dan Keseimbangan sempurna)")
+        $ kewaspadaan += 10
+        $ renpy.notify("Ikatan Keluarga++ & Kewaspadaan+ (Beban dan Keseimbangan sempurna)")
         paman "(Sekilas menoleh) Punggungmu lumayan juga, No."
     elif _b3_a1_oleng <= 2:
         $ a1_hasil = "cukup"
@@ -1388,7 +1389,8 @@ label evacuation_route:
     if _a2_score >= 70:
         $ a2_hasil = "tenang"
         $ ikatan_keluarga += 1
-        $ renpy.notify("Ikatan Keluarga++ (Adik tetap tenang)")
+        $ kewaspadaan += 10
+        $ renpy.notify("Ikatan Keluarga++ & Kewaspadaan+ (Adik tetap tenang)")
     elif _a2_score >= 40:
         $ a2_hasil = "cukup"
         $ ikatan_keluarga += 0.5
@@ -1518,7 +1520,8 @@ label with_laskar:
 
     if b1_penjaga_ditemukan:
         $ semangat_juang += 0.5
-        $ renpy.notify("Semangat Juang+ (Penjaga stasiun diselamatkan)")
+        $ kewaspadaan += 10
+        $ renpy.notify("Semangat Juang+ & Kewaspadaan+ (Penjaga stasiun diselamatkan)")
 
     if not _b3_b1_karcis_read:
         "Sumarno menyusuri ruangan gelap itu dengan hati-hati. Di meja loket masih tergeletak karcis-karcis yang belum terpakai. Ia terdiam sebentar, teringat gerbong batubara yang ia susun bersama Adik."
@@ -1532,7 +1535,8 @@ label with_laskar:
 
     if b2_hasil == "sempurna":
         $ semangat_juang += 1
-        $ renpy.notify("Semangat Juang++ (Jejak Bensin sempurna)")
+        $ kewaspadaan += 10
+        $ renpy.notify("Semangat Juang++ & Kewaspadaan+ (Jejak Bensin sempurna)")
         pasukan_laskar "(Berbisik) Rapi sekali, No. Seperti sudah biasa."
         sumarno "(Batin) Biasa? Ini kali pertama."
         scene bg stasiun_tiket_api with dissolve

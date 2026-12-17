@@ -11,8 +11,12 @@ default ts_logistics_done = False
 default ts_day_intel = 0
 default ts_got_gang_intel = False
 default ts_infiltration_failed = False
+default ts_risk = 10
 
 init python:
+    def menguping_risk(base_risk, warnings):
+        """Reduce Menguping risk by 20 percentage points when Antar Logistik had 0 warnings (min 5%)."""
+        return max(5, base_risk - (20 if warnings == 0 else 0))
     try:
         import pygame_sdl2 as _pg
     except ImportError:
@@ -289,6 +293,8 @@ label telik_sandi_hari_1:
             $ intel += 1
             $ renpy.notify("Intel++ (Logistik berhasil terkirim)")
             if ts_warnings == 0:
+                $ kewaspadaan += 10
+                $ renpy.notify("Kewaspadaan++ (Antar Logistik tanpa peringatan)")
                 pak_tahu "Tidak ketahuan sekali pun? Lama-lama kamu pantas dijuluki Si Kabut."
         else:
             $ ts_warnings += 1
@@ -330,11 +336,12 @@ label telik_sandi_hari_1:
     $ ts_day_intel += 1
     $ renpy.notify("Intel++: Pergantian jaga pasar tepat tengah malam")
 
-    # Menu 1 (risiko 15%)
-    show screen menguping_hud(ts_day_intel, 15)
+    # Menu 1 (base 10%)
+    $ ts_risk = menguping_risk(10, ts_warnings)
+    show screen menguping_hud(ts_day_intel, ts_risk)
     menu:
-        "Tetap, dengarkan lagi (Risiko terlihat: 15%%)":
-            if renpy.random.randint(1, 100) <= 15:
+        "Tetap, dengarkan lagi (Risiko terlihat: [ts_risk]%%)":
+            if renpy.random.randint(1, 100) <= ts_risk:
                 jump telik_sandi_h1_ketahuan
         "Mundur pelan-pelan":
             jump telik_sandi_h1_mundur
@@ -347,11 +354,12 @@ label telik_sandi_hari_1:
     $ ts_got_gang_intel = True
     $ renpy.notify("Intel++: Gang belakang pasar tidak diawasi")
 
-    # Menu 2 (risiko 40%)
-    show screen menguping_hud(ts_day_intel, 40)
+    # Menu 2 (base 20%)
+    $ ts_risk = menguping_risk(20, ts_warnings)
+    show screen menguping_hud(ts_day_intel, ts_risk)
     menu:
-        "Tetap, dengarkan lagi (Risiko terlihat: 40%%)":
-            if renpy.random.randint(1, 100) <= 40:
+        "Tetap, dengarkan lagi (Risiko terlihat: [ts_risk]%%)":
+            if renpy.random.randint(1, 100) <= ts_risk:
                 jump telik_sandi_h1_ketahuan
         "Mundur pelan-pelan":
             jump telik_sandi_h1_mundur
@@ -363,11 +371,12 @@ label telik_sandi_hari_1:
     $ ts_day_intel += 1
     $ renpy.notify("Intel++: Konvoi logistik lusa, jalan lingkar timur sebelum subuh")
 
-    # Menu 3 (risiko 65%)
-    show screen menguping_hud(ts_day_intel, 65)
+    # Menu 3 (base 35%)
+    $ ts_risk = menguping_risk(35, ts_warnings)
+    show screen menguping_hud(ts_day_intel, ts_risk)
     menu:
-        "Tetap, dengarkan lagi (Risiko terlihat: 65%%)":
-            if renpy.random.randint(1, 100) <= 65:
+        "Tetap, dengarkan lagi (Risiko terlihat: [ts_risk]%%)":
+            if renpy.random.randint(1, 100) <= ts_risk:
                 jump telik_sandi_h1_ketahuan
         "Mundur pelan-pelan":
             jump telik_sandi_h1_mundur
@@ -379,11 +388,12 @@ label telik_sandi_hari_1:
     $ ts_day_intel += 1
     $ renpy.notify("Intel++: Penggeledahan kelurahan timur besok pagi")
 
-    # Menu 4 (risiko 90%)
-    show screen menguping_hud(ts_day_intel, 90)
+    # Menu 4 (base 50%)
+    $ ts_risk = menguping_risk(50, ts_warnings)
+    show screen menguping_hud(ts_day_intel, ts_risk)
     menu:
-        "Tetap, dengarkan lagi (Risiko terlihat: 90%%)":
-            if renpy.random.randint(1, 100) <= 90:
+        "Tetap, dengarkan lagi (Risiko terlihat: [ts_risk]%%)":
+            if renpy.random.randint(1, 100) <= ts_risk:
                 jump telik_sandi_h1_ketahuan
         "Mundur pelan-pelan":
             jump telik_sandi_h1_mundur
@@ -425,12 +435,12 @@ label telik_sandi_h1_mundur:
         $ babak2_add_intel("Konvoi logistik lusa, jalan lingkar timur sebelum subuh")
     if ts_day_intel >= 4:
         $ babak2_add_intel("Penggeledahan kelurahan timur besok pagi")
-    if ts_day_intel >= 5:
-        $ babak2_add_intel("Daftar buruan sipil Republik, termasuk Pak Guru")
         $ babak2_add_keong("telik_sandi", 1)
         show prop keong2 zorder 10 at prop_kecil with dissolve
         "Di tepi parit saat merayap keluar, jemari Sumarno menyentuh sebuah cangkang keong utuh. Ia menyelipkannya ke saku dada."
         hide prop with dissolve
+    if ts_day_intel >= 5:
+        $ babak2_add_intel("Daftar buruan sipil Republik, termasuk Pak Guru")
     sumarno "(Batin) Cukup. Pulang membawa sedikit lebih baik daripada tidak pulang."
     "Ia merayap mundur lewat sela keranjang sampai bayangan Belanda lenyap di balik kabut."
     jump telik_sandi_h1_laporan
@@ -514,6 +524,8 @@ label telik_sandi_hari_2:
             $ intel += 1
             $ renpy.notify("Intel++ (Logistik berhasil terkirim)")
             if ts_warnings == 0:
+                $ kewaspadaan += 10
+                $ renpy.notify("Kewaspadaan++ (Antar Logistik tanpa peringatan)")
                 laskar_terluka "Tak sekali pun senter itu mengenaimu? Setelah lukaku sembuh, ajari aku caranya."
         else:
             $ ts_warnings += 1
@@ -548,11 +560,12 @@ label telik_sandi_hari_2:
     $ ts_day_intel += 1
     $ renpy.notify("Intel++: Satu-satunya kabel telepon militer lewat tiang jalan lingkar")
 
-    # Menu 1 (risiko 15%)
-    show screen menguping_hud(ts_day_intel, 15)
+    # Menu 1 (base 10%)
+    $ ts_risk = menguping_risk(10, ts_warnings)
+    show screen menguping_hud(ts_day_intel, ts_risk)
     menu:
-        "Tetap, dengarkan lagi (Risiko terlihat: 15%%)":
-            if renpy.random.randint(1, 100) <= 15:
+        "Tetap, dengarkan lagi (Risiko terlihat: [ts_risk]%%)":
+            if renpy.random.randint(1, 100) <= ts_risk:
                 jump telik_sandi_h2_ketahuan
         "Mundur pelan-pelan":
             jump telik_sandi_h2_mundur
@@ -565,11 +578,12 @@ label telik_sandi_hari_2:
     $ ts_day_intel += 1
     $ renpy.notify("Intel++: Lewat tengah malam hanya satu operator berjaga")
 
-    # Menu 2 (risiko 40%)
-    show screen menguping_hud(ts_day_intel, 40)
+    # Menu 2 (base 20%)
+    $ ts_risk = menguping_risk(20, ts_warnings)
+    show screen menguping_hud(ts_day_intel, ts_risk)
     menu:
-        "Tetap, dengarkan lagi (Risiko terlihat: 40%%)":
-            if renpy.random.randint(1, 100) <= 40:
+        "Tetap, dengarkan lagi (Risiko terlihat: [ts_risk]%%)":
+            if renpy.random.randint(1, 100) <= ts_risk:
                 jump telik_sandi_h2_ketahuan
         "Mundur pelan-pelan":
             jump telik_sandi_h2_mundur
@@ -580,11 +594,12 @@ label telik_sandi_hari_2:
     $ ts_day_intel += 1
     $ renpy.notify("Intel++: Laporan radio harian pukul 02.00")
 
-    # Menu 3 (risiko 65%)
-    show screen menguping_hud(ts_day_intel, 65)
+    # Menu 3 (base 35%)
+    $ ts_risk = menguping_risk(35, ts_warnings)
+    show screen menguping_hud(ts_day_intel, ts_risk)
     menu:
-        "Tetap, dengarkan lagi (Risiko terlihat: 65%%)":
-            if renpy.random.randint(1, 100) <= 65:
+        "Tetap, dengarkan lagi (Risiko terlihat: [ts_risk]%%)":
+            if renpy.random.randint(1, 100) <= ts_risk:
                 jump telik_sandi_h2_ketahuan
         "Mundur pelan-pelan":
             jump telik_sandi_h2_mundur
@@ -597,11 +612,12 @@ label telik_sandi_hari_2:
     $ ts_day_intel += 1
     $ renpy.notify("Intel++: Meriam akan dipindah dekat alun-alun")
 
-    # Menu 4 (risiko 90%)
-    show screen menguping_hud(ts_day_intel, 90)
+    # Menu 4 (base 50%)
+    $ ts_risk = menguping_risk(50, ts_warnings)
+    show screen menguping_hud(ts_day_intel, ts_risk)
     menu:
-        "Tetap, dengarkan lagi (Risiko terlihat: 90%%)":
-            if renpy.random.randint(1, 100) <= 90:
+        "Tetap, dengarkan lagi (Risiko terlihat: [ts_risk]%%)":
+            if renpy.random.randint(1, 100) <= ts_risk:
                 jump telik_sandi_h2_ketahuan
         "Mundur pelan-pelan":
             jump telik_sandi_h2_mundur
@@ -637,13 +653,13 @@ label telik_sandi_h2_mundur:
         $ babak2_add_intel("Laporan radio harian pukul 02.00")
     if ts_day_intel >= 4:
         $ babak2_add_intel("Meriam akan dipindah dekat alun-alun")
-    if ts_day_intel >= 5:
-        $ telik_sandi_got_artileri_intel = True
-        $ babak2_add_intel("Tembakan artileri ke lereng selatan setiap fajar pukul 05.00")
         $ babak2_add_keong("telik_sandi", 1)
         show prop keong3 zorder 10 at prop_kecil with dissolve
         "Di tanah lembap dekat kolong teras, sebuah cangkang keong mengintip di antara lumut. Sumarno memungutnya cepat."
         hide prop with dissolve
+    if ts_day_intel >= 5:
+        $ telik_sandi_got_artileri_intel = True
+        $ babak2_add_intel("Tembakan artileri ke lereng selatan setiap fajar pukul 05.00")
     "Sumarno merayap mundur perlahan di sela tiang, tanpa membuat sehelai debu pun jatuh. Di atas, percakapan terus berlanjut tanpa tahu telinga mereka pernah dicuri."
     jump telik_sandi_h2_laporan
 
@@ -732,6 +748,8 @@ label telik_sandi_hari_3:
             $ intel += 1
             $ renpy.notify("Intel++ (Logistik berhasil terkirim)")
             if ts_warnings == 0:
+                $ kewaspadaan += 10
+                $ renpy.notify("Kewaspadaan++ (Antar Logistik tanpa peringatan)")
                 prajurit_tni "Willem terkenal tak bisa dikelabui. Kamu lewat tepat di bawah hidungnya?"
         else:
             $ ts_warnings += 1
@@ -769,11 +787,12 @@ label telik_sandi_hari_3:
     $ ts_day_intel += 1
     $ renpy.notify("Intel++: Belanda mencurigai ada jaringan di dalam kota")
 
-    # Menu 1 (risiko 15%)
-    show screen menguping_hud(ts_day_intel, 15)
+    # Menu 1 (base 10%)
+    $ ts_risk = menguping_risk(10, ts_warnings)
+    show screen menguping_hud(ts_day_intel, ts_risk)
     menu:
-        "Tetap, dengarkan lagi (Risiko terlihat: 15%%)":
-            if renpy.random.randint(1, 100) <= 15:
+        "Tetap, dengarkan lagi (Risiko terlihat: [ts_risk]%%)":
+            if renpy.random.randint(1, 100) <= ts_risk:
                 jump telik_sandi_h3_ketahuan
         "Mundur pelan-pelan":
             jump telik_sandi_h3_mundur
@@ -784,11 +803,12 @@ label telik_sandi_hari_3:
     $ ts_day_intel += 1
     $ renpy.notify("Intel++: Pemeriksaan ketat di jalan raya mulai besok")
 
-    # Menu 2 (risiko 40%)
-    show screen menguping_hud(ts_day_intel, 40)
+    # Menu 2 (base 20%)
+    $ ts_risk = menguping_risk(20, ts_warnings)
+    show screen menguping_hud(ts_day_intel, ts_risk)
     menu:
-        "Tetap, dengarkan lagi (Risiko terlihat: 40%%)":
-            if renpy.random.randint(1, 100) <= 40:
+        "Tetap, dengarkan lagi (Risiko terlihat: [ts_risk]%%)":
+            if renpy.random.randint(1, 100) <= ts_risk:
                 jump telik_sandi_h3_ketahuan
         "Mundur pelan-pelan":
             jump telik_sandi_h3_mundur
@@ -799,11 +819,12 @@ label telik_sandi_hari_3:
     $ ts_day_intel += 1
     $ renpy.notify("Intel++: Urutan sasaran artileri, dimulai dari Baseh")
 
-    # Menu 3 (risiko 65%)
-    show screen menguping_hud(ts_day_intel, 65)
+    # Menu 3 (base 35%)
+    $ ts_risk = menguping_risk(35, ts_warnings)
+    show screen menguping_hud(ts_day_intel, ts_risk)
     menu:
-        "Tetap, dengarkan lagi (Risiko terlihat: 65%%)":
-            if renpy.random.randint(1, 100) <= 65:
+        "Tetap, dengarkan lagi (Risiko terlihat: [ts_risk]%%)":
+            if renpy.random.randint(1, 100) <= ts_risk:
                 jump telik_sandi_h3_ketahuan
         "Mundur pelan-pelan":
             jump telik_sandi_h3_mundur
@@ -815,11 +836,12 @@ label telik_sandi_hari_3:
     $ ts_day_intel += 1
     $ renpy.notify("Intel++: Gudang amunisi dua puluh lima ton di belakang gedung")
 
-    # Menu 4 (risiko 90%)
-    show screen menguping_hud(ts_day_intel, 90)
+    # Menu 4 (base 50%)
+    $ ts_risk = menguping_risk(50, ts_warnings)
+    show screen menguping_hud(ts_day_intel, ts_risk)
     menu:
-        "Tetap, dengarkan lagi (Risiko terlihat: 90%%)":
-            if renpy.random.randint(1, 100) <= 90:
+        "Tetap, dengarkan lagi (Risiko terlihat: [ts_risk]%%)":
+            if renpy.random.randint(1, 100) <= ts_risk:
                 jump telik_sandi_h3_ketahuan
         "Mundur pelan-pelan":
             jump telik_sandi_h3_mundur
@@ -857,12 +879,12 @@ label telik_sandi_h3_mundur:
         $ babak2_add_intel("Urutan sasaran artileri, dimulai dari Baseh")
     if ts_day_intel >= 4:
         $ babak2_add_intel("Gudang amunisi dua puluh lima ton di belakang gedung")
-    if ts_day_intel >= 5:
-        $ babak2_add_intel("Ibu Jamu sedang diawasi Belanda")
         $ babak2_add_keong("telik_sandi", 1)
         show prop keong3 zorder 10 at prop_kecil with dissolve
         "Di dasar tangga belakang yang lembap, Sumarno melihat sebuah cangkang keong terselip di dekat saluran air dan membawanya pulang."
         hide prop with dissolve
+    if ts_day_intel >= 5:
+        $ babak2_add_intel("Ibu Jamu sedang diawasi Belanda")
     "Sumarno mundur selangkah demi selangkah, mengikuti bayangan reruntuhan sampai tangga belakang menelannya. Di lantai dua, Mayer masih menunduk di atas peta, tidak pernah tahu betapa dekat telinga musuh dari napasnya."
     jump telik_sandi_h3_laporan
 

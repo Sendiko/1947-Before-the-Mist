@@ -15,8 +15,9 @@ default gw_risk = 15
 
 init python:
     def jarah_risk(base_risk, silenced_count):
-        """Reduce base risk by 5 percentage points per guard silenced by Sumarno (min 5%)."""
-        return max(5, base_risk - silenced_count * 5)
+        """Reduce base risk by 5% per guard silenced and 15% if Sergap Penjaga had 0 warnings (min 5%)."""
+        clean_bonus = 15 if gw_warnings == 0 else 0
+        return max(5, base_risk - silenced_count * 5 - clean_bonus)
 
     class SergapPenjagaState:
         """Minimal state machine for the Sergap Penjaga timing + struggle minigame."""
@@ -417,8 +418,8 @@ label penyergapan_hari_1:
     $ gw_day_loot += 1
     $ renpy.notify("Rampasan++: Ransum biskuit")
 
-    # Menu 1 (base 15%)
-    $ gw_risk = jarah_risk(15, gw_silenced)
+    # Menu 1 (base 10%)
+    $ gw_risk = jarah_risk(10, gw_silenced)
     show screen jarah_gerbong_hud(gw_day_loot, gw_risk, _gw_h1_items)
     menu:
         "Tetap, jarah gerbong berikutnya (Risiko terlihat: [gw_risk]%%)":
@@ -433,8 +434,8 @@ label penyergapan_hari_1:
     $ gw_day_loot += 1
     $ renpy.notify("Rampasan++: Kaleng susu dan sarden")
 
-    # Menu 2 (base 40%)
-    $ gw_risk = jarah_risk(40, gw_silenced)
+    # Menu 2 (base 20%)
+    $ gw_risk = jarah_risk(20, gw_silenced)
     show screen jarah_gerbong_hud(gw_day_loot, gw_risk, _gw_h1_items)
     menu:
         "Tetap, jarah gerbong berikutnya (Risiko terlihat: [gw_risk]%%)":
@@ -448,8 +449,8 @@ label penyergapan_hari_1:
     $ gw_day_loot += 1
     $ renpy.notify("Rampasan++: Selimut wol")
 
-    # Menu 3 (base 65%)
-    $ gw_risk = jarah_risk(65, gw_silenced)
+    # Menu 3 (base 35%)
+    $ gw_risk = jarah_risk(35, gw_silenced)
     show screen jarah_gerbong_hud(gw_day_loot, gw_risk, _gw_h1_items)
     menu:
         "Tetap, jarah gerbong berikutnya (Risiko terlihat: [gw_risk]%%)":
@@ -464,8 +465,8 @@ label penyergapan_hari_1:
     $ gw_day_loot += 1
     $ renpy.notify("Rampasan++: Garam dan gula")
 
-    # Menu 4 (base 90%)
-    $ gw_risk = jarah_risk(90, gw_silenced)
+    # Menu 4 (base 50%)
+    $ gw_risk = jarah_risk(50, gw_silenced)
     show screen jarah_gerbong_hud(gw_day_loot, gw_risk, _gw_h1_items)
     menu:
         "Tetap, jarah gerbong berikutnya (Risiko terlihat: [gw_risk]%%)":
@@ -505,12 +506,12 @@ label penyergapan_h1_mundur:
         $ babak2_add_loot("selimut")
     if gw_day_loot >= 4:
         $ babak2_add_loot("garam")
-    if gw_day_loot >= 5:
-        $ babak2_add_loot("senjata")
         $ babak2_add_keong("penyergapan", 1)
         show prop keong4 zorder 10 at prop_kecil with dissolve
         "Di sela bantalan rel dekat gerbong terakhir, sebuah cangkang keong berkilau tipis oleh embun. Sumarno menyimpannya untuk Adik."
         hide prop with dissolve
+    if gw_day_loot >= 5:
+        $ babak2_add_loot("senjata")
     sumarno netral "(Batin) Cukup. Yang sudah di tangan lebih baik daripada yang masih di gerbong."
     "Ia melompat turun dan memberi isyarat. Keduanya memanggul hasil rampasan dan menghilang bersama kabut sebelum truk pengangkut tiba."
     jump penyergapan_h1_laporan
@@ -641,8 +642,8 @@ label penyergapan_hari_2:
     $ gw_day_loot += 1
     $ renpy.notify("Rampasan++: Beras dan garam")
 
-    # Menu 1 (base 15%)
-    $ gw_risk = jarah_risk(15, gw_silenced)
+    # Menu 1 (base 10%)
+    $ gw_risk = jarah_risk(10, gw_silenced)
     show screen jarah_gerbong_hud(gw_day_loot, gw_risk, _gw_h2_items)
     menu:
         "Tetap, jarah gerbong berikutnya (Risiko terlihat: [gw_risk]%%)":
@@ -657,8 +658,8 @@ label penyergapan_hari_2:
     $ gw_day_loot += 1
     $ renpy.notify("Rampasan++: Obat dan perban")
 
-    # Menu 2 (base 40%)
-    $ gw_risk = jarah_risk(40, gw_silenced)
+    # Menu 2 (base 20%)
+    $ gw_risk = jarah_risk(20, gw_silenced)
     show screen jarah_gerbong_hud(gw_day_loot, gw_risk, _gw_h2_items)
     menu:
         "Tetap, jarah gerbong berikutnya (Risiko terlihat: [gw_risk]%%)":
@@ -673,8 +674,8 @@ label penyergapan_hari_2:
     $ gw_day_loot += 1
     $ renpy.notify("Rampasan++: Kabel telepon dan peralatan sambung")
 
-    # Menu 3 (base 65%)
-    $ gw_risk = jarah_risk(65, gw_silenced)
+    # Menu 3 (base 35%)
+    $ gw_risk = jarah_risk(35, gw_silenced)
     show screen jarah_gerbong_hud(gw_day_loot, gw_risk, _gw_h2_items)
     menu:
         "Tetap, jarah gerbong berikutnya (Risiko terlihat: [gw_risk]%%)":
@@ -688,8 +689,8 @@ label penyergapan_hari_2:
     $ gw_day_loot += 1
     $ renpy.notify("Rampasan++: Peluru karabin")
 
-    # Menu 4 (base 90%)
-    $ gw_risk = jarah_risk(90, gw_silenced)
+    # Menu 4 (base 50%)
+    $ gw_risk = jarah_risk(50, gw_silenced)
     show screen jarah_gerbong_hud(gw_day_loot, gw_risk, _gw_h2_items)
     menu:
         "Tetap, jarah gerbong berikutnya (Risiko terlihat: [gw_risk]%%)":
@@ -727,12 +728,12 @@ label penyergapan_h2_mundur:
         $ babak2_add_loot("kabel")
     if gw_day_loot >= 4:
         $ babak2_add_loot("peluru")
-    if gw_day_loot >= 5:
-        $ babak2_add_loot("senapan")
         $ babak2_add_keong("penyergapan", 1)
         show prop keong5 zorder 10 at prop_kecil with dissolve
         "Di bawah rel gerbong kelima, sebuah cangkang keong bergulir mengenai sepatu Sumarno. Ia memungutnya sebelum mundur."
         hide prop with dissolve
+    if gw_day_loot >= 5:
+        $ babak2_add_loot("senapan")
     "Sumarno melompat turun dengan hati-hati. Pasukan Laskar memanggul hasil jarahan, dan mereka berdua menghilang di antara rel sebelum senter berikutnya datang."
     jump penyergapan_h2_laporan
 
@@ -866,8 +867,8 @@ label penyergapan_hari_3:
     $ gw_day_loot += 1
     $ renpy.notify("Rampasan++: Minyak tanah")
 
-    # Menu 1 (base 15%)
-    $ gw_risk = jarah_risk(15, gw_silenced)
+    # Menu 1 (base 10%)
+    $ gw_risk = jarah_risk(10, gw_silenced)
     show screen jarah_gerbong_hud(gw_day_loot, gw_risk, _gw_h3_items)
     menu:
         "Tetap, jarah gerbong berikutnya (Risiko terlihat: [gw_risk]%%)":
@@ -881,8 +882,8 @@ label penyergapan_hari_3:
     $ gw_day_loot += 1
     $ renpy.notify("Rampasan++: Jaket dan sepatu")
 
-    # Menu 2 (base 40%)
-    $ gw_risk = jarah_risk(40, gw_silenced)
+    # Menu 2 (base 20%)
+    $ gw_risk = jarah_risk(20, gw_silenced)
     show screen jarah_gerbong_hud(gw_day_loot, gw_risk, _gw_h3_items)
     menu:
         "Tetap, jarah gerbong berikutnya (Risiko terlihat: [gw_risk]%%)":
@@ -897,8 +898,8 @@ label penyergapan_hari_3:
     $ gw_day_loot += 1
     $ renpy.notify("Rampasan++: Peluru")
 
-    # Menu 3 (base 65%)
-    $ gw_risk = jarah_risk(65, gw_silenced)
+    # Menu 3 (base 35%)
+    $ gw_risk = jarah_risk(35, gw_silenced)
     show screen jarah_gerbong_hud(gw_day_loot, gw_risk, _gw_h3_items)
     menu:
         "Tetap, jarah gerbong berikutnya (Risiko terlihat: [gw_risk]%%)":
@@ -913,8 +914,8 @@ label penyergapan_hari_3:
     $ gw_day_loot += 1
     $ renpy.notify("Rampasan++: Dinamit")
 
-    # Menu 4 (base 90%)
-    $ gw_risk = jarah_risk(90, gw_silenced)
+    # Menu 4 (base 50%)
+    $ gw_risk = jarah_risk(50, gw_silenced)
     show screen jarah_gerbong_hud(gw_day_loot, gw_risk, _gw_h3_items)
     menu:
         "Tetap, jarah gerbong berikutnya (Risiko terlihat: [gw_risk]%%)":
@@ -954,12 +955,12 @@ label penyergapan_h3_mundur:
         $ babak2_add_loot("peluru")
     if gw_day_loot >= 4:
         $ babak2_add_loot("dinamit")
-    if gw_day_loot >= 5:
-        $ babak2_add_loot("dokumen")
         $ babak2_add_keong("penyergapan", 1)
         show prop keong5 zorder 10 at prop_kecil with dissolve
         "Di dekat pintu belakang depo, sebuah cangkang keong terselip di tepi parit hujan. Sumarno menyimpannya ke dalam saku."
         hide prop with dissolve
+    if gw_day_loot >= 5:
+        $ babak2_add_loot("dokumen")
     "Sumarno mundur selangkah demi selangkah, mengikuti bayangan tiang. Prajurit TNI dan Pasukan Laskar menunggunya di pintu belakang, memanggul hasil jarahan yang sudah mereka kumpulkan."
     jump penyergapan_h3_laporan
 

@@ -18,9 +18,9 @@ default bab7_mayer_pos_hint = False
 init python:
     def bab7_compute_stats():
         """Compute normalized 0..100 stats (semangat_juang, ikatan_keluarga, kewaspadaan)."""
-        sj = min(100, semangat_juang * 25 + rampasan * 5)
-        ik = min(100, ikatan_keluarga * 30 + babak2_total_keong() * 8)
-        kw = min(100, kewaspadaan + intel * 8)
+        sj = min(100, int(round(semangat_juang * 15 + rampasan * 5)))
+        ik = min(100, int(round(ikatan_keluarga * 18 + babak2_total_keong() * 7)))
+        kw = min(100, int(round(kewaspadaan + intel * 8)))
         return sj, ik, kw
 
     def bab7_most_activity(c_ts, c_gw, c_lk, sj, ik, kw):
