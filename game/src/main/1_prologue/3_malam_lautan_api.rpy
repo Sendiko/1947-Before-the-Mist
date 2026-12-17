@@ -29,11 +29,11 @@ init python:
         "a1_seg_duration": 18.0,
         "a1_safe_min": 0.30,
         "a1_safe_max": 0.70,
-        "a1_oleng_grace": 0.60,
+        "a1_oleng_grace": 0.75,
         "a1_player_force": 0.62,
-        "a1_drift_speeds": {1: 0.22, 2: 0.30, 3: 0.38},
-        "a1_drift_intervals": {1: (2.2, 3.6), 2: (1.6, 2.8), 3: (1.1, 2.0)},
-        "a1_help_drift_mult": 1.25,
+        "a1_drift_speeds": {1: 0.14, 2: 0.19, 3: 0.24},
+        "a1_drift_intervals": {1: (2.2, 3.6), 2: (1.6, 2.8), 3: (1.2, 2.2)},
+        "a1_help_drift_mult": 1.15,
 
         # A2: Alihkan Perhatian
         "a2_duration": 40.0,
@@ -649,7 +649,7 @@ screen bab3_a1_keseimbangan(state):
                 yalign 0.5
                 text "BEBAN DAN KESEIMBANGAN — Segmen [state.segment] / 3" size 26 bold True color "#f0e6d6"
                 if state.helped:
-                    text "Memapah warga — langkah lebih berat (+25% goyangan)" size 18 color "#a9bccb"
+                    text "Memapah warga — langkah lebih berat (+15% goyangan)" size 18 color "#a9bccb"
                 else:
                     text "Jaga keseimbangan pikulan di jalan menanjak" size 18 color "#bfb5a6"
 
@@ -1306,7 +1306,7 @@ label evacuation_route:
             "Di tepi jalan setapak, seorang nenek terduduk lemah di atas batu."
             nenek "Nak... kakiku tidak kuat lagi."
             menu:
-                "Bantu memapah Nenek (letakkan 1 buntelan, drift +25%%)":
+                "Bantu memapah Nenek (letakkan 1 buntelan, drift +15%%)":
                     $ _b3_a1_helped_seg = True
                     $ warga_dibantu += 1
                     if bekal_terbawa > 0:
@@ -1322,7 +1322,7 @@ label evacuation_route:
             "Di tanjakan berbatu, seorang ibu muda berhenti sambil menggendong bayinya."
             ibu_muda "Nak, bisa bantu kami sampai posko? Bayiku demam."
             menu:
-                "Bantu memapah Ibu Muda (letakkan 1 buntelan, drift +25%%)":
+                "Bantu memapah Ibu Muda (letakkan 1 buntelan, drift +15%%)":
                     $ _b3_a1_helped_seg = True
                     $ warga_dibantu += 1
                     if bekal_terbawa > 0:
@@ -1351,13 +1351,16 @@ label evacuation_route:
                 elif _b3_a1_oleng == 2:
                     paman "(Menoleh) Dua kali, No. Kalau buntelan itu jatuh, ibumu yang kehilangan selimut."
                     $ renpy.notify("Peringatan 2/2 — Satu oleng lagi berarti satu buntelan jatuh.")
-                elif _b3_a1_oleng == 3:
+                else:
                     if bekal_terbawa > 0:
                         $ bekal_terbawa -= 1
-                    "Salah satu buntelan terlepas dari bahu dan menggelinding ke lereng gelap."
-                    adik "Kak, bungkusnya lari!"
-                    sumarno "(Batin) Maaf, Bu..."
-                    ibu "Sudah, No. Biarkan. Yang penting kamu masih di sini."
+                        "Salah satu buntelan terlepas dari bahu dan menggelinding ke lereng gelap."
+                        adik "Kak, bungkusnya lari!"
+                        sumarno "(Batin) Maaf, Bu..."
+                        ibu "Sudah, No. Biarkan. Yang penting kamu masih di sini."
+                    else:
+                        "Sumarno kembali oleng di tanjakan, namun ia masih sempat menahan langkahnya sebelum jatuh."
+                        paman "Sudah, teruskan saja langkahmu, No!"
                     $ _a1_seg_done = True
 
         $ _b3_a1_seg += 1
