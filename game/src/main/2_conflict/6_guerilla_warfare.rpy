@@ -265,47 +265,8 @@ screen sergap_penjaga_minigame(state):
 
 
 screen jarah_gerbong_hud(loot_count, risk_pct, day_items):
-    zorder 12
-    $ _risk_bucket = 15 if risk_pct <= 25 else (40 if risk_pct <= 50 else (65 if risk_pct <= 75 else 90))
-    $ _meter_img = "images/minigame/meter_risiko_{}.png".format(_risk_bucket)
-
-    frame:
-        xalign 0.5
-        ypos 20
-        padding (24, 14)
-        background "#161412dd"
-
-        vbox:
-            spacing 10
-            xalign 0.5
-
-            hbox:
-                xalign 0.5
-                spacing 14
-                for idx in range(5):
-                    $ _item_key = day_items[idx]
-                    vbox:
-                        spacing 2
-                        xalign 0.5
-                        fixed:
-                            xsize 116
-                            ysize 72
-                            if idx < loot_count:
-                                add "images/minigame/gerbong_dijarah.png" zoom 0.62 align (0.5, 0.5)
-                                add "images/minigame/loot_{}.png".format(_item_key) zoom 0.44 align (0.5, 0.45)
-                            elif idx == loot_count:
-                                add "images/minigame/gerbong_terbuka.png" zoom 0.62 align (0.5, 0.5) at mg_kedip
-                            else:
-                                add "images/minigame/gerbong_terkunci.png" zoom 0.62 align (0.5, 0.5)
-                        text "Gerbong [idx + 1]" xalign 0.5 size 14 color ("#a9bf8e" if idx < loot_count else ("#e9c27a" if idx == loot_count else "#8f857a"))
-
-            hbox:
-                xalign 0.5
-                spacing 16
-                yalign 0.5
-                text "JARAH GERBONG: [loot_count] / 5" size 19 bold True color "#ede6d6" yalign 0.5
-                add _meter_img zoom 0.78 yalign 0.5
-                text "Risiko: [risk_pct]%" size 19 bold True color ("#a9bf8e" if risk_pct <= 20 else ("#e2b04f" if risk_pct <= 50 else "#e0563c")) yalign 0.5
+    # Visual HUD is rendered by screen choice(items) in screens.rpy (mg_panel).
+    null
 
 
 # ==============================================================================

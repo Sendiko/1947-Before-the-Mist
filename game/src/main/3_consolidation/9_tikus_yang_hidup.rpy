@@ -47,7 +47,7 @@ screen interogasi_choice_screen(prompt_text, kw, ik):
             spacing 14
             text prompt_text xalign 0.5 size 21 color "#f0e6d2"
 
-            textbutton ("A. Menyesatkan" + ("" if kw >= 50 else " [Terkunci: butuh Kewaspadaan >= 50]")):
+            textbutton ("A. Menyesatkan" + ("" if kw >= 50 else " [[Terkunci: butuh Kewaspadaan >= 50]")):
                 xfill True
                 padding (20, 12)
                 background ("#2b3d2e" if kw >= 50 else "#242321")
@@ -66,7 +66,7 @@ screen interogasi_choice_screen(prompt_text, kw, ik):
                 text_color "#ffffff"
                 action Return("Bertahan")
 
-            textbutton ("C. Mengingat keluarga" + ("" if ik >= 50 else " [Terkunci: butuh Ikatan Keluarga >= 50]")):
+            textbutton ("C. Mengingat keluarga" + ("" if ik >= 50 else " [[Terkunci: butuh Ikatan Keluarga >= 50]")):
                 xfill True
                 padding (20, 12)
                 background ("#263442" if ik >= 50 else "#242321")

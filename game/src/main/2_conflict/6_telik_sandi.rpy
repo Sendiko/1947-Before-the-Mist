@@ -207,29 +207,8 @@ screen antar_logistik_minigame(state):
 
 
 screen menguping_hud(intel_count, risk_pct):
-    zorder 12
-    $ _risk_bucket = 15 if risk_pct <= 25 else (40 if risk_pct <= 50 else (65 if risk_pct <= 75 else 90))
-    $ _meter_img = "images/minigame/meter_risiko_{}.png".format(_risk_bucket)
-
-    frame:
-        xalign 0.5
-        ypos 28
-        padding (24, 14)
-        background "#161412dd"
-
-        hbox:
-            spacing 18
-            yalign 0.5
-            add "images/minigame/ikon_telinga.png" zoom 0.68 yalign 0.5
-            vbox:
-                spacing 4
-                yalign 0.5
-                text "MENGUPING  ·  Intel Terkumpul: [intel_count] / 5" size 20 bold True color "#ede6d6"
-                hbox:
-                    spacing 12
-                    yalign 0.5
-                    add _meter_img zoom 0.85 yalign 0.5
-                    text "Risiko: [risk_pct]%" size 20 bold True color ("#a9bf8e" if risk_pct <= 20 else ("#e2b04f" if risk_pct <= 50 else "#e0563c")) yalign 0.5
+    # Visual HUD is rendered by screen choice(items) in screens.rpy (mg_panel).
+    null
 
 
 # ==============================================================================

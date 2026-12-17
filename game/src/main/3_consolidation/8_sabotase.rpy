@@ -199,7 +199,7 @@ init python:
             else:
                 st["msg"] = "Peleset! Peringatan {}/2. Coba titik {} lagi!".format(st["warnings"], st["point"])
 
-    # --- State Minigame Kabur (Grid 4x4) ---
+    # --- State Minigame Kabur (Grid 4x4, gaya Hujan Meriam) ---
     def bab8_new_kabur_state(blue_count, salvos_total, red_min, red_max, base_timer=3.0):
         import random
         cells = list(range(16))
@@ -218,7 +218,9 @@ init python:
             "hits": 0,
             "timer": max(1.5, float(base_timer)),
             "base_timer": max(1.5, float(base_timer)),
-            "msg": "Klik unit biru lalu klik petak aman sebelum salvo jatuh!",
+            "explosion_timer": 0.0,
+            "exploded_cells": set(),
+            "msg": "Klik unit untuk memilih, lalu klik petak aman untuk memindahkan.",
             "done": False,
             "success": False,
         }
@@ -227,7 +229,10 @@ init python:
         if st["done"]:
             return
         if idx in st["blues"]:
-            st["selected_blue"] = idx
+            if st["selected_blue"] == idx:
+                st["selected_blue"] = None
+            else:
+                st["selected_blue"] = idx
         elif st["selected_blue"] is not None:
             src = st["selected_blue"]
             st["blues"].remove(src)
@@ -238,6 +243,8 @@ init python:
         import random
         if st["done"]:
             return
+        st["exploded_cells"] = set(st["reds"])
+        st["explosion_timer"] = 0.35
         overlap = len(st["blues"] & st["reds"])
         if overlap > 0:
             st["hits"] += 1
@@ -261,10 +268,12 @@ init python:
         k = random.randint(st["red_min"], st["red_max"])
         st["reds"] = set(random.sample(range(16), min(k, 16)))
 
-    def bab8_kabur_tick(st):
+    def bab8_kabur_tick(st, dt=0.05):
         if st["done"]:
             return
-        st["timer"] -= 0.25
+        if st["explosion_timer"] > 0.0:
+            st["explosion_timer"] = max(0.0, st["explosion_timer"] - dt)
+        st["timer"] -= dt
         if st["timer"] <= 0.0:
             bab8_kabur_next_salvo(st)
 
@@ -347,50 +356,85 @@ screen bab8_merayap_screen(title, st):
     frame:
         xalign 0.5
         yalign 0.5
-        xsize 860
-        padding (36, 28)
-        background "#151412ee"
+        xsize 940
+        padding (40, 28)
+
         vbox:
             spacing 16
-            text title xalign 0.5 size 26 bold True color "#f0e6d2"
+            xfill True
+
+            text title xalign 0.5 size 30 bold True
+
             hbox:
                 xalign 0.5
-                spacing 40
-                text "Kemajuan: [st['step']] / [st['steps_needed']]" size 20 color "#a8e6a3"
-                text "Peringatan: [st['warnings']] / 2" size 20 color "#e8988a"
+                spacing 28
 
-            bar value st["step"] range st["steps_needed"] xfill True ysize 22
-
-            frame:
-                xalign 0.5
-                xsize 680
-                padding (20, 16)
-                background ("#5c1f1f" if st["guard_looking"] else ("#5c4a1f" if (st["guard_soon"] and st["show_warning_icon"]) else "#1f3a24"))
                 if st["guard_looking"]:
-                    text "PENJAGA MENOLEH! JANGAN BERGERAK!" xalign 0.5 size 22 bold True color "#ffd6d6"
+                    add "images/minigame/penjaga_melihat.png" yalign 0.5
+                    vbox:
+                        yalign 0.5
+                        spacing 6
+                        text "PENJAGA MENOLEH!" size 28 bold True color "#e0563c"
+                        text "DIAM! Jangan bergerak!" size 20 color "#eaa08e"
                 elif st["guard_soon"] and st["show_warning_icon"]:
-                    text "HATI-HATI: Penjaga hendak menoleh..." xalign 0.5 size 22 bold True color "#ffe8a3"
+                    add "images/minigame/penjaga_menoleh.png" yalign 0.5
+                    vbox:
+                        yalign 0.5
+                        spacing 6
+                        text "PENJAGA MULAI MENOLEH!" size 26 bold True color "#e2b04f"
+                        text "Tahan langkah sekarang!" size 20 color "#f0d391"
                 else:
-                    text "AMAN — Penjaga membelakangi jalur." xalign 0.5 size 22 bold True color "#d6ffd6"
+                    add "images/minigame/penjaga_membelakangi.png" yalign 0.5
+                    vbox:
+                        yalign 0.5
+                        spacing 6
+                        text "PENJAGA MEMBELAKANGI" size 26 bold True color "#a9bf8e"
+                        text "Tekan SPASI untuk merayap maju" size 20 color "#c6d4b0"
 
-            text st["msg"] xalign 0.5 size 18 color "#d9d0c2"
+            # Jalur langkah dengan pip titik
+            fixed:
+                xsize 860
+                ysize 54
+                xalign 0.5
+                add "images/minigame/jalur_dasar.png" align (0.5, 0.5)
+                hbox:
+                    xalign 0.5
+                    yalign 0.5
+                    spacing 42
+                    for i in range(st["steps_needed"]):
+                        fixed:
+                            xsize 40
+                            ysize 40
+                            xalign 0.5
+                            if i < st["step"]:
+                                add "images/minigame/pip_terisi.png" align (0.5, 0.5)
+                            elif i == st["step"]:
+                                add "images/minigame/pip_sekarang.png" align (0.5, 0.5)
+                            else:
+                                add "images/minigame/pip_kosong.png" align (0.5, 0.5)
+
+            bar value st["step"] range st["steps_needed"] xfill True ysize 16
+
+            hbox:
+                xfill True
+                text "Titik: [st['step']] / [st['steps_needed']]" yalign 0.5 size 22
+                hbox:
+                    xalign 1.0
+                    spacing 10
+                    $ _warn_img = "images/minigame/peringatan_{}.png".format(min(2, st["warnings"]))
+                    add _warn_img yalign 0.5
+                    text "Peringatan: [st['warnings']] / 2" yalign 0.5 size 22
 
             hbox:
                 xalign 0.5
-                spacing 24
-                textbutton "Merayap Maju [SPASI]":
+                spacing 18
+                textbutton "Merayap Maju [[SPASI]":
                     padding (28, 12)
-                    background "#2e4b32"
-                    hover_background "#3e6643"
                     text_size 20
-                    text_color "#ffffff"
                     action Function(bab8_merayap_step, st)
                 textbutton "Tunggu":
                     padding (28, 12)
-                    background "#34322e"
-                    hover_background "#4a4741"
                     text_size 20
-                    text_color "#ffffff"
                     action NullAction()
 
 
@@ -407,33 +451,59 @@ screen bab8_pasang_screen(title, st):
     frame:
         xalign 0.5
         yalign 0.5
-        xsize 860
-        padding (36, 28)
-        background "#151412ee"
+        xsize 940
+        padding (40, 28)
+
         vbox:
             spacing 16
-            text title xalign 0.5 size 26 bold True color "#f0e6d2"
+            xfill True
+
+            text title xalign 0.5 size 30 bold True
+
+            hbox:
+                xfill True
+                text "Titik Peledak: [min(st['point'], st['points_needed'])] / [st['points_needed']]" yalign 0.5 size 22 color "#f0d391"
+                hbox:
+                    xalign 1.0
+                    spacing 10
+                    $ _warn_img = "images/minigame/peringatan_{}.png".format(min(2, st["warnings"]))
+                    add _warn_img yalign 0.5
+                    text "Peringatan: [st['warnings']] / 2" yalign 0.5 size 22
+
+            $ _ring_color = "hijau" if 8.0 <= st["progress"] <= 32.0 else ("kuning" if 32.0 < st["progress"] <= 65.0 else "merah")
+            $ _ring_img = "images/minigame/cincin_{}.png".format(_ring_color)
+
             hbox:
                 xalign 0.5
-                spacing 40
-                text "Titik Peledak: [min(st['point'], st['points_needed'])] / [st['points_needed']]" size 20 color "#f5d78e"
-                text "Peringatan: [st['warnings']] / 2" size 20 color "#e8988a"
+                spacing 28
 
-            $ _zone_label = "HIJAU (TEPAT!)" if 8.0 <= st["progress"] <= 32.0 else ("KUNING (Berisik)" if 32.0 < st["progress"] <= 65.0 else "MERAH (Bahaya)")
-            $ _zone_color = "#7ce87c" if 8.0 <= st["progress"] <= 32.0 else ("#f5d78e" if 32.0 < st["progress"] <= 65.0 else "#e87c7c")
-            text "Zona Cincin Saat Ini: [_zone_label]" xalign 0.5 size 22 bold True color _zone_color
+                fixed:
+                    xsize 180
+                    ysize 180
+                    yalign 0.5
+                    add _ring_img:
+                        align (0.5, 0.5)
+                        zoom (0.35 + 0.55 * max(0.0, min(1.0, st["progress"] / 100.0)))
 
-            bar value int(st["progress"]) range 100 xfill True ysize 26
+                vbox:
+                    yalign 0.5
+                    spacing 10
+                    if _ring_color == "merah":
+                        text "CINCIN MERAH" size 26 bold True color "#e0563c"
+                        text "Terlalu dini! Tunggu..." size 20 color "#eaa08e"
+                    elif _ring_color == "kuning":
+                        text "CINCIN KUNING" size 26 bold True color "#e2b04f"
+                        text "Bisa dipasang (agak berisik)" size 20 color "#f0d391"
+                    else:
+                        text "CINCIN HIJAU" size 26 bold True color "#a9bf8e"
+                        text "TEPAT! Tekan SPASI sekarang!" size 20 color "#c6d4b0"
 
-            text st["msg"] xalign 0.5 size 18 color "#d9d0c2"
+            text st["msg"] xalign 0.5 size 18 color "#bdb3a6"
 
-            textbutton "Pasang Peledak [SPASI]":
+            textbutton "Pasang Peledak [[SPASI]":
                 xalign 0.5
                 padding (32, 14)
-                background "#5c4a1f"
-                hover_background "#7a622a"
                 text_size 21
-                text_color "#ffffff"
                 action Function(bab8_pasang_trigger, st)
 
 
@@ -441,53 +511,105 @@ screen bab8_kabur_screen(title, st):
     modal True
     zorder 30
     if not st["done"]:
-        timer 0.25 repeat True action Function(bab8_kabur_tick, st)
+        timer 0.05 repeat True action Function(bab8_kabur_tick, st, 0.05)
     else:
         timer 0.8 action Return(st)
 
     frame:
         xalign 0.5
         yalign 0.5
-        xsize 780
+        xsize 860
         padding (32, 24)
-        background "#151412ee"
+
         vbox:
             spacing 14
-            text title xalign 0.5 size 26 bold True color "#f0e6d2"
+            xfill True
+
             hbox:
                 xalign 0.5
-                spacing 32
-                text "Salvo: [st['salvo']] / [st['salvos_total']]" size 20 color "#f5d78e"
-                text "Terkena: [st['hits']] / 2" size 20 color "#e8988a"
-                text ("Waktu: %.1f dtk" % st["timer"]) size 20 color "#a9bccb"
+                spacing 12
+                add "images/minigame/ikon_salvo.png" zoom 0.55 yalign 0.5
+                text "[title] — Salvo [st['salvo']] / [st['salvos_total']]":
+                    yalign 0.5
+                    size 28
+                    bold True
+
+            hbox:
+                xfill True
+                text "Pindahkan unit IMAM dari petak bahaya!" yalign 0.5 size 21 color "#e0563c"
+                hbox:
+                    xalign 1.0
+                    spacing 8
+                    add "images/minigame/ikon_terkena.png" zoom 0.50 yalign 0.5
+                    text "Terkena: [st['hits']] / 2" yalign 0.5 size 22
+
+            bar:
+                value max(0.0, st["timer"])
+                range st["base_timer"]
+                xfill True
+                ysize 18
 
             grid 4 4:
                 xalign 0.5
-                spacing 8
-                for _idx in range(16):
-                    $ _is_blue = _idx in st["blues"]
-                    $ _is_red = _idx in st["reds"]
-                    $ _is_sel = (st["selected_blue"] == _idx)
-                    $ _bg = "#3b6ea5" if _is_sel else ("#29507a" if _is_blue else ("#7a2929" if _is_red else "#2a2825"))
-                    $ _lbl = "UNIT" if _is_blue else ("BAHAYA" if _is_red else "Aman")
-                    button:
-                        xsize 120
-                        ysize 72
-                        background _bg
-                        hover_background "#4d4944"
-                        action Function(bab8_kabur_click_cell, st, _idx)
-                        text _lbl xalign 0.5 yalign 0.5 size 16 color "#ffffff"
+                spacing 10
 
-            text st["msg"] xalign 0.5 size 18 color "#d9d0c2"
+                for idx in range(16):
+                    $ _has_unit = idx in st["blues"]
+                    $ _is_red = idx in st["reds"]
+                    $ _is_sel = (st["selected_blue"] == idx)
+                    $ _is_boom = (st["explosion_timer"] > 0.0 and idx in st["exploded_cells"])
 
-            textbutton "Berpencar Sekarang (Lewati Salvo Ini)":
-                xalign 0.5
-                padding (24, 10)
-                background "#3c5a3e"
-                hover_background "#4f7552"
-                text_size 18
-                text_color "#ffffff"
-                action Function(bab8_kabur_next_salvo, st)
+                    if _is_boom:
+                        fixed:
+                            xsize 175
+                            ysize 88
+                            add "images/minigame/ledakan_petak.png" align (0.5, 0.5)
+                    elif _has_unit:
+                        $ _cell_bg = "images/minigame/petak_terpilih.png" if _is_sel else ("images/minigame/petak_bahaya.png" if _is_red else "images/minigame/petak_aman.png")
+                        $ _cell_hover = "images/minigame/petak_terpilih.png" if _is_sel else ("images/minigame/petak_bahaya.png" if _is_red else "images/minigame/petak_aman_hover.png")
+                        button:
+                            xsize 175
+                            ysize 88
+                            padding (0, 0)
+                            background _cell_bg
+                            hover_background _cell_hover
+                            action Function(bab8_kabur_click_cell, st, idx)
+                            hbox:
+                                align (0.5, 0.5)
+                                spacing 6
+                                add "images/minigame/token_warga.png" zoom 0.78 yalign 0.5
+                                vbox:
+                                    yalign 0.5
+                                    text "IMAM" size 17 bold True color "#ede6d6"
+                                    if _is_red:
+                                        text "BAHAYA!" size 14 bold True color "#ffb4a2"
+                    elif _is_red:
+                        button:
+                            xsize 175
+                            ysize 88
+                            padding (0, 0)
+                            background "images/minigame/petak_target.png"
+                            hover_background "images/minigame/petak_bahaya.png"
+                            action Function(bab8_kabur_click_cell, st, idx)
+                            text "SASARAN" align (0.5, 0.5) size 17 bold True color "#eaa08e"
+                    else:
+                        button:
+                            xsize 175
+                            ysize 88
+                            padding (0, 0)
+                            background "images/minigame/petak_aman.png"
+                            hover_background "images/minigame/petak_aman_hover.png"
+                            action Function(bab8_kabur_click_cell, st, idx)
+                            text "Aman" align (0.5, 0.5) size 17 color "#a39a8d"
+
+            hbox:
+                xfill True
+                text "Klik unit untuk memilih, lalu klik petak aman untuk memindahkan." yalign 0.5 size 18 color "#bdb3a6"
+                textbutton "Lanjut Salvo":
+                    xalign 1.0
+                    padding (18, 8)
+                    text_size 18
+                    action Function(bab8_kabur_next_salvo, st)
 
 
 # ==============================================================================
