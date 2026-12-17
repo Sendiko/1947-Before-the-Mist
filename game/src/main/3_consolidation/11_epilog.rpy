@@ -11,8 +11,7 @@ label epilog:
     $ set_sumarno_kostum("dasar")
     $ _sprites_suppressed = False
 
-    scene black with fade
-    centered "{size=42}{b}BAB 11 — EPILOG{/b}{/size}\n{size=24}Akhir Desember 1949{/size}"
+    scene kartu bab11 with fade
     pause 1.8
 
     # --- Scene 11.1 EXT. Jalan Raya Menuju Purwokerto - Pagi ---

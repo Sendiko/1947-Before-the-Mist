@@ -30,6 +30,10 @@ CHAPTERS = [
     (5, "Tiba di Kota untuk Bertarung", "BABAK DUA — KONFLIK"),
     (6, "Mata, Taring, Rumah", "BABAK DUA — KONFLIK"),
     (7, "Kabut Menipis", "BABAK DUA — KONFLIK"),
+    (8, "Sabotase", "BABAK TIGA — KONSOLIDASI", "DESEMBER 1948 – JANUARI 1949"),
+    (9, "Tikus yang Hidup", "BABAK TIGA — KONSOLIDASI", "JANUARI 1949"),
+    (10, "Kabut Terangkat", "BABAK TIGA — KONSOLIDASI", "JANUARI – DESEMBER 1949"),
+    (11, "Epilog", "BABAK TIGA — KONSOLIDASI", "AKHIR DESEMBER 1949"),
 ]
 ACTS = [(1, "SATU", "Prolog"), (2, "DUA", "Konflik"), (3, "TIGA", "Kabut Menipis")]
 MISSIONS = [
@@ -38,6 +42,12 @@ MISSIONS = [
     ("lindungi_keluarga", "LINDUNGI KELUARGA · RUMAH", "rumah", ["Petak Kebun", "Siulan di Atas Kabut", "Salvo Penutup"]),
 ]
 LEVEL = ["MUDAH", "SEDANG", "SULIT"]
+# Bab 8: tiga target sabotase berurutan (label, judul, kotak kesulitan terisi, teks kesulitan)
+SABOTASE = [
+    ("TARGET 1", "Kabel Jalan Lingkar", 2, "SEDANG"),
+    ("TARGET 2", "Percabangan Rel", 3, "SULIT"),
+    ("TARGET 3", "Gudang Amunisi", 3, "SANGAT SULIT"),
+]
 DATES = [
     ("purwokerto_1947", "Purwokerto, 1947", "KARESIDENAN BANYUMAS"),
     ("januari_1948", "Januari 1948", "PERJANJIAN RENVILLE DITANDATANGANI"),
@@ -94,7 +104,7 @@ def base_charcoal():
     return _BASE["c"].copy()
 
 
-def chapter_card(n, title, act):
+def chapter_card(n, title, act, when=None):
     img = base_paper()
     d = ImageDraw.Draw(img)
     # huge faint numeral
@@ -108,7 +118,7 @@ def chapter_card(n, title, act):
     mono = R.font("IBMPlexMono-Regular.ttf", 22)
     x = 220
     R.tracked(d, (x, 400), f"BAB {n}", mono, VERM[:3] + (255,), 8)
-    R.tracked(d, (x + 150, 400), act, mono, INK + (170,), 6)
+    R.tracked(d, (x + (170 if n >= 10 else 150), 400), act, mono, INK + (170,), 6)
     f = fit(d, title, "Gloock-Regular.ttf", 132, 1250)
     lines = wrap(d, title, f, 1250)
     y = 450
@@ -117,7 +127,8 @@ def chapter_card(n, title, act):
         y += int(f.size * 1.08)
     d.line([(x, y + 34), (x + 90, y + 34)], fill=VERM, width=4)
     d.line([(x + 100, y + 34), (x + 560, y + 34)], fill=INK + (90,), width=1)
-    R.tracked(d, (x, y + 60), "1947  ·  BEFORE THE MIST", R.font("IBMPlexMono-Regular.ttf", 16), INK + (140,), 5)
+    foot = f"{when}  ·  BEFORE THE MIST" if when else "1947  ·  BEFORE THE MIST"
+    R.tracked(d, (x, y + 60), foot, R.font("IBMPlexMono-Regular.ttf", 16), INK + (140,), 5)
     return img.convert("RGB")
 
 
@@ -140,7 +151,10 @@ def act_card(n, word, title):
     return img.convert("RGB")
 
 
-def mission_card(kind, icon, day, title):
+def mission_card(kind, icon, day, title, step=None, filled=None, level=None):
+    step = step or f"HARI {day}"
+    filled = day if filled is None else filled
+    level = level or LEVEL[day - 1]
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     sw, sh = 1180, 300
     x0, y0 = (W - sw) // 2, (H - sh) // 2 - 40
@@ -154,23 +168,24 @@ def mission_card(kind, icon, day, title):
     ds.rectangle([12, 12, sw - 13, sh - 13], outline=INK + (50,), width=1)
     ds.line([(12, 12), (72, 12)], fill=VERM, width=3)
     img.alpha_composite(slip, (x0, y0))
-    mk = Image.open(os.path.join(R.OUT, DIR, "hub", f"{icon}_idle.png")).convert("RGBA").resize((170, 170), Image.LANCZOS)
+    hub_png = os.path.join(R.OUT, DIR, "hub", f"{icon}_idle.png")
+    mk = (Image.open(hub_png) if os.path.exists(hub_png) else M.marker(icon, "idle")).convert("RGBA").resize((170, 170), Image.LANCZOS)
     img.alpha_composite(mk, (x0 + 60, y0 + (sh - 170) // 2))
     d = ImageDraw.Draw(img)
     tx = x0 + 280
     mono = R.font("IBMPlexMono-Regular.ttf", 20)
-    R.tracked(d, (tx, y0 + 52), f"{kind}  —  HARI {day}", mono, VERM[:3] + (255,), 5)
+    R.tracked(d, (tx, y0 + 52), f"{kind}  —  {step}", mono, VERM[:3] + (255,), 5)
     f = fit(d, title, "Gloock-Regular.ttf", 84, sw - 330)
     d.text((tx - 3, y0 + 92), title, font=f, fill=INK + (255,))
     R.tracked(d, (tx, y0 + 222), "KESULITAN", R.font("IBMPlexMono-Regular.ttf", 16), INK + (150,), 4)
     for k in range(3):
         cx = tx + 160 + k * 26
         box = [cx - 8, y0 + 224, cx + 8, y0 + 240]
-        if k < day:
+        if k < filled:
             d.rectangle(box, fill=VERM)
         else:
             d.rectangle(box, outline=INK + (140,), width=2)
-    R.tracked(d, (tx + 250, y0 + 222), LEVEL[day - 1], R.font("IBMPlexMono-Regular.ttf", 16), INK + (200,), 4)
+    R.tracked(d, (tx + 250, y0 + 222), level, R.font("IBMPlexMono-Regular.ttf", 16), INK + (200,), 4)
     return img
 
 
@@ -224,13 +239,15 @@ def badge(word, col, struck):
 
 def main():
     out = {}
-    for n, title, act in CHAPTERS:
-        out[f"bab{n}.png"] = chapter_card(n, title, act)
+    for n, title, act, *when in CHAPTERS:
+        out[f"bab{n}.png"] = chapter_card(n, title, act, *when)
     for n, word, title in ACTS:
         out[f"babak{n}.png"] = act_card(n, word, title)
     for key, kind, icon, titles in MISSIONS:
         for day, t in enumerate(titles, 1):
             out[f"misi_{key}_hari{day}.png"] = mission_card(kind, icon, day, t)
+    for i, (step, t, filled, level) in enumerate(SABOTASE, 1):
+        out[f"misi_sabotase_target{i}.png"] = mission_card("SABOTASE · LEDAK", "ledak", i, t, step, filled, level)
     for key, t, sub in DATES:
         out[f"tanggal_{key}.png"] = date_card(t, sub)
     for key, word, col, struck in BADGES:

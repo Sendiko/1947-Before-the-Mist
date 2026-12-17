@@ -88,8 +88,7 @@ label tikus_yang_hidup:
     $ set_sumarno_kostum("dasar")
     $ _sprites_suppressed = False
 
-    scene black with fade
-    centered "{size=42}{b}BAB 9 — TIKUS YANG HIDUP{/b}{/size}\n{size=24}Januari 1949{/size}"
+    scene kartu bab9 with fade
     pause 1.8
 
     # --- Scene 9.1 INT. Kantor Kolonel Mayer, Gedung Pemerintahan - Pagi ---

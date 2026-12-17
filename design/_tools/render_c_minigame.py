@@ -154,7 +154,25 @@ def icon_house(d, cx, cy, r, col, w):
     d.rectangle([cx - r * .13, cy + r * .25, cx + r * .13, cy + r * .6], outline=col, width=w)
 
 
-ICONS = {"mata": icon_eye, "taring": icon_blade, "rumah": icon_house}
+def icon_dynamite(d, cx, cy, r, col, w):
+    # tiga batang dinamit diikat, sumbu melengkung dengan percik api
+    r = r * 1.4
+    cy = cy + r * .08
+    bw, bh = r * .30, r * 1.05
+    for k in (-1, 0, 1):
+        x = cx + k * bw * 1.02
+        d.rounded_rectangle([x - bw / 2, cy - bh * .35, x + bw / 2, cy + bh * .65], radius=int(bw * .35), outline=col, width=w)
+    d.line([(cx - bw * 1.6, cy + bh * .12), (cx + bw * 1.6, cy + bh * .12)], fill=col, width=w)
+    d.line([(cx - bw * 1.6, cy + bh * .30), (cx + bw * 1.6, cy + bh * .30)], fill=col, width=w)
+    fuse = [(cx + r * (.02 + .5 * t), cy - bh * .35 - r * (.42 * math.sin(math.pi * t * .9))) for t in [i / 20 for i in range(21)]]
+    d.line(fuse, fill=col, width=w)
+    sx, sy = fuse[-1]
+    for a in range(0, 360, 45):
+        rr = r * (.2 if a % 90 == 0 else .12)
+        d.line([(sx, sy), (sx + rr * math.cos(math.radians(a)), sy + rr * math.sin(math.radians(a)))], fill=col, width=max(1, w - 1))
+
+
+ICONS = {"mata": icon_eye, "taring": icon_blade, "rumah": icon_house, "ledak": icon_dynamite}
 
 
 def marker(kind, state):
