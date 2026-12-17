@@ -55,6 +55,14 @@ image bg markas_imam = "images/backgrounds/bab4_7/b7_markas_imam.png"           
 image bg kantor_mayer = "images/backgrounds/bab4_7/b7_kantor_mayer.png"          # Bab 7: 19 Desember 1948, subuh
 # Versi siluet lama tetap ada sebagai `bg tebing_senja_siluet` / `bg tebing_subuh_siluet` (props.rpy).
 
+# --- Bab 8: Sabotase -------------------------------------------------------------------
+image bg jalan_lingkar = "images/backgrounds/bab8/b8_jalan_lingkar.png"            # 8.1A-B: tiang kabel & pos jaga jalan lingkar timur, malam
+image bg tanggul_rel = "images/backgrounds/bab8/b8_tanggul_rel.png"                # 8.2C: tanggul rel & sawah gelap, menara pantau
+image bg kebun_pisang = "images/backgrounds/bab8/b8_kebun_pisang.png"              # 8.2.9: kebun pisang pinggir kota, dini hari
+image bg belakang_gudang = "images/backgrounds/bab8/b8_belakang_gudang.png"        # 8.3A-B: gudang amunisi di belakang Gedung Pemerintahan
+image bg lorong_reruntuhan = "images/backgrounds/bab8/b8_lorong_reruntuhan.png"    # 8.3C: lorong reruntuhan, gudang meledak di kejauhan
+image bg jalur_tikus = "images/backgrounds/bab8/b8_jalur_tikus.png"                # 8.3.9: jalur tikus menjelang subuh
+
 # --- Lokasi misi Babak 2 ---------------------------------------------------------------
 # Telik Sandi
 image bg gang_pasar = "images/backgrounds/misi_babak2/ts_gang_pasar.png"                 # H1 antar logistik (Soldat Hendrik)
