@@ -63,6 +63,10 @@ image bg belakang_gudang = "images/backgrounds/bab8/b8_belakang_gudang.png"     
 image bg lorong_reruntuhan = "images/backgrounds/bab8/b8_lorong_reruntuhan.png"    # 8.3C: lorong reruntuhan, gudang meledak di kejauhan
 image bg jalur_tikus = "images/backgrounds/bab8/b8_jalur_tikus.png"                # 8.3.9: jalur tikus menjelang subuh
 
+# --- Bab 9: Tikus yang Hidup --------------------------------------------------------
+image bg ruang_interogasi = "images/backgrounds/bab9/b9_ruang_interogasi.png"      # 9.5: ruang interogasi lantai bawah, satu bola lampu
+image bg lorong_belakang = "images/backgrounds/bab9/b9_lorong_belakang.png"        # 9.6: lorong servis & tangga belakang, menjelang subuh
+
 # --- Lokasi misi Babak 2 ---------------------------------------------------------------
 # Telik Sandi
 image bg gang_pasar = "images/backgrounds/misi_babak2/ts_gang_pasar.png"                 # H1 antar logistik (Soldat Hendrik)

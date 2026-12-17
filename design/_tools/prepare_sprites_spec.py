@@ -18,6 +18,9 @@ SPEC = {
     "nenek": (250, 1130),
     "ibu_muda": (175, 1330),
     "penjaga_stasiun": (110, 1400),
+    # Bab 9
+    "tarjo": (110, 1560),
+    "pak_guru": (125, 1500),
     # Gelombang D — tentara Belanda
     "sersan_willem": (95, 1190),
     "kopral_pieter": (105, 1150),
@@ -28,7 +31,7 @@ SPEC = {
     "soldat": (95, 1300),
 }
 
-FOLDER = {'sumarno': 'keluarga', 'ibu': 'keluarga', 'adik': 'keluarga', 'paman': 'keluarga', 'komandan': 'laskar', 'laskar': 'laskar', 'mayer': 'belanda', 'sersan_willem': 'belanda', 'kopral_pieter': 'belanda', 'soldat_hendrik': 'belanda', 'kopral_gerrit': 'belanda', 'letnan_de_vries': 'belanda', 'soldat_jan': 'belanda', 'soldat': 'belanda', 'ibu_jamu': 'pendukung', 'pak_tahu': 'pendukung', 'mantri_karto': 'pendukung', 'pak_lurah': 'pendukung', 'prajurit_tni': 'pendukung', 'tukang_becak': 'pendukung', 'soeprapto': 'pendukung', 'nenek': 'pendukung', 'ibu_muda': 'pendukung', 'penjaga_stasiun': 'pendukung'}
+FOLDER = {'sumarno': 'keluarga', 'ibu': 'keluarga', 'adik': 'keluarga', 'paman': 'keluarga', 'komandan': 'laskar', 'laskar': 'laskar', 'mayer': 'belanda', 'sersan_willem': 'belanda', 'kopral_pieter': 'belanda', 'soldat_hendrik': 'belanda', 'kopral_gerrit': 'belanda', 'letnan_de_vries': 'belanda', 'soldat_jan': 'belanda', 'soldat': 'belanda', 'ibu_jamu': 'pendukung', 'pak_tahu': 'pendukung', 'mantri_karto': 'pendukung', 'pak_lurah': 'pendukung', 'prajurit_tni': 'pendukung', 'tukang_becak': 'pendukung', 'soeprapto': 'pendukung', 'nenek': 'pendukung', 'ibu_muda': 'pendukung', 'penjaga_stasiun': 'pendukung', 'tarjo': 'pendukung', 'pak_guru': 'pendukung'}
 
 # Varian kostum Sumarno (dibuat dengan prepare_sumarno_varian.py, bukan prepare_sprites.py)
 SPEC.update({"sumarno_jelaga": (110, None), "sumarno_penyusup": (150, None), "sumarno_memikul": (110, None)})

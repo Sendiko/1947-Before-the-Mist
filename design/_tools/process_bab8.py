@@ -1,6 +1,8 @@
-"""Finish Bab 8 (Sabotase) backgrounds: six AI-painted night/pre-dawn locations.
+"""Finish Bab 8 (Sabotase) and Bab 9 (Tikus yang Hidup) backgrounds: AI-painted night/pre-dawn locations.
 
 Usage: python process_bab8.py <raw_dir> <out_dir> <efek_dir>
+  Bab 8: raw design/backgrounds/bab8/raw -> design/backgrounds/bab8
+  Bab 9: raw design/backgrounds/bab9/raw -> design/backgrounds/bab9
 Reuses helpers from process_baseh.py (same folder).
 Night scenes get a cool grade and a soft vignette; the misty ones get a light fog overlay
 so they match the earlier Bab 5-7 backgrounds.
@@ -26,6 +28,8 @@ LOOK = {
     "b8_belakang_gudang": (.40, "kabut_2.png", .40),
     "b8_lorong_reruntuhan": (.35, None, 0),
     "b8_jalur_tikus": (.25, "kabut_1.png", .30),
+    "b9_ruang_interogasi": (.50, None, 0),
+    "b9_lorong_belakang": (.40, "kabut_1.png", .30),
 }
 
 
@@ -37,7 +41,7 @@ def grade(img, k):
 
 
 outs = []
-for i, f in enumerate(sorted(glob.glob(os.path.join(RAW, "b8_*_raw.png")))):
+for i, f in enumerate(sorted(glob.glob(os.path.join(RAW, "b[89]_*_raw.png")))):
     name = os.path.basename(f).replace("_raw.png", "")
     k, fog, alpha = LOOK[name]
     img = grade(PB.finish(Image.open(f), 80 + i), k)
@@ -48,5 +52,5 @@ for i, f in enumerate(sorted(glob.glob(os.path.join(RAW, "b8_*_raw.png")))):
 sheet = Image.new("RGB", (1920, 720))
 for i, n in enumerate(outs):
     sheet.paste(Image.open(os.path.join(OUT, n)).resize((640, 360)), ((i % 3) * 640, (i // 3) * 360))
-sheet.save(os.path.join(OUT, "_preview_bab8.png"))
+sheet.save(os.path.join(OUT, "_preview_" + os.path.basename(os.path.normpath(OUT)) + ".png"))
 print("ok", outs)

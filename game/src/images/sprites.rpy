@@ -35,6 +35,8 @@ image soeprapto = "images/characters/pendukung/soeprapto.png"            # Bab 7
 image nenek = "images/characters/pendukung/nenek.png"                    # Bab 3 (jalan setapak)
 image ibu_muda = "images/characters/pendukung/ibu_muda.png"              # Bab 3, menggendong bayi
 image penjaga_stasiun = "images/characters/pendukung/penjaga_stasiun.png"  # Bab 3, Stasiun Barat
+image tarjo = "images/characters/pendukung/tarjo.png"                    # Bab 9 & 11, anggota IMAM (lengan diperban)
+image pak_guru = "images/characters/pendukung/pak_guru.png"              # Bab 9 & 11, guru sekolah rakyat (sandera varian B)
 
 ## Gelombang D — tentara Belanda
 image sersan_willem = "images/characters/belanda/sersan_willem.png"      # pos pasar, jalan raya (stealth H3)

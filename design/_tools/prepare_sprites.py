@@ -33,6 +33,9 @@ SPEC = {
     "nenek": (250, 1130),
     "ibu_muda": (175, 1330),
     "penjaga_stasiun": (110, 1400),
+    # Bab 9
+    "tarjo": (110, 1560),
+    "pak_guru": (125, 1500),
     # Gelombang D — tentara Belanda
     "sersan_willem": (95, 1190),
     "kopral_pieter": (105, 1150),

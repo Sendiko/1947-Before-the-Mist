@@ -7,8 +7,8 @@ default interrogation_main = "Bertahan"
 
 # Speaker tambahan untuk Bab 9 & 11
 define kontak_sandera = Character("Kontak Sandera", color="#f0d9b5", callback=_dim_all_sprites_callback)
-define pak_guru = Character("Pak Guru", color="#f0d9b5", callback=_dim_all_sprites_callback)
-define tarjo = Character("Tarjo", color="#b8e6ff", callback=_dim_all_sprites_callback)
+define pak_guru = Character("Pak Guru", color="#f0d9b5", image="pak_guru", callback=_make_sprite_callback("pak_guru"))
+define tarjo = Character("Tarjo", color="#b8e6ff", image="tarjo", callback=_make_sprite_callback("tarjo"))
 
 init python:
     def bab9_determine_hostage():
@@ -217,7 +217,7 @@ label tikus_yang_hidup:
     kolonel_mayer "Akhirnya. Tikus yang hidup. Bawa dia ke bawah."
 
     # --- Scene 9.5 INT. Gedung Pemerintahan, Ruang Interogasi - Dini Hari ---
-    scene bg kantor_mayer with fade
+    scene bg ruang_interogasi with fade
     show efek_vignette zorder 5
     "Sebuah ruangan pengap di lantai bawah yang hanya diterangi satu bola lampu gantung redup. Sumarno duduk di kursi kayu dengan kedua tangan terikat di belakang sandaran."
     kolonel_mayer "Akhirnya aku melihat wajahmu. Bukan komandan tua dari gunung, bukan prajurit terlatih—hanya anak sekolah yang hafal jalan tikus."
@@ -312,7 +312,7 @@ label tikus_yang_hidup:
     "Dua prajurit menyeret Sumarno keluar dari ruang interogasi menuju sayap belakang gedung yang gelap, mengunci pintu terali besi di ujung lorong sempit."
 
     # --- Scene 9.6 INT./EXT. Lorong dan Tangga Belakang - Menjelang Subuh ---
-    scene bg gedung_lantai2 with dissolve
+    scene bg lorong_belakang with dissolve
     show efek_kabut2 zorder 5 at kabut_geser(70.0)
     "Tiba-tiba terdengar bunyi gemerisik pelan dari balik pintu tangga belakang, diikuti suara engsel yang ditarik hati-hati."
 
