@@ -36,7 +36,7 @@ label kabut_terangkat:
     sumarno "Sudah lebih dari satu setengah tahun kami menunggu di lereng ini. Tapi untuk pertama kalinya sejak api malam itu padam, kabut di lembah terasa mulai bergerak."
 
     # --- Slide 10.2: Agresi Militer II (Kabut: Tebal) ---
-    scene bg kantor_mayer with dissolve
+    scene bg slide_radio_agresi with dissolve
     show efek_kabut2 zorder 6 at kabut_geser(60.0)
     show efek_kabut1 zorder 7 at kabut_geser(40.0)
     show screen bab10_caption("Slide 10.2 — Agresi Militer II", "19 Desember 1948 — Belanda melancarkan Agresi Militer II, melanggar Perjanjian Renville, dan mengepung Yogyakarta.")
@@ -44,7 +44,7 @@ label kabut_terangkat:
     "Mereka mengira dengan menahan para pemimpin negara, perlawanan di daerah akan ikut mati. Yang terjadi justru sebaliknya."
 
     # --- Slide 10.3: Pasukan IMAM (Kabut: Tebal) ---
-    scene cg imam with dissolve
+    scene bg slide_imam_hutan with dissolve
     show efek_kabut2 zorder 6 at kabut_geser(60.0)
     show efek_kabut1 zorder 7 at kabut_geser(40.0)
     show screen bab10_caption("Slide 10.3 — Pasukan IMAM", "1948–1949, Purwokerto — Pasukan pelajar IMAM (Indonesia Merdeka atau Mati) pimpinan Soeprapto bergerak dalam gerilya Banyumas di bawah komando Kolonel Gatot Subroto.")
@@ -52,7 +52,7 @@ label kabut_terangkat:
     "Dipimpin Soeprapto, anak-anak muda ini bertempur di garis gerilya sekaligus mengawal Kolonel Gatot Subroto. Mereka bukan tentara bayaran, melainkan murid sekolah yang menolak menyerahkan kotanya."
 
     # --- Slide 10.4: Kota yang Tak Bisa Dikuasai (Kabut: Sedang) ---
-    scene prop peta_karung with dissolve
+    scene bg slide_peta_sabotase with dissolve
     show efek_kabut3 zorder 5 at kabut_geser(90.0)
     show efek_kabut2 zorder 6 at kabut_geser(60.0)
     show screen bab10_caption("Slide 10.4 — Kota yang Tak Bisa Dikuasai", "Awal hingga Pertengahan 1949, Karesidenan Banyumas — Aksi sabotase jaringan komunikasi dan rel kereta membuat patroli Belanda kewalahan menguasai pedalaman.")
@@ -60,7 +60,7 @@ label kabut_terangkat:
     "Laporan militer Belanda di Banyumas mencatat frustrasi yang sama berulang kali. Mereka menguasai jalan raya di siang hari, tetapi kehilangan seluruh kota begitu matahari terbenam."
 
     # --- Slide 10.5: Serangan Umum 1 Maret (Kabut: Sedang) ---
-    scene prop peta_soeprapto with dissolve
+    scene bg slide_peta_yogya with dissolve
     show efek_kabut3 zorder 5 at kabut_geser(90.0)
     show efek_kabut2 zorder 6 at kabut_geser(60.0)
     show screen bab10_caption("Slide 10.5 — Serangan Umum 1 Maret", "1 Maret 1949, Yogyakarta — Serangan Umum enam jam membuktikan kepada dunia bahwa TNI dan Republik Indonesia masih berdiri.")
@@ -68,34 +68,34 @@ label kabut_terangkat:
     "Serangan itu mengirim satu pesan jelas ke seluruh dunia. Republik Indonesia belum runtuh, dan tentaranya masih sanggup menyerang balik."
 
     # --- Slide 10.6: Tekanan dan Diplomasi (Kabut: Sedang) ---
-    scene prop koran_nica with dissolve
+    scene bg slide_koran_pbb with dissolve
     show efek_kabut3 zorder 5 at kabut_geser(90.0)
     show screen bab10_caption("Slide 10.6 — Tekanan dan Diplomasi", "7 Mei 1949, Jakarta — Tekanan Dewan Keamanan PBB dan Amerika Serikat mendorong penandatanganan Perjanjian Roem–Royen.")
     "Tujuh Mei seribu sembilan ratus empat puluh sembilan. Perlawanan di medan gerilya memaksa dunia internasional menekan pemerintah Belanda."
     "Lewat Perjanjian Roem–Royen, Belanda setuju menghentikan tembakan dan membebaskan pemimpin Republik. Perang tidak lagi hanya ditentukan oleh peluru, tetapi juga di meja perundingan."
 
     # --- Slide 10.7: Konferensi Meja Bundar (Kabut: Tipis) ---
-    scene bg gedung_pemerintahan with dissolve
+    scene bg slide_meja_bundar with dissolve
     show efek_kabut3 zorder 5 at kabut_geser(90.0)
     show screen bab10_caption("Slide 10.7 — Konferensi Meja Bundar", "23 Agustus – 2 November 1949, Den Haag — Delegasi Indonesia yang dipimpin Mohammad Hatta menyepakati pengakuan kedaulatan melalui Konferensi Meja Bundar.")
     "Dua puluh tiga Agustus hingga dua November seribu sembilan ratus empat puluh sembilan. Di Den Haag, delegasi Indonesia yang dipimpin Mohammad Hatta duduk sejajar di Konferensi Meja Bundar."
     "Setelah empat tahun perang dan pengungsian, Belanda akhirnya sepakat menyerahkan kedaulatan penuh. Harapan yang dulu dijaga di lereng gunung kini tinggal menunggu hari."
 
     # --- Slide 10.8: Kedaulatan (Kabut: Tipis) ---
-    scene bg alun_alun_konvoi with dissolve
+    scene bg slide_merah_putih with dissolve
     show efek_kabut3 zorder 5 at kabut_geser(100.0)
     show screen bab10_caption("Slide 10.8 — Kedaulatan", "27 Desember 1949 — Penyerahan kedaulatan resmi ditandatangani di Amsterdam dan Jakarta; pasukan Belanda mulai ditarik mundur.")
     "Dua puluh tujuh Desember seribu sembilan ratus empat puluh sembilan. Kedaulatan Indonesia akhirnya diakui secara resmi."
     "Di seluruh Jawa, pasukan Belanda menurunkan bendera mereka dan bersiap meninggalkan pos-pos pendudukan. Bagi rakyat di pengungsian, penantian panjang itu akhirnya menemukan ujungnya."
 
     # --- Slide 10.9: Purwokerto Kembali (Kabut: Sangat tipis) ---
-    scene bg tebing_senja with dissolve
+    scene bg slide_purwokerto_terang with dissolve
     show screen bab10_caption("Slide 10.9 — Purwokerto Kembali", "Akhir Desember 1949, Purwokerto — Pasukan Belanda ditarik keluar; pemerintahan dan rakyat Republik kembali memasuki kota.")
     "Akhir Desember seribu sembilan ratus empat puluh sembilan. Truk-truk militer Belanda terakhir meninggalkan alun-alun Purwokerto."
     "Warga turun dari lereng Gunung Slamet, kembali ke jalan-jalan yang dulu mereka bakar dengan tangan sendiri. Kota itu hangus oleh perang, tetapi berdiri kembali sebagai milik bangsanya sendiri."
 
     # --- Slide 10.10: Kabut Terangkat (Kabut: Hilang 0%) ---
-    scene bg tebing_subuh with dissolve
+    scene bg slide_tebing_jernih with dissolve
     show screen bab10_caption("Slide 10.10 — Kabut Terangkat", "Akhir Desember 1949 — Desa Baseh, Lereng Gunung Slamet.")
     pause 1.0
     sumarno "Akhir Desember seribu sembilan ratus empat puluh sembilan. Kabut di tebing Baseh akhirnya terangkat sepenuhnya."

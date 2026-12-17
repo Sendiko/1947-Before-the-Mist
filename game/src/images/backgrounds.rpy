@@ -67,6 +67,17 @@ image bg jalur_tikus = "images/backgrounds/bab8/b8_jalur_tikus.png"             
 image bg ruang_interogasi = "images/backgrounds/bab9/b9_ruang_interogasi.png"      # 9.5: ruang interogasi lantai bawah, satu bola lampu
 image bg lorong_belakang = "images/backgrounds/bab9/b9_lorong_belakang.png"        # 9.6: lorong servis & tangga belakang, menjelang subuh
 
+# --- Bab 10: Kabut Terangkat (slide sejarah) ------------------------------------------
+image bg slide_radio_agresi = "images/backgrounds/bab10/b10_radio_agresi.png"            # 10.2 radio & peta Jawa dilingkari merah
+image bg slide_imam_hutan = "images/backgrounds/bab10/b10_imam_hutan.png"                # 10.3 barisan pelajar IMAM di hutan Slamet
+image bg slide_peta_sabotase = "images/backgrounds/bab10/b10_peta_sabotase.png"          # 10.4 peta Banyumas, kabel & rel diputus
+image bg slide_peta_yogya = "images/backgrounds/bab10/b10_peta_yogya.png"                # 10.5 peta Yogyakarta, panah Serangan Umum
+image bg slide_koran_pbb = "images/backgrounds/bab10/b10_koran_pbb.png"                  # 10.6 koran 1949, sidang PBB
+image bg slide_meja_bundar = "images/backgrounds/bab10/b10_meja_bundar.png"              # 10.7 Konferensi Meja Bundar, Den Haag
+image bg slide_merah_putih = "images/backgrounds/bab10/b10_merah_putih.png"              # 10.8 Merah Putih di atas peta Jawa
+image bg slide_purwokerto_terang = "images/backgrounds/bab10/b10_purwokerto_terang.png"  # 10.9 Purwokerto pagi, tanpa kabut
+image bg slide_tebing_jernih = "images/backgrounds/bab10/b10_tebing_jernih.png"          # 10.10 Sumarno di tebing, lembah jernih
+
 # --- Lokasi misi Babak 2 ---------------------------------------------------------------
 # Telik Sandi
 image bg gang_pasar = "images/backgrounds/misi_babak2/ts_gang_pasar.png"                 # H1 antar logistik (Soldat Hendrik)
