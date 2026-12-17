@@ -367,4 +367,4 @@ label kabut_menipis:
     pause 2.2
     "{i}BABAK 3 — Kabut Menipis.{/i}"
 
-    return
+    jump sabotase
