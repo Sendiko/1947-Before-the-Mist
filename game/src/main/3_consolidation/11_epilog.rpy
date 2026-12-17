@@ -15,7 +15,7 @@ label epilog:
     pause 1.8
 
     # --- Scene 11.1 EXT. Jalan Raya Menuju Purwokerto - Pagi ---
-    scene bg jalan_desa_api with fade
+    scene bg jalan_pulang with fade
     "Untuk pertama kalinya sejak Juli 1947, langit di atas Purwokerto bersih tanpa kabut dan tanpa asap hitam."
     "Jalan raya dari arah Baseh menuju kota ramai oleh langkah kaki. Puluhan keluarga pengungsi berjalan turun sambil memikul buntelan kain, peti kayu, dan alat dapur yang sempat mereka selamatkan dua tahun lalu."
     "Sumarno berjalan di sisi Paman yang menuntun sepeda ontel tuanya, sementara Ibu menggandeng tangan Adik di sebelah mereka."
@@ -24,7 +24,7 @@ label epilog:
     sumarno "Iya, Dik. Sudah selesai."
 
     # Cameo 1 — Callback Pilihan 1 Bab 2 (chapter_2_route)
-    scene bg gedung_pemerintahan with dissolve
+    scene bg gedung_perancah with dissolve
     "Mereka melewati persimpangan menuju pusat kota. Di depan mereka berdiri rangka bangunan Stasiun dan Gedung Pemerintahan yang dinding batanya masih menyisakan bekas jelaga hitam, kini dikelilingi perancah bambu dan warga yang bergotong royong membersihkan puing."
 
     if getattr(store, "chapter_2_route", "with_uncle") == "with_laskar":
@@ -80,11 +80,10 @@ label epilog:
         sumarno "(Batin) Ia mencoba menakut-nakutiku dengan meriam dan ancaman. Ia tidak pernah mengerti bahwa justru demi merekalah aku tidak pernah goyah."
 
     # --- Scene 11.2 EXT. Alun-alun & Halaman Rumah Lama - Siang (Core Ending) ---
-    scene bg rumah_teras with fade
-
     if stat_semangat_juang > 80 and stat_ikatan_keluarga > 80 and stat_kewaspadaan > 80:
         # Cabang 11.2A: FIERY ENDING
         $ _epilog_ending = "fiery"
+        scene bg alun_alun_merdeka with fade
         "Siang hari memuncak di atas Alun-alun Purwokerto. Di tengah lapangan, warga berkumpul menyaksikan Sang Saka Merah Putih berkibar penuh tertiup angin Gunung Slamet tanpa satu pun bayangan penjajah tersisa."
         "Sumarno berdiri tegak di barisan depan bersama Paman, Ibu, dan Adik."
         paman "Dulu di lereng gunung, Paman bilang kota ini tidak akan kembali dengan tangan yang diam saja. Kamu membuktikannya, No."
@@ -94,6 +93,7 @@ label epilog:
     elif stat_semangat_juang < 50 and stat_ikatan_keluarga < 50 and stat_kewaspadaan < 50:
         # Cabang 11.2B: BAD ENDING
         $ _epilog_ending = "bad"
+        scene bg halaman_rumah_lama with fade
         "Mereka tiba di depan halaman rumah lama mereka di pinggir kota. Pagar kayunya roboh, atap dapurnya bocor tertimpa dahan patah, dan ilalang tumbuh tinggi di antara bekas pecahan genteng."
         "Warga di sekitar jalan tampak bersorak menyambut kemerdekaan, namun Sumarno hanya berdiri mematung di depan pagar yang miring itu."
         paman "Kita mulai dari nol lagi, No. Yang penting perang sudah selesai."
@@ -104,6 +104,7 @@ label epilog:
     else:
         # Cabang 11.2C: STANDARD ENDING
         $ _epilog_ending = "standard"
+        scene bg halaman_rumah_lama with fade
         "Mereka melangkah masuk ke halaman rumah lama mereka. Dindingnya penuh bekas lumut dan goresan peluru nyasar, dan kebun singkong di samping rumah sudah berubah menjadi semak belukar."
         "Ibu meletakkan buntelan kainnya di atas bangku kayu yang masih utuh, lalu menarik napas panjang sambil memandang sekeliling."
         ibu "Atapnya masih ada. Dapur di belakang juga masih bisa dipakai kalau dibersihkan sore ini."
@@ -113,6 +114,7 @@ label epilog:
 
     # --- Scene 11.3 EXT. Halaman Rumah Lama, Bawah Pohon Mangga - Sore (Emotional Add-on) ---
     if _shells >= 6:
+        scene bg pohon_mangga_sore with fade
         "Cahaya sore keemasan jatuh miring di halaman rumah lama, menyinari pohon mangga besar di sudut pekarangan yang daunnya masih rimbun seperti dua tahun lalu."
         "Sementara Ibu dan Paman membereskan bagian dalam rumah, Adik berjongkok di atas tanah berpasir di bawah pohon mangga dan membuka bungkusan kain kecilnya."
         "Satu per satu, enam cangkang keong diletakkan berjajar memanjang di atas tanah—mulai dari cangkang kecil berwarna pucat hingga cangkang gelap paling depan."
@@ -121,17 +123,21 @@ label epilog:
         if _epilog_ending == "bad":
             "Sumarno menatap barisan kecil itu. Rasa sesak di dadanya perlahan melonggar; mungkin ia merasa gagal menyelamatkan banyak hal di luar sana, tetapi janji kecil yang satu ini benar-benar ia tepati."
 
+        scene cg kereta_keong_6 with dissolve
         "Adik mendorong cangkang paling belakang perlahan-lahan hingga seluruh barisan bergerak maju menyentuh akar pohon mangga."
         adik "Tut... tut... Kereta apinya sudah sampai stasiun terakhir, Kak. Tidak perlu lari lagi."
         sumarno "Iya, Dik. Kereta apinya sudah pulang."
         ibu "Kamu menepati janjimu, No. Semuanya."
 
         $ renpy.scene()
-        $ renpy.show("cg kereta_keong_6")
+        $ renpy.show("cg keong_mangga")
         with dissolve
+        window hide
+        pause 3.0
+        window auto
         "Di bawah pohon mangga, barisan enam cangkang keong milik Adik terbentang rapi di atas tanah yang hangat, sementara Sumarno, Ibu, Adik, dan Paman memandang Kota Purwokerto yang kembali hidup."
     else:
-        scene bg rumah_teras with dissolve
+        scene cg memandang_kota with dissolve
         "Sumarno berdiri di halaman depan rumah mereka yang terang benderang oleh cahaya sore, memandang atap-atap Kota Purwokerto yang mulai dibangun kembali di bawah langit bersih tanpa kabut."
 
     scene black with fade

@@ -32,6 +32,10 @@ image cg kereta_keong_3 = "images/cg/cg_kereta_keong_3.png"    # 2–3 keong
 image cg kereta_keong_5 = "images/cg/cg_kereta_keong_5.png"    # 4–5 keong
 image cg kereta_keong_6 = "images/cg/cg_kereta_keong_6.png"    # 6 keong
 
+## Gambar penutup Bab 11 (Epilog)
+image cg keong_mangga = "images/cg/cg_keong_mangga.png"        # 6 keong di bawah pohon mangga, keluarga memandang kota
+image cg memandang_kota = "images/cg/cg_memandang_kota.png"    # Sumarno sendiri di pagar, memandang kota (keong < 6)
+
 init python:
     def cg_kereta_keong(jumlah):
         """Nama image kereta keong sesuai jumlah keong, mis. renpy.show(cg_kereta_keong(jumlah_keong))."""
