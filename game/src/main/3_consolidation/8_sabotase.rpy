@@ -656,7 +656,7 @@ label sabotase:
     # ==========================================================================
     # TARGET 1: Kabel Jalan Lingkar (Sedang)
     # ==========================================================================
-    scene bg parit_bambu with fade
+    scene bg jalan_lingkar with fade
     show efek_kabut2 zorder 5 at kabut_geser(65.0)
     show kartu misi_sabotase_target1 zorder 15 with dissolve
     pause 1.6
@@ -717,6 +717,8 @@ label sabotase:
     else:
         "Peluit meraung dari segala penjuru tanpa ledakan—kabel masih utuh, tapi posisi mereka sudah terkepung!"
 
+    scene bg parit_bambu with dissolve
+    show efek_kabut2 zorder 5 at kabut_geser(65.0)
     "Lampu sorot truk patroli menyapu jalan lingkar, disusul rentetan tembakan senapan mesin yang menghantam tanah di sekitar parit!"
     soeprapto "Berpencar di parit! Jangan sampai terkunci sorot lampu!"
 
@@ -821,6 +823,8 @@ label sabotase:
     else:
         "Suara senapan mesin dari menara pantau stasiun menyalak tanpa henti, memaksa seluruh regu merunduk di balik gundukan tanah!"
 
+    scene bg tanggul_rel with dissolve
+    show efek_kabut2 zorder 5 at kabut_geser(65.0)
     sumarno "Awas pecahan besi! Ikuti parit irigasi!"
 
     $ _t2_timer = 3.0 + (0.5 if stat_ikatan_keluarga > 80 else 0.0) - (0.5 * _p2["kuning_count"]) - (0.5 if stat_ikatan_keluarga < 50 else 0.0)
@@ -846,6 +850,8 @@ label sabotase:
             $ babak3_add_stat("ikatan_keluarga")
 
     # --- Scene 8.2.9: Laporan 2 ---
+    scene bg kebun_pisang with fade
+    show efek_kabut1 zorder 5 at kabut_geser(70.0)
     $ t2_grade = bab8_compute_target_grade(_m2["success"], _p2["success"], _k2["success"], _m2["warnings"], _p2["warnings"], _k2["hits"])
     if t2_grade == "Sempurna":
         show badge sempurna at badge_pojok with dissolve
@@ -865,7 +871,7 @@ label sabotase:
     # ==========================================================================
     # TARGET 3: Gudang Amunisi (Sangat Sulit)
     # ==========================================================================
-    scene bg gedung_pemerintahan with fade
+    scene bg belakang_gudang with fade
     show efek_kabut2 zorder 5 at kabut_geser(65.0)
     show kartu misi_sabotase_target3 zorder 15 with dissolve
     pause 1.6
@@ -929,6 +935,9 @@ label sabotase:
     else:
         "Rentetan senapan mesin dari balkon Gedung Pemerintahan menghujani halaman belakang!"
 
+    if _p3["success"]:
+        scene bg lorong_reruntuhan with dissolve
+        show efek_langit_api zorder 5 at api_berkedip
     soeprapto "Jangan menoleh ke belakang! Terus lari ke arah jalur tikus!"
 
     $ _t3_timer = 3.0 + (0.5 if stat_ikatan_keluarga > 80 else 0.0) - (0.5 * _p3["kuning_count"]) - (0.5 if stat_ikatan_keluarga < 50 else 0.0)
@@ -963,7 +972,7 @@ label sabotase:
     else:
         $ bab8_summary = "Campuran"
 
-    scene bg tebing_subuh with fade
+    scene bg jalur_tikus with fade
     show efek_kabut3 zorder 5 at kabut_geser(85.0)
     "Dari balik rimbun bambu di luar kota, asap hitam membubung tinggi ke langit fajar yang mulai memucat. Suara peluit dan teriakan panik pasukan Belanda masih terdengar samar dari arah alun-alun."
 
