@@ -369,7 +369,8 @@ def wood_floor(w, h, seed):
     seam_x = ((xx + offs) % 300) < 2
     grain = R.fbm(w, h, seed, ((60, .5), (200, .5)))
     tone = (np.sin(row * 1.7) * .5 + .5) * .12
-    base = np.array([96, 70, 46], np.float32) * (.82 + .3 * grain[..., None] + tone[..., None])
+    # brighter planks (x1.2) so the plan still reads outside the lantern circle
+    base = np.array([96, 70, 46], np.float32) * 1.2 * (.82 + .3 * grain[..., None] + tone[..., None])
     base[seam_y | seam_x] *= .55
     return base
 
@@ -447,14 +448,14 @@ def station_plan():
         else:
             md.rectangle([a, b, c, e], fill=0)
     # room labels (map annotations)
-    f = R.font("IBMPlexMono-Regular.ttf", 15)
+    f = R.font("IBMPlexMono-Regular.ttf", 20)
     for name, (a, b, c, e) in ROOMS.items():
         if name == "LORONG":
             continue
         tw = R.tracked_width(d, name, f, 3)
-        lx, ly = (a + c) / 2 - tw / 2, e - 44
-        d.rectangle([lx - 8, ly - 4, lx + tw + 8, ly + 22], fill=(20, 17, 15, 200))
-        R.tracked(d, (lx, ly), name, f, BONE + (220,), 3)
+        lx, ly = (a + c) / 2 - tw / 2, e - 50
+        d.rectangle([lx - 10, ly - 5, lx + tw + 10, ly + 29], fill=(20, 17, 15, 225), outline=BONE + (110,), width=1)
+        R.tracked(d, (lx, ly), name, f, BONE + (255,), 3)
     # title strip
     ft = R.font("IBMPlexMono-Regular.ttf", 16)
     R.tracked(d, (x0, 60), "DENAH STASIUN BARAT  ·  PURWOKERTO  ·  SKALA 1 : 200", ft, BONE + (170,), 3)
@@ -466,8 +467,9 @@ def lantern_overlay():
     w, h = 3840, 2160
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     dist = np.sqrt((xx - w / 2) ** 2 + (yy - h / 2) ** 2)
-    a = np.clip((dist - 150) / 130, 0, 1) * .93
-    warm = np.clip(1 - dist / 280, 0, 1) * .18
+    # outside the circle the plan stays faintly visible (.72) so room shapes and labels can be read
+    a = np.clip((dist - 190) / 150, 0, 1) * .72
+    warm = np.clip(1 - dist / 330, 0, 1) * .18
     col = np.zeros((h, w, 3), np.float32) + np.array([6, 5, 8], np.float32)
     col = col * (1 - warm[..., None]) + np.array([255, 180, 90], np.float32) * warm[..., None]
     alpha = np.maximum(a, warm)
