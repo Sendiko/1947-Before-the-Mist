@@ -78,6 +78,13 @@ image bg slide_merah_putih = "images/backgrounds/bab10/b10_merah_putih.png"     
 image bg slide_purwokerto_terang = "images/backgrounds/bab10/b10_purwokerto_terang.png"  # 10.9 Purwokerto pagi, tanpa kabut
 image bg slide_tebing_jernih = "images/backgrounds/bab10/b10_tebing_jernih.png"          # 10.10 Sumarno di tebing, lembah jernih
 
+# --- Bab 11: Epilog -------------------------------------------------------------------
+image bg jalan_pulang = "images/backgrounds/bab11/b11_jalan_pulang.png"                  # 11.1 jalan raya ke kota, pengungsi pulang
+image bg gedung_perancah = "images/backgrounds/bab11/b11_gedung_perancah.png"            # 11.1 Gedung Pemerintahan berperancah bambu
+image bg alun_alun_merdeka = "images/backgrounds/bab11/b11_alun_alun_merdeka.png"        # 11.2A alun-alun, Merah Putih berkibar
+image bg halaman_rumah_lama = "images/backgrounds/bab11/b11_halaman_rumah_lama.png"      # 11.2B/C rumah lama, pagar roboh & ilalang
+image bg pohon_mangga_sore = "images/backgrounds/bab11/b11_pohon_mangga_sore.png"        # 11.3 bawah pohon mangga, sore
+
 # --- Lokasi misi Babak 2 ---------------------------------------------------------------
 # Telik Sandi
 image bg gang_pasar = "images/backgrounds/misi_babak2/ts_gang_pasar.png"                 # H1 antar logistik (Soldat Hendrik)
