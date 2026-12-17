@@ -623,8 +623,7 @@ label sabotase:
     $ set_sumarno_kostum("penyusup")
     $ _sprites_suppressed = False
 
-    scene black with fade
-    centered "{size=42}{b}BAB 8 — SABOTASE{/b}{/size}\n{size=24}Desember 1948 – Januari 1949{/size}"
+    scene kartu bab8 with fade
     pause 1.8
 
     # --- Scene 8.0 INT. Markas Baru, Rumah Tua di Pinggir Kota - Malam ---
@@ -659,6 +658,9 @@ label sabotase:
     # ==========================================================================
     scene bg parit_bambu with fade
     show efek_kabut2 zorder 5 at kabut_geser(65.0)
+    show kartu misi_sabotase_target1 zorder 15 with dissolve
+    pause 1.6
+    hide kartu with dissolve
 
     "Kabut menggantung rendah di sepanjang parit jalan lingkar. Di ujung deretan tiang kayu, seorang prajurit Belanda berdiri di bawah lampu jalan yang redup, menyapukan senter ke arah sawah dan semak."
     if bab8_varian_bab7() == "A":
@@ -763,6 +765,9 @@ label sabotase:
     # ==========================================================================
     scene bg rel_mati with fade
     show efek_kabut2 zorder 5 at kabut_geser(65.0)
+    show kartu misi_sabotase_target2 zorder 15 with dissolve
+    pause 1.6
+    hide kartu with dissolve
 
     "Sisa-sisa stasiun yang dulu hangus berdiri seperti kerangka hitam di tepi rel. Dua prajurit Belanda berpatroli berlawanan arah di sepanjang bantalan besi."
     sumarno "(Batin) Dua penjaga, arah berlawanan. Aku harus membaca jeda saat keduanya sama-sama membelakangi wesel."
@@ -862,6 +867,9 @@ label sabotase:
     # ==========================================================================
     scene bg gedung_pemerintahan with fade
     show efek_kabut2 zorder 5 at kabut_geser(65.0)
+    show kartu misi_sabotase_target3 zorder 15 with dissolve
+    pause 1.6
+    hide kartu with dissolve
 
     "Langit mulai memucat tipis di ufuk timur, tetapi kabut di sekitar reruntuhan Gedung Pemerintahan masih menggantung tebal. Di balik tembok bata yang sebagian runtuh berdiri gudang beratap seng tebal—tempat dua puluh lima ton amunisi sitaan disimpan."
     if bab8_has_intel_gudang():

@@ -1,7 +1,7 @@
 ## Kartu judul & badge (Referensi C — Peta Kota Terbakar)
 ## File ada di game/images/cards/. Dibuat dengan design/_tools/render_c_cards.py.
 ##
-## File ini HANYA mendefinisikan image; belum dipakai di alur cerita.
+## File ini hanya mendefinisikan image; pemakaiannya ada di file cerita (src/main).
 ## Contoh pemakaian:
 ##
 ##   scene kartu bab1 with fade          # kartu bab (layar penuh)
@@ -25,6 +25,10 @@ image kartu bab4 = "images/cards/bab4.png"
 image kartu bab5 = "images/cards/bab5.png"
 image kartu bab6 = "images/cards/bab6.png"
 image kartu bab7 = "images/cards/bab7.png"
+image kartu bab8 = "images/cards/bab8.png"
+image kartu bab9 = "images/cards/bab9.png"
+image kartu bab10 = "images/cards/bab10.png"
+image kartu bab11 = "images/cards/bab11.png"
 
 # Kartu babak (1920x1080, layar penuh)
 image kartu babak1 = "images/cards/babak1.png"
@@ -41,6 +45,11 @@ image kartu misi_penyergapan_hari3 = "images/cards/misi_penyergapan_hari3.png"
 image kartu misi_lindungi_keluarga_hari1 = "images/cards/misi_lindungi_keluarga_hari1.png"
 image kartu misi_lindungi_keluarga_hari2 = "images/cards/misi_lindungi_keluarga_hari2.png"
 image kartu misi_lindungi_keluarga_hari3 = "images/cards/misi_lindungi_keluarga_hari3.png"
+
+# Kartu target sabotase Bab 8 (1920x1080 transparan, slip kertas di tengah)
+image kartu misi_sabotase_target1 = "images/cards/misi_sabotase_target1.png"
+image kartu misi_sabotase_target2 = "images/cards/misi_sabotase_target2.png"
+image kartu misi_sabotase_target3 = "images/cards/misi_sabotase_target3.png"
 
 # Kartu tanggal (1920x1080 transparan, teks di kiri bawah)
 image kartu tanggal_purwokerto_1947 = "images/cards/tanggal_purwokerto_1947.png"

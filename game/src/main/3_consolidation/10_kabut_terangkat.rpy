@@ -22,8 +22,7 @@ screen bab10_caption(slide_title, caption_text):
 label kabut_terangkat:
     $ _sprites_suppressed = True
 
-    scene black with fade
-    centered "{size=42}{b}BAB 10 — KABUT TERANGKAT{/b}{/size}\n{size=24}Januari 1949 – Desember 1949{/size}"
+    scene kartu bab10 with fade
     pause 1.8
 
     # --- Slide 10.1: Dari Tebing Baseh (Kabut: Tebal) ---

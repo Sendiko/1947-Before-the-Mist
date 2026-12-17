@@ -318,7 +318,8 @@ define gui.navigation_xpos = 60
 define gui.skip_ypos = 15
 
 ## The vertical position of the notify screen.
-define gui.notify_ypos = 68
+## Di bawah panel STATISTIK (kiri atas) supaya angka stat tidak tertutup.
+define gui.notify_ypos = 204
 
 ## The spacing between menu choices.
 define gui.choice_spacing = 33
