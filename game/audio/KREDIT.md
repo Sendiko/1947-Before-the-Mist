@@ -8,12 +8,13 @@ Taruh file `.ogg` dengan nama persis seperti di bawah. Game memutarnya otomatis 
 
 | File | Diputar otomatis saat | Sumber & lisensi |
 |---|---|---|
-| `bgm_main_menu.ogg` | Menu utama, peta hub Babak 2 | |
-| `bgm_kehidupan.ogg` | Bab 1, rumah siang, posko Baseh tenang (Bab 4, Lindungi Keluarga, akhir Bab 9), CG keluarga & cangkang keong | |
-| `bgm_api_malam.ogg` | Bab 2, Bab 3 kedua rute, latar terbakar, konvoi alun-alun, posko ditembaki, CG lautan api / bumi hangus / Mayer / lindungi Adik | |
-| `bgm_kabut_stealth.ogg` | Bab 5, Telik Sandi, Penyergapan, Bab 8, Bab 9, CG peta karung | |
-| `bgm_fajar_harapan.ogg` | Bab 7, markas IMAM, tebing subuh, Bab 10, Bab 11, CG IMAM / bakul jamu / penutup | |
-| `bgm_aksi_cepat.ogg` | Selama minigame Lari Sebelum Subuh, Hujan Meriam, dan Kabur (Bab 8). Kalau file belum ada, musik sebelumnya tetap jalan. | |
+| `bgm_main_menu.ogg` | Menu utama, peta hub Babak 2 | Dibuat dengan AI (Claude), 22 Des 2026: komposisi dan sintesis dari kode, tanpa sampel luar |
+| `bgm_kehidupan.ogg` | Bab 1, rumah siang, posko Baseh tenang (Bab 4, Lindungi Keluarga, akhir Bab 9), CG keluarga & cangkang keong | Dibuat dengan AI (Claude), 22 Des 2026: komposisi dan sintesis dari kode, tanpa sampel luar |
+| `bgm_api_malam.ogg` | Bab 2, Bab 3 kedua rute, latar terbakar, konvoi alun-alun, posko ditembaki, CG lautan api / bumi hangus / Mayer / lindungi Adik | Dibuat dengan AI (Claude), 22 Des 2026: komposisi dan sintesis dari kode, tanpa sampel luar |
+| `bgm_kabut_stealth.ogg` | Bab 5, Telik Sandi, Penyergapan, Bab 8, Bab 9, CG peta karung | Dibuat dengan AI (Claude), 22 Des 2026: komposisi dan sintesis dari kode, tanpa sampel luar |
+| `bgm_fajar_harapan.ogg` | Bab 7, markas IMAM, tebing subuh, Bab 10, Bab 11, CG IMAM / bakul jamu / penutup | Dibuat dengan AI (Claude), 22 Des 2026: komposisi dan sintesis dari kode, tanpa sampel luar |
+| `bgm_aksi_cepat.ogg` | Selama minigame Lari Sebelum Subuh, Hujan Meriam, dan Kabur (Bab 8). Kalau file belum ada, musik sebelumnya tetap jalan. | Dibuat dengan AI (Claude), 22 Des 2026: komposisi dan sintesis dari kode, tanpa sampel luar |
+| `bgm_penutup.ogg` | Akhir Bab 11 (Scene 11.3) sampai layar TAMAT, diputar sekali tanpa diulang | Dibuat dengan AI (Claude), 22 Des 2026: komposisi dan sintesis dari kode, tanpa sampel luar |
 
 ## ambience/
 
