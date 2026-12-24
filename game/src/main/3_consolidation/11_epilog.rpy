@@ -113,6 +113,8 @@ label epilog:
         sumarno "(Batin) Kami bukan pahlawan besar yang namanya ditulis di buku sejarah. Kami hanya warga biasa yang menolak menyerah sampai kabut itu benar-benar pergi. Dan itu sudah cukup."
 
     # --- Scene 11.3 EXT. Halaman Rumah Lama, Bawah Pohon Mangga - Sore (Emotional Add-on) ---
+    # Musik penutup diputar sekali sampai layar TAMAT
+    $ musik("bgm_penutup", loop=False)
     if _shells >= 6:
         scene bg pohon_mangga_sore with fade
         "Cahaya sore keemasan jatuh miring di halaman rumah lama, menyinari pohon mangga besar di sudut pekarangan yang daunnya masih rimbun seperti dua tahun lalu."

@@ -194,9 +194,9 @@ init -10 python:
         _audio_efek_waktu[nama] = sekarang
         renpy.music.play(audio_file(nama), channel=channel, loop=False)
 
-    def _putar_musik(nama, fade):
+    def _putar_musik(nama, fade, loop=True):
         if audio_ada(nama):
-            renpy.music.play(audio_file(nama), channel="music", loop=True,
+            renpy.music.play(audio_file(nama), channel="music", loop=loop,
                              fadein=fade, fadeout=fade, if_changed=True)
 
     def _putar_suasana(nama, fade):
@@ -206,11 +206,11 @@ init -10 python:
         else:
             renpy.music.stop(channel="ambience", fadeout=fade)
 
-    def musik(nama, fadein=AUDIO_FADE_MUSIK):
-        """Kunci musik ke `nama` sampai musik_otomatis() dipanggil."""
+    def musik(nama, fadein=AUDIO_FADE_MUSIK, loop=True):
+        """Kunci musik ke `nama` sampai musik_otomatis() dipanggil. loop=False: putar sekali."""
         store._audio_musik_kunci = nama
         store._audio_musik_terakhir = nama
-        _putar_musik(nama, fadein)
+        _putar_musik(nama, fadein, loop)
 
     def musik_otomatis():
         store._audio_musik_kunci = None
