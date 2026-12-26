@@ -89,6 +89,7 @@ init python:
 
     def antar_logistik_tick(state, dt=0.05):
         res = state.tick(dt)
+        langkah(res is None and state.is_moving)
         if res is not None:
             renpy.end_interaction(res)
         else:

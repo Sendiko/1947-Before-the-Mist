@@ -648,7 +648,11 @@ screen file_slots(title):
                     $ slot = i + 1
 
                     button:
-                        action FileAction(slot)
+                        # Bunyi simpan diputar setelah permainan benar-benar tersimpan.
+                        if CurrentScreenName() == "save":
+                            action FileSave(slot, action=Function(efek, "ui_simpan_01", "sound"))
+                        else:
+                            action FileAction(slot)
 
                         has vbox
 
