@@ -256,6 +256,7 @@ init python:
                 else:
                     self.bird_visible = True
                     self.bird_timer = BAB3_CFG["a2_bird_duration"]
+                    efek("sfx_burung_kicau_01")
 
             # 3 dentuman jauh (detik ke-8, 18, 28)
             self.blast_warning = False
@@ -331,6 +332,8 @@ init python:
             self.checking_room = room_id
             self.check_progress = 0.0
             self.status_msg = "Memeriksa " + self.rooms[room_id]["name"] + "..."
+            if room_id == "kantor":
+                efek("sfx_dengkuran_01")
 
         def click_karcis(self):
             self.karcis_clicked = True
@@ -565,6 +568,7 @@ init python:
                 if self.debris_warn_timer <= 0.0:
                     if self.lane == self.debris_lane:
                         self.collisions += 1
+                        efek("sfx_puing_jatuh_01")
                         self.stagger_timer = BAB3_CFG["b3_stagger_duration"]
                         self.speed = 0.0
                         self.thought_msg = renpy.random.choice(["Jangan berhenti.", "Satu langkah lagi."])
@@ -582,6 +586,7 @@ init python:
 
     def b3_b3_tick(state, dt=0.04):
         res = state.tick(dt)
+        langkah(res is None and state.speed > 0.0)
         if res is not None:
             renpy.end_interaction(res)
         else:
@@ -1344,6 +1349,7 @@ label evacuation_route:
                 $ _a1_seg_done = True
             elif _return == "oleng":
                 $ _b3_a1_oleng += 1
+                $ efek("sfx_puing_jatuh_01")
                 if _b3_a1_oleng == 1:
                     ibu "Hati-hati, No!"
                     paman "(Tanpa menoleh) Jaga langkahmu. Tanah ini tidak mengenal kasihan."

@@ -245,6 +245,7 @@ init python:
             return
         st["exploded_cells"] = set(st["reds"])
         st["explosion_timer"] = 0.35
+        efek("sfx_tembakan_01")
         overlap = len(st["blues"] & st["reds"])
         if overlap > 0:
             st["hits"] += 1

@@ -368,6 +368,7 @@ screen bagi_jatah_minigame(state):
                                 text_align (0.5, 0.5)
                                 text_size 18
                                 text_color "#ede6d6"
+                                activate_sound suara_tombol("ui_token_01")
                                 action Function(bagi_jatah_toggle, state, need)
                         else:
                             textbutton "Beri Jatah":
@@ -381,6 +382,7 @@ screen bagi_jatah_minigame(state):
                                 text_size 18
                                 text_color "#ede6d6"
                                 sensitive (state.tokens_left > 0)
+                                activate_sound suara_tombol("ui_token_01")
                                 action Function(bagi_jatah_toggle, state, need)
 
             textbutton "Selesai Membagi":
